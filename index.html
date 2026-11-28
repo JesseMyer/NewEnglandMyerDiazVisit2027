@@ -6,19 +6,27 @@
 <title>Myer x Diaz Holiday Extravaganza: a New England New Year</title>
 <meta name="description" content="The Myer x Diaz Holiday Extravaganza: ten nights of snow, fires and feasts in New England, December 30 to January 9.">
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;0,6..96,900;1,6..96,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Mountains+of+Christmas:wght@400;700&display=swap" rel="stylesheet">
 <style>
+  @font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 500; font-display: swap; src: url("vendor/fonts/playfair-display-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 700; font-display: swap; src: url("vendor/fonts/playfair-display-latin-700-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 900; font-display: swap; src: url("vendor/fonts/playfair-display-latin-900-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 500; font-display: swap; src: url("vendor/fonts/playfair-display-latin-500-italic.woff2") format("woff2"); }
+  @font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("vendor/fonts/eb-garamond-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url("vendor/fonts/eb-garamond-latin-600-normal.woff2") format("woff2"); }
+  @font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 700; font-display: swap; src: url("vendor/fonts/eb-garamond-latin-700-normal.woff2") format("woff2"); }
+  @font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 500; font-display: swap; src: url("vendor/fonts/eb-garamond-latin-500-italic.woff2") format("woff2"); }
+  @font-face { font-family: "Pinyon Script"; font-style: normal; font-weight: 400; font-display: swap; src: url("vendor/fonts/pinyon-script-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "IM Fell English SC"; font-style: normal; font-weight: 400; font-display: swap; src: url("vendor/fonts/im-fell-english-sc-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "IM Fell English"; font-style: italic; font-weight: 400; font-display: swap; src: url("vendor/fonts/im-fell-english-latin-400-italic.woff2") format("woff2"); }
   :root {
     --spruce: #17352b; --spruce-deep: #0c2019; --midnight: #0b1220;
     --cranberry: #a32025; --paper: #f6ecd7; --paper-shade: #e6d8b8;
     --gilt: #c9a24b; --gilt-hi: #f7e7a9; --gilt-lo: #8a6a2b;
     --ink: #2a1f17; --soft: #5b4a3a; --snow: #fffaf0;
-    --display: "Bodoni Moda", "Didot", "Bodoni 72", "Playfair Display", Georgia, serif;
-    --serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-    --script: "Great Vibes", "Snell Roundhand", "Apple Chancery", "Brush Script MT", cursive;
-    --holiday: "Mountains of Christmas", "Cormorant Garamond", Georgia, serif;
+    --display: "Playfair Display", "Didot", "Bodoni 72", "Baskerville", Georgia, serif;
+    --serif: "EB Garamond", "Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --script: "Pinyon Script", "Snell Roundhand", "Edwardian Script ITC", "Palatino Linotype", Georgia, serif;
+    --holiday: "IM Fell English SC", "EB Garamond", "Garamond", Georgia, serif;
     --foil: linear-gradient(100deg, #8a6a2b 0%, #f7e7a9 22%, #c9a24b 42%, #fff6cf 52%, #c9a24b 66%, #8a6a2b 100%);
     --lift: 0 28px 60px -22px rgba(0,0,0,.65), 0 8px 18px -8px rgba(0,0,0,.35);
   }
@@ -27,7 +35,7 @@
   body {
     margin: 0; color: var(--ink);
     background: radial-gradient(1200px 700px at 50% -10%, #24503f 0%, var(--spruce) 45%, var(--spruce-deep) 100%) fixed;
-    font-family: var(--serif); font-weight: 500; font-size: 1.22rem; line-height: 1.55;
+    font-family: var(--serif); font-weight: 500; font-size: 1.14rem; line-height: 1.55;
     -webkit-font-smoothing: antialiased;
   }
   a { color: var(--cranberry); text-underline-offset: 3px; }
@@ -145,6 +153,12 @@
   .outfitter h3 { display: flex; align-items: center; gap: .5rem; }
   #imgcheck { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 99; max-height: 46vh; overflow: auto; background: #fffaf0; color: #1b2a24; border: 2px solid #c9a24b; box-shadow: 0 20px 50px rgba(0,0,0,.6); padding: .8rem 1rem; font: 15px/1.45 Georgia, serif; }
   #imgcheck h4 { margin: 0 0 .4rem; font-size: 1.1rem; } #imgcheck ul { margin: .3rem 0 0; padding-left: 1.2rem; } #imgcheck li { word-break: break-all; } #imgcheck .bad { color: #a32025; } #imgcheck .ok { color: #1f6b52; }
+
+  /* ---------- Type tuning for the script face ---------- */
+  .cast b { font-size: clamp(2rem, 4vw, 2.7rem); line-height: 1; padding: .15em 0 .05em; }
+  .nav .brand { font-size: 2.3rem; line-height: 1.25; }
+  .masthead h1 .foil { -webkit-text-stroke: 1px rgba(138,106,43,.6); }
+  .masthead .names { font-size: clamp(2.2rem, 6vw, 3.6rem); }
 
   /* ---------- Sheets ---------- */
   main { padding-bottom: 3rem; }

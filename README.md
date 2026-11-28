@@ -29,7 +29,6 @@ Everything degrades quietly if a source is unreachable.
 
 | What | From | If it fails |
 | --- | --- | --- |
-| Fonts: Bodoni Moda, Cormorant Garamond, Great Vibes, Mountains of Christmas | Google Fonts | System serif and script faces |
 | Icons | Icons8 (free PNG; the footer carries the required credit link) | Icon is removed |
 | Photographs and Rockwell paintings | Wikimedia Commons | A green title card |
 
@@ -44,6 +43,7 @@ These load from the site itself, so they work offline and from disk.
 | tsParticles | 2.12.0 | Gold glitter |
 | canvas-confetti | 1.9.3 | Confetti and fireworks |
 | vanilla-tilt | 1.8.1 | Tilt and glare on frames and photos |
+| Fonts in `vendor/fonts/` | SIL Open Font License | Playfair Display (headings), EB Garamond (text), Pinyon Script (script), IM Fell English (labels) |
 
 The falling snow is a small canvas script inside `index.html`: three depths that move at different speeds as you scroll and lean with the pointer. GSAP is free to use under its standard license; the rest are MIT.
 
