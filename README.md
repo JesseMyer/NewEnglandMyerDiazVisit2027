@@ -43,7 +43,7 @@ These load from the site itself, so they work offline and from disk.
 | tsParticles | 2.12.0 | Gold glitter |
 | canvas-confetti | 1.9.3 | Confetti and fireworks |
 | vanilla-tilt | 1.8.1 | Tilt and glare on frames and photos |
-| Open-Meteo (live data, not a file) | free API | The snow forecast and snow depth in the menu bar, for East Haddam and Bretton Woods. The strip hides itself if the request fails |
+| Open-Meteo (live data, not a file) | free API | The snow strip in the menu bar, limited to the visit dates (East Haddam Dec 30 to Jan 9, Bretton Woods Jan 4 to 6). Until those dates enter the 16-day forecast it shows the same dates last winter from the archive API. The strip hides itself if the request fails |
 | Leaflet | 1.9 | The interactive map. Map tiles come from OpenStreetMap at view time; if they fail, the drawn map shows instead |
 | Fonts in `vendor/fonts/` | SIL Open Font License | Playfair Display (headings), EB Garamond (text), Pinyon Script (script), IM Fell English (labels) |
 
