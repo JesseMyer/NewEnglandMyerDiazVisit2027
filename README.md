@@ -43,6 +43,7 @@ These load from the site itself, so they work offline and from disk.
 | tsParticles | 2.12.0 | Gold glitter |
 | canvas-confetti | 1.9.3 | Confetti and fireworks |
 | vanilla-tilt | 1.8.1 | Tilt and glare on frames and photos |
+| Leaflet | 1.9 | The interactive map. Map tiles come from OpenStreetMap at view time; if they fail, the drawn map shows instead |
 | Fonts in `vendor/fonts/` | SIL Open Font License | Playfair Display (headings), EB Garamond (text), Pinyon Script (script), IM Fell English (labels) |
 
 The falling snow is a small canvas script inside `index.html`: three depths that move at different speeds as you scroll and lean with the pointer. GSAP is free to use under its standard license; the rest are MIT.
@@ -55,7 +56,7 @@ All motion is switched off for visitors who ask their device for reduced motion.
 - **Places:** Wikimedia Commons photos under free licenses; each links to its file page for author and license.
 - **Cover and home photos:** the family's own pictures, in `images/home-*.jpg`. They were resized and re-saved without camera metadata, so no GPS location travels with them.
 - **Background:** *Winter in the Country* by George Henry Durrie of New Haven (1857, public domain), loaded from Wikimedia Commons. The bands between sections are details from public-domain Rockwell works, and the figures that peek in from the edges are public-domain Santas by Nast, Leech, Leyendecker and Rockwell.
-- **Grano Arso and The Shipwright's Daughter:** the restaurants' own food photos are copyrighted, so the cards link to them instead of embedding them. Grano Arso's card shows Main Street, Chester.
+- **Restaurant photos:** `grano-*.jpg`, `sd-*.jpg`, `pepe-*.jpg` and `gris-*.jpg` are the restaurants' own photographs, supplied by the site owner and credited in their captions. They are not freely licensed; remove one if its owner asks.
 - **Shops:** one photo per town. Shop names link to the shop's own site where one was confirmed, otherwise to a Google Maps search.
 - **Logos:** the flight cards show the United Airlines mark from Icons8; it is United's trademark, used only to say which airline. Icons8 has no marks for L.L.Bean, Sorel, Pendleton or Burton, so the gear cards carry plain winter icons. No product photos.
 
