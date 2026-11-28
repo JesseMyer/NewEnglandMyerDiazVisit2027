@@ -57,6 +57,8 @@ All motion is switched off for visitors who ask their device for reduced motion.
 - **Cover and home photos:** the family's own pictures, in `images/home-*.jpg`. They were resized and re-saved without camera metadata, so no GPS location travels with them.
 - **Background:** *Winter in the Country* by George Henry Durrie of New Haven (1857, public domain), loaded from Wikimedia Commons. The bands between sections are details from public-domain Rockwell works, and the figures that peek in from the edges are public-domain Santas by Nast, Leech, Leyendecker and Rockwell.
 - **Restaurant photos:** `grano-*.jpg`, `sd-*.jpg`, `pepe-*.jpg` and `gris-*.jpg` are the restaurants' own photographs, supplied by the site owner and credited in their captions. They are not freely licensed; remove one if its owner asks.
+- **Mystic and Omni photos:** `mystic-*.jpg`, `mistick-*.jpg` and `omni-*.jpg` were also supplied by the site owner from other photographers and are not freely licensed. The seaport photo carries its photographer's signature.
+- **Painted bands:** besides Rockwell, public-domain winter paintings by Frederic Church, Régis Gignoux, George Henry Durrie, Thomas Birch and Walter Launt Palmer.
 - **Shops:** one photo per town. Shop names link to the shop's own site where one was confirmed, otherwise to a Google Maps search.
 - **Logos:** the flight cards show the United Airlines mark from Icons8; it is United's trademark, used only to say which airline. Icons8 has no marks for L.L.Bean, Sorel, Pendleton or Burton, so the gear cards carry plain winter icons. No product photos.
 
