@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A New England New Year: Alyssa and Rich come east</title>
-<meta name="description" content="The plan for Alyssa and Rich's New Year visit to Connecticut, December 30 to January 9.">
+<title>Myer x Diaz Holiday Extravaganza: a New England New Year</title>
+<meta name="description" content="The Myer x Diaz Holiday Extravaganza: ten nights of snow, fires and feasts in New England, December 30 to January 9.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,6 +82,51 @@
   .flake { position: absolute; top: -12px; background: var(--snow); border-radius: 50%; animation: fall linear infinite; }
   @keyframes fall { to { transform: translate3d(var(--drift), 820px, 0); } }
   .cover-foot { text-align: center; margin: 0 auto; padding-top: 0.8rem; font-family: var(--script); font-size: clamp(1.7rem, 4.5vw, 2.5rem); color: var(--spruce); line-height: 1.2; }
+
+
+  /* ---------- Extravaganza flair ---------- */
+  .marquee { position: absolute; inset: 6px; pointer-events: none; padding: 9px;
+    background: radial-gradient(circle, #fff6cf 0 2.6px, transparent 3.2px) 0 0 / 22px 22px;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    animation: chase 1.1s steps(2) infinite; filter: drop-shadow(0 0 4px #f4c84a); opacity: .95; }
+  @keyframes chase { to { background-position: 22px 0; } }
+  .masthead { position: relative; }
+  .burst { position: absolute; left: 50%; top: 46%; width: min(90%, 760px); aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; opacity: .5;
+    background: repeating-conic-gradient(from 0deg, rgba(201,162,75,.38) 0deg 3deg, transparent 3deg 12deg);
+    -webkit-mask: radial-gradient(closest-side, #000 10%, transparent 72%); mask: radial-gradient(closest-side, #000 10%, transparent 72%);
+    animation: spin 90s linear infinite; }
+  @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+  .presents { position: relative; font-family: var(--holiday); font-size: 1.15rem; letter-spacing: .08em; margin: 0 auto; color: var(--soft); }
+  .masthead .script { position: relative; font-size: clamp(3.8rem, 13vw, 8rem); }
+  .masthead .script .x { font-family: var(--display); font-weight: 500; font-size: .5em; color: var(--gilt-lo); vertical-align: .12em; }
+  .masthead h1 { position: relative; font-size: clamp(2.1rem, 7.4vw, 4.6rem); letter-spacing: .01em; text-transform: none; margin-top: -.05em; }
+  .masthead .names { position: relative; font-family: var(--script); font-size: clamp(1.9rem, 5.5vw, 3.2rem); color: var(--spruce); }
+  .cast { position: relative; list-style: none; margin: .6rem auto .2rem; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; max-width: 860px; }
+  .cast li { background: var(--snow); border: 1px solid var(--gilt); box-shadow: 0 12px 22px -14px rgba(0,0,0,.55), inset 0 0 0 4px var(--snow), inset 0 0 0 5px rgba(201,162,75,.55); padding: .7rem .6rem .75rem; display: grid; gap: .05rem; }
+  .cast li.star { background: linear-gradient(#b8292e, #8a171b); border-color: var(--gilt-hi); box-shadow: 0 16px 28px -14px rgba(0,0,0,.7), inset 0 0 0 4px #9c1f24, inset 0 0 0 5px rgba(247,231,169,.7); transform: translateY(-6px) scale(1.03); }
+  .cast span { font-family: var(--holiday); font-size: 1rem; color: var(--cranberry); }
+  .cast b { font-family: var(--script); font-weight: 400; font-size: clamp(1.7rem, 3.6vw, 2.3rem); line-height: 1.05; color: var(--spruce); }
+  .cast i { font-size: 1rem; color: var(--soft); }
+  .cast li.star span, .cast li.star i { color: #f7e7a9; } .cast li.star b { color: var(--snow); }
+  .baubles { position: relative; height: 0; z-index: 3; }
+  .baubles b { position: absolute; top: 20px; width: 2px; background: #c9a24b; transform-origin: top center; animation: swing 4.5s ease-in-out infinite alternate; }
+  .baubles b::after { content: ""; position: absolute; left: 50%; bottom: -26px; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; box-shadow: inset -5px -6px 10px rgba(0,0,0,.35), inset 4px 4px 8px rgba(255,255,255,.55), 0 8px 12px -4px rgba(0,0,0,.5); }
+  .baubles b:nth-child(1) { left: 5%; height: 46px; } .baubles b:nth-child(1)::after { background: #b8292e; }
+  .baubles b:nth-child(2) { left: 24%; height: 26px; animation-delay: -1.2s; } .baubles b:nth-child(2)::after { background: #c9a24b; }
+  .baubles b:nth-child(3) { left: 50%; height: 16px; animation-delay: -2.1s; } .baubles b:nth-child(3)::after { background: #1f6b52; }
+  .baubles b:nth-child(4) { left: 76%; height: 26px; animation-delay: -.6s; } .baubles b:nth-child(4)::after { background: #f1e3bd; }
+  .baubles b:nth-child(5) { left: 95%; height: 46px; animation-delay: -3s; } .baubles b:nth-child(5)::after { background: #b8292e; }
+  @keyframes swing { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+  .pick { display: inline-flex; align-items: center; gap: .25rem; font-family: var(--holiday); font-weight: 700; font-size: .92rem; color: var(--snow); background: linear-gradient(#b8292e, #8a171b); padding: .02rem .6rem .02rem .3rem; border-radius: 999px; white-space: nowrap; box-shadow: 0 5px 10px -5px rgba(138,23,27,.8); }
+  .pick .ic.sm { width: 20px; height: 20px; }
+  .towns.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .town .day { font-family: var(--holiday); color: var(--spruce); font-weight: 700; margin: 0 0 .5rem; }
+  .town ul.picks { list-style: none; margin: 0 0 .8rem; padding: 0; }
+  .town ul.picks li { padding: .55rem 0; border-top: 1px dotted var(--paper-shade); }
+  .town ul.picks strong { font-family: var(--display); font-weight: 700; color: var(--spruce); }
+  .town .also { font-size: 1.05rem; color: var(--soft); margin: 0; }
+  .extra.game { background: linear-gradient(#245243, #17352b); color: var(--paper); border-color: var(--gilt); }
+  .extra.game h3 { color: var(--gilt-hi); } .extra.game .who { color: #f7e7a9; } .extra.game a { color: var(--gilt-hi); }
 
   /* ---------- Sheets ---------- */
   main { padding-bottom: 3rem; }
@@ -203,7 +248,7 @@
   .town dl { margin: 0; }
   .town dt { font-family: var(--display); font-weight: 700; font-size: 1.02rem; color: var(--spruce); margin-top: .7rem; display: flex; align-items: center; gap: .4rem; }
   .town dd { margin: .1rem 0 0; }
-  .extras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
+  .extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
   .extra { background: var(--snow); padding: 1.1rem 1.15rem; box-shadow: 0 16px 28px -16px rgba(0,0,0,.5); border-bottom: 5px solid var(--gilt); }
   .extra h3 { display: flex; align-items: center; gap: .5rem; color: var(--spruce); font-weight: 900; }
   .extra .who { font-family: var(--holiday); color: var(--cranberry); margin: .2rem 0 .3rem; font-size: 1.05rem; }
@@ -237,7 +282,9 @@
 
   @media (max-width: 820px) {
     body { font-size: 1.15rem; }
-    .flights, .pairs, .map-grid, .place, .outfitters, .with-rock, .towns, .extras { grid-template-columns: 1fr; }
+    .flights, .pairs, .map-grid, .place, .outfitters, .with-rock, .towns, .towns.three, .extras, .cast { grid-template-columns: 1fr; }
+    .cast li.star { transform: none; }
+    .baubles b:nth-child(2), .baubles b:nth-child(4) { display: none; }
     .with-rock .rock { max-width: 230px; margin: 0 auto; }
     .place:nth-of-type(even) .shots { order: 0; }
     .columns { columns: 1; }
@@ -250,9 +297,9 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .flake { display: none; } html { scroll-behavior: auto; }
-    .foil, .nav::after, .sheet::before, .bar.fun, .pop, .laurels li::before, .lights i { animation: none; }
+    .foil, .nav::after, .sheet::before, .bar.fun, .pop, .laurels li::before, .lights i, .marquee, .burst, .baubles b { animation: none; }
   }
-  @media print { body { background: #fff; } .nav, .flake, #glitter, .lights, .pop { display: none; } .sheet, .cover-frame { box-shadow: none; } footer { color: #333; } }
+  @media print { body { background: #fff; } .nav, .flake, #glitter, .lights, .pop, .marquee, .burst, .baubles { display: none; } .sheet, .cover-frame { box-shadow: none; } footer { color: #333; } }
 </style>
 </head>
 <body>
@@ -261,7 +308,7 @@
 
 <nav class="nav" aria-label="Sections">
   <div class="nav-inner">
-    <a class="brand foil" href="#top">New Year</a>
+    <a class="brand foil" href="#top">Myer &times; Diaz</a>
     <ul id="navlist">
       <li><a href="#glance">The plan</a></li>
       <li><a href="#calendar">Calendar</a></li>
@@ -280,12 +327,20 @@
 </nav>
 
 <header class="cover wrap" id="top">
+  <div class="baubles" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
   <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="cover-frame">
+  <div class="cover-frame"><div class="marquee" aria-hidden="true"></div>
     <div class="masthead">
-      <p class="script">A New England</p>
-      <h1>New Year</h1>
-      <span class="names foil">with Alyssa &amp; Rich</span>
+      <div class="burst" aria-hidden="true"></div>
+      <p class="presents">The families proudly present</p>
+      <p class="script">Myer <span class="x">&times;</span> Diaz</p>
+      <h1><span class="foil">Holiday Extravaganza</span></h1>
+      <span class="names">A New England New Year</span>
+      <ul class="cast">
+        <li><span>Your hosts</span><b>The Myers</b><i>East Haddam, Connecticut</i></li>
+        <li class="star"><span>Starring</span><b>Alyssa &amp; Rich</b><i>in from Tucson, Arizona</i></li>
+        <li><span>With special guests</span><b>Uncle Jeff &amp; Aunt Sue</b><i>Hyde Park, New York</i></li>
+      </ul>
     </div>
     <div class="dateline">
       <span>East Haddam, Connecticut</span>
@@ -448,9 +503,9 @@
 
         <div class="lab" style="grid-column: 1; grid-row: 6;"><img class="ic sm" src="https://img.icons8.com/?id=llnqvTERRls7&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Road trips</div>
         <div class="bar trip" style="grid-column: 3; grid-row: 6;" title="Yale Peabody Museum and Pepe's">New Haven</div>
-                <div class="bar trip" style="grid-column: 5; grid-row: 6;" title="Hyde Park day trip with Uncle Jeff">Hyde Park</div>
+                <div class="bar trip" style="grid-column: 5; grid-row: 6;" title="Hyde Park day trip to Uncle Jeff and Aunt Sue">Hyde Park</div>
         <div class="bar north" style="grid-column: 7 / span 3; grid-row: 6;">Omni Mount Washington</div>
-        <div class="bar trip" style="grid-column: 10; grid-row: 6;" title="Submarine museum, shops, lights and dinner">Mystic</div>
+        <div class="bar trip" style="grid-column: 10; grid-row: 6;" title="Shops, lights and dinner">Mystic</div>
         <div class="bar trip" style="grid-column: 11; grid-row: 6;" title="Chester shops, then Old Saybrook">Chester</div>
 
         <div class="lab" style="grid-column: 1; grid-row: 7;"><img class="ic sm" src="https://img.icons8.com/?id=Mvbzy3ZDRcVj&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Snow fun</div>
@@ -464,6 +519,8 @@
         <div class="bar eat" style="grid-column: 11; grid-row: 8;" title="Must eat: Grano Arso, Chester">Pasta &#9733;</div>
 
         <div class="lab" style="grid-column: 1; grid-row: 9;"><img class="ic sm" src="https://img.icons8.com/?id=CVpfpcLBGAtl&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Sparkle</div>
+        <div class="bar fun" style="grid-column: 2; grid-row: 9;" title="Fiesta Bowl playoff quarterfinal, 7:30 pm">Bowl</div>
+        <div class="bar fun" style="grid-column: 4; grid-row: 9;" title="Cotton, Peach and Rose Bowl playoff quarterfinals">Bowls</div>
         <div class="bar fun" style="grid-column: 3; grid-row: 9;" title="New Year's Eve">NYE</div>
         <div class="bar fun" style="grid-column: 10; grid-row: 9;" title="Olde Mistick Village lights">Lights</div>
         <div class="bar fun" style="grid-column: 11; grid-row: 9;" title="Darts at The Monkey Farm, then Double Vision at The Kate">Show</div>
@@ -483,7 +540,7 @@
     <ol class="timetable">
       <li>
         <div class="stamp"><span class="dow">Wed</span><span class="day">30</span><span class="mon">Dec</span></div>
-        <div><h3>Welcome to winter</h3><p class="where">Bradley, then home</p><p>Airport pickup at 3:39, a dinner made ahead and waiting, and an early night.</p></div>
+        <div><h3>Welcome to winter</h3><p class="where">Bradley, then home</p><p>Airport pickup at 3:39 and a dinner made ahead and waiting. The Fiesta Bowl playoff quarterfinal kicks off at 7:30 for anyone still awake.</p></div>
       </li>
       <li>
         <div class="stamp"><span class="dow">Thu</span><span class="day">31</span><span class="mon">Dec</span></div>
@@ -491,15 +548,15 @@
       </li>
       <li>
         <div class="stamp"><span class="dow">Fri</span><span class="day">1</span><span class="mon">Jan</span></div>
-        <div><h3>New Year's Day, nice and slow</h3><p class="where">East Haddam</p><p>Sleep in. A walk around Gillette Castle if the weather is kind, leftovers, a film, the fire. Nothing booked on a day when half of New England is closed.</p></div>
+        <div><h3>New Year's Day, nice and slow</h3><p class="where">East Haddam</p><p>Sleep in. A walk around Gillette Castle if the weather is kind, then leftovers, the fire, and three playoff quarterfinals on the couch: the Cotton, Peach and Rose Bowls. Nothing booked on a day when half of New England is closed.</p></div>
       </li>
       <li>
         <div class="stamp"><span class="dow">Sat</span><span class="day">2</span><span class="mon">Jan</span></div>
-        <div><h3>Hyde Park with Uncle Jeff</h3><p class="where">Hyde Park, New York: a day trip</p><p>All six of us at Uncle Jeff's for the day. Home the same night.</p></div>
+        <div><h3>Hyde Park with Uncle Jeff and Aunt Sue</h3><p class="where">Hyde Park, New York: a day trip</p><p>All six of us at Uncle Jeff and Aunt Sue's for the day. Home the same night.</p></div>
       </li>
       <li>
         <div class="stamp"><span class="dow">Sun</span><span class="day">3</span><span class="mon">Jan</span></div>
-        <div><h3>The Gris</h3><p class="where">Essex</p><p>A quiet day and a stroll down Main Street to the river, the steam train if it is running, then an early dinner at the Griswold Inn. Pack for the mountains.</p></div>
+        <div><h3>Essex and the Gris</h3><p class="where">Essex</p><p>A quiet day and a stroll down Main Street to the river, the steam train if it is running, then an early dinner at the Griswold Inn. Pack for the mountains.</p></div>
       </li>
       <li class="north">
         <div class="stamp"><span class="dow">Mon</span><span class="day">4</span><span class="mon">Jan</span></div>
@@ -515,7 +572,7 @@
       </li>
       <li>
         <div class="stamp"><span class="dow">Thu</span><span class="day">7</span><span class="mon">Jan</span></div>
-        <div><h3>Submarines, lights and lobster country <span class="must">Must eat</span></h3><p class="where">Groton and Mystic</p><p>A late start, then the Submarine Force Museum for Rich and downtown Mystic's bookshop and galleries. Half a million lights come on at five in Olde Mistick Village, and dinner is seafood at The Shipwright's Daughter.</p><span class="work"><img class="ic sm" src="https://img.icons8.com/?id=dkJjwk0X5JYU&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Optional working morning: you two start, Jesse catches up</span></div>
+        <div><h3>Mystic: shops, lights and lobster country <span class="must">Must eat</span></h3><p class="where">Mystic</p><p>A late start, then an afternoon in downtown Mystic's bookshop, galleries and boutiques. Half a million lights come on at five in Olde Mistick Village, and dinner is seafood at The Shipwright's Daughter.</p><span class="work"><img class="ic sm" src="https://img.icons8.com/?id=dkJjwk0X5JYU&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Optional working morning: we leave after lunch</span></div>
       </li>
       <li>
         <div class="stamp"><span class="dow">Fri</span><span class="day">8</span><span class="mon">Jan</span></div>
@@ -612,13 +669,13 @@
         <li><span><strong>Bradley airport</strong><span class="miles">Where you land. About 50 minutes from home.</span></span></li>
         <li><span><strong>East Haddam</strong><span class="miles">Home base, on the Connecticut River.</span></span></li>
         <li><span><strong>Mystic</strong><span class="miles">Shops, village lights and The Shipwright's Daughter. About 45 minutes.</span></span></li>
-        <li><span><strong>Hyde Park</strong><span class="miles">Uncle Jeff's, for the day. About 2 hours.</span></span></li>
-        <li><span><strong>Essex</strong><span class="miles">The Griswold Inn and the steam train. About 20 minutes.</span></span></li>
+        <li><span><strong>Hyde Park</strong><span class="miles">Uncle Jeff and Aunt Sue's, for the day. About 2 hours.</span></span></li>
+        <li><span><strong>Essex</strong><span class="miles">Main Street shops, the Griswold Inn and the steam train. About 20 minutes.</span></span></li>
         <li><span><strong>Bretton Woods</strong><span class="miles">The Omni Mount Washington. About 4 hours north.</span></span></li>
         <li><span><strong>Chester</strong><span class="miles">Shops, galleries and Grano Arso. About 15 minutes.</span></span></li>
         <li><span><strong>New Haven</strong><span class="miles">The Peabody and Pepe's. About 45 minutes.</span></span></li>
         <li><span><strong>Old Saybrook</strong><span class="miles">Darts at The Monkey Farm, then The Kate. About 25 minutes.</span></span></li>
-        <li><span><strong>Groton</strong><span class="miles">The Submarine Force Museum, ten minutes from Mystic.</span></span></li>
+        <li><span><strong>Groton</strong><span class="miles">Optional: the Submarine Force Museum, ten minutes from Mystic.</span></span></li>
       </ol>
     </div>
     <p class="credits">Drive times are estimates. The map is hand-drawn and roughly to scale.</p>
@@ -760,34 +817,44 @@
   <section class="sheet" id="shops">
     <div class="with-rock">
       <div>
-        <h2><span class="scr">Little shops</span> for art, books and treasures</h2>
-        <p class="lede">Two villages made for wandering with a coffee and coming home with something small. Winter hours are short in January, so check before you go.</p>
+        <h2><span class="scr">Little shops</span> for Alyssa: art, books and treasures</h2>
+        <p class="lede">Three villages made for wandering with a coffee and coming home with something small. Winter hours are short in January, so check before you go.</p>
       </div>
       <figure class="rock "><a href="https://commons.wikimedia.org/wiki/File:Norman_Rockwell_The_Book_of_Romance_-LHJ_painting_1927.jpg" data-t="The Book of Romance"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Norman%20Rockwell%20The%20Book%20of%20Romance%20-LHJ%20painting%201927.jpg?width=520" alt="Norman Rockwell, The Book of Romance, 1927" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, The Book of Romance, 1927</figcaption></figure>
     </div>
-    <div class="towns">
+    <div class="towns three">
       <div class="town">
         <h3>Chester</h3>
         <p class="sub">Fifteen minutes from home. Three blocks, a brook under Main Street.</p>
-        <dl>
-          <dt><img class="ic sm" src="https://img.icons8.com/?id=Xt5q8KnCd00x&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Art</dt><dd>Lori Warner Gallery for prints and paintings; Leif Nilsson's Spring Street Studio, a working painter's gallery.</dd>
-          <dt><img class="ic sm" src="https://img.icons8.com/?id=llnqvTERRls7&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Design and gifts</dt><dd>Swoon, beneath the Lori Warner Gallery, for art-minded gifts; Dina Varano for jewelry; Blackkat Leather for handmade leather.</dd>
-          <dt><img class="ic sm" src="https://img.icons8.com/?id=Mvbzy3ZDRcVj&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Clothes</dt><dd>Lark and Amber &amp; Lowell, two small boutiques.</dd>
-          <dt><img class="ic sm" src="https://img.icons8.com/?id=5Uep8TkByfEq&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Antiques and tchotchkes</dt><dd>Chester Americana Antiques &amp; Gallery, farm primitives with a streak of midcentury; The Wayfinder's Society; The Little Shop by Nora Murphy Country House.</dd>
-          <dt><img class="ic sm" src="https://img.icons8.com/?id=ChugQlss1ohB&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Books</dt><dd>Montgomery &amp; Taggert, a romance bookshop on Water Street.</dd>
-          <dt><img class="ic sm" src="https://img.icons8.com/?id=rMv4B3bzTLCX&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Coffee</dt><dd>Simon's Marketplace, the village living room.</dd>
-        </dl>
+        <p class="day">Friday, Jan 8, before Grano Arso</p>
+        <ul class="picks">
+          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong>Swoon</strong><br>Art-minded gifts, beneath the Lori Warner Gallery.</li>
+          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong>Dina Varano</strong><br>A designer's own jewelry boutique.</li>
+          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong>The Little Shop by Nora Murphy Country House</strong><br>Small country-house finds that fit in a suitcase.</li>
+        </ul>
+        <p class="also"><strong>Also on the walk:</strong> Lori Warner Gallery and Leif Nilsson's Spring Street Studio for art; Lark and Amber &amp; Lowell for clothes; Blackkat Leather; Chester Americana Antiques &amp; Gallery and The Wayfinder's Society for antiques; Montgomery &amp; Taggert, a romance bookshop on Water Street; coffee at Simon's Marketplace.</p>
+      </div>
+      <div class="town">
+        <h3>Essex</h3>
+        <p class="sub">Twenty minutes. Main Street runs straight down to the river.</p>
+        <p class="day">Sunday, Jan 3, before the Griswold Inn</p>
+        <ul class="picks">
+          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong>The RiverLane</strong><br>A women's clothing boutique.</li>
+          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong>Pough Interiors</strong><br>Things for the house, at the top of Main Street. One for two designers.</li>
+          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong>English Accents Antiques</strong><br>Small antiques at 4 North Main Street, open Thursday to Sunday.</li>
+        </ul>
+        <p class="also"><strong>Also on the walk:</strong> Essex Mercantile for clothing, artisan jewelry and gifts; Emmy's On Main for gifts; Old &amp; Beautiful, a gallery at 2 Main Street; the Connecticut River Museum at the foot of the street.</p>
       </div>
       <div class="town">
         <h3>Mystic</h3>
         <p class="sub">Forty-five minutes. A drawbridge downtown, and a storybook village up the road.</p>
-        <dl>
-          <dt><img class="ic sm" src="https://img.icons8.com/?id=ChugQlss1ohB&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Books</dt><dd>Bank Square Books downtown, independent since 1988; Alice's Haunted Little Bookshop in Olde Mistick Village.</dd>
-          <dt><img class="ic sm" src="https://img.icons8.com/?id=Xt5q8KnCd00x&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Art</dt><dd>The Finer Line Gallery; Trade Winds Gallery for marine paintings.</dd>
-          <dt><img class="ic sm" src="https://img.icons8.com/?id=llnqvTERRls7&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Tchotchkes worth the suitcase space</dt><dd>Mystic Knotwork, the country's oldest knot shop; Franklin's General Store in Olde Mistick Village.</dd>
-          <dt><img class="ic sm" src="https://img.icons8.com/?id=Mvbzy3ZDRcVj&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Clothes</dt><dd>Trove for the well-dressed gentleman; Mixed Bag for her.</dd>
-          <dt><img class="ic sm" src="https://img.icons8.com/?id=lu6RxiuUPAoc&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> While you're there</dt><dd>Olde Mistick Village is the open-air cluster where the lights are; downtown is the walkable stretch by the bridge.</dd>
-        </dl>
+        <p class="day">Thursday, Jan 7, before the lights</p>
+        <ul class="picks">
+          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong>Bank Square Books</strong><br>The downtown bookshop, independent since 1988.</li>
+          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong>Mystic Knotwork</strong><br>The country's oldest knot shop: tchotchkes worth the suitcase space.</li>
+          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong>Alice's Haunted Little Bookshop</strong><br>In Olde Mistick Village, where the lights are.</li>
+        </ul>
+        <p class="also"><strong>Also on the walk:</strong> The Finer Line Gallery; Trade Winds Gallery for marine paintings; Mixed Bag for her and Trove for the well-dressed gentleman; Franklin's General Store in the village.</p>
       </div>
     </div>
   </section>
@@ -801,11 +868,18 @@
       <figure class="rock l"><a href="https://commons.wikimedia.org/wiki/File:Norman_Rockwell_-_Painting_the_little_House_%281921%29.jpg" data-t="Painting the Little House"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Norman%20Rockwell%20-%20Painting%20the%20little%20House%20%281921%29.jpg?width=520" alt="Norman Rockwell, Painting the Little House, 1921" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, Painting the Little House, 1921</figcaption></figure>
     </div>
     <div class="extras">
+      <div class="extra game">
+        <h3><img class="ic" src="https://img.icons8.com/?id=76z7dzoFrHCN&amp;format=png&amp;size=96" alt="" width="40" height="40" loading="lazy" onerror="this.remove()"> Bowl season on the couch</h3>
+        <p class="who">College Football Playoff quarterfinals, live on TV.</p>
+        <p><strong>Wed, Dec 30, 7:30 pm:</strong> the Fiesta Bowl, played back home in Glendale, Arizona. Arrival night.</p>
+        <p><strong>Fri, Jan 1:</strong> the Cotton, Peach and Rose Bowls. Kickoff times come later. It is our stay-home day.</p>
+        <p>The semifinals are Jan 14 and 15, after you fly home. Teams are named on Dec 6.</p>
+      </div>
       <div class="extra">
         <h3><img class="ic" src="https://img.icons8.com/?id=9ZjCRte0dZwX&amp;format=png&amp;size=96" alt="" width="40" height="40" loading="lazy" onerror="this.remove()"> Submarine Force Museum</h3>
-        <p class="who">One for Rich. Groton, ten minutes from Mystic.</p>
+        <p class="who">Optional, and one for Rich. Groton, ten minutes from Mystic.</p>
         <p>Walk through USS Nautilus, the world's first nuclear-powered submarine and the first vessel to reach the North Pole under the ice. Working periscopes, a real control room, and free admission.</p>
-        <p>Open 9 to 4, Wednesday through Monday; closed Tuesdays. Jan 7 fits.</p>
+        <p>Open 9 to 4, Wednesday through Monday; closed Tuesdays. Not on the schedule; it slots in before Mystic on Jan 7 if wanted.</p>
         <p><a href="https://ussnautilus.org/museum-information/">Museum information</a></p>
       </div>
       <div class="extra">
@@ -925,6 +999,7 @@
 <footer>
   <figure class="rock l"><a href="https://commons.wikimedia.org/wiki/File:Grandpa%27s_Little_Ballerina-Norman_Rockwell-Saturday_Evening_Post-1923-02-03.png" data-t="Grandpa's Little Ballerina"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Grandpa%27s%20Little%20Ballerina-Norman%20Rockwell-Saturday%20Evening%20Post-1923-02-03.png?width=520" alt="Norman Rockwell, Grandpa's Little Ballerina, 1923" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, Grandpa's Little Ballerina, 1923</figcaption></figure>
   <span class="script foil">See you soon</span><br>
+  The Myer &times; Diaz Holiday Extravaganza, one season only.<br>
   Plans change with the weather. This page changes with them.<br>
   Paintings: Norman Rockwell covers and illustrations published 1913 to 1927, in the public domain in the United States, via Wikimedia Commons. See his later work at the <a href="https://www.nrm.org/">Norman Rockwell Museum</a>.<br>
   Photographs from Wikimedia Commons; each links to its source, author and license. Icons by <a href="https://icons8.com">Icons8</a>.
@@ -1008,6 +1083,12 @@ window.addEventListener('DOMContentLoaded', function () {
     })();
   }
   $('pop').addEventListener('click', function () { cork(false); });
+  window.addEventListener('load', function () {
+    var seen = false; try { seen = sessionStorage.getItem('mxd-hello'); sessionStorage.setItem('mxd-hello', '1'); } catch (e) {}
+    if (!seen && !still && typeof confetti === 'function') setTimeout(function () {
+      confetti({ particleCount: 120, spread: 100, startVelocity: 38, origin: { x: 0.5, y: 0.28 }, colors: gold, shapes: ['star', 'circle'], scalar: 1.1 });
+    }, 700);
+  });
 
   window.addEventListener('load', function () {
     // Drifting gold glitter behind the page (tsParticles).

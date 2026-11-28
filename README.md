@@ -1,4 +1,4 @@
-# A New England New Year
+# Myer x Diaz Holiday Extravaganza
 
 The plan for Alyssa and Rich's visit, December 30, 2026 to January 9, 2027.
 
