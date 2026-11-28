@@ -508,11 +508,17 @@
   .dv .dv2 { background-image: linear-gradient(180deg, #7af0ff 0%, #19c3e6 30%, #6b5cf0 58%, #b3168f 80%, #f0242e 100%); filter: drop-shadow(3px 3px 0 #ffc21f) drop-shadow(5px 6px 0 rgba(28,47,143,.55)); }
   .dv small { display: block; margin-top: .45rem; font-family: var(--holiday); font-size: .95rem; color: #1c2f8f; letter-spacing: .04em; }
   .dv:hover span, .dv:focus-visible span { animation: dvpop .5s ease; } @keyframes dvpop { 40% { transform: translateY(-5px) scale(1.05); } }
-  .wx { max-width: 1100px; margin: 0 auto; padding: 0 clamp(.75rem, 3vw, 1.5rem) .4rem; color: #fbf1d6; font-family: var(--holiday); font-size: .98rem; line-height: 1.35; }
-  .wxrow { display: flex; flex-wrap: wrap; gap: .1rem 1rem; align-items: center; }
+  .wx { max-width: 1100px; margin: 0 auto; padding: .15rem clamp(.75rem, 3vw, 1.5rem) .7rem; color: #fbf1d6; font-family: var(--holiday); font-size: .98rem; line-height: 1.35; }
+  .wxframe { padding: 4px; border-radius: 12px; background: var(--bronze); box-shadow: 0 2px 6px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,240,200,.55); }
+  .wxframe > .wxrow { background: #14233d; padding: .42rem .95rem; border-left: 1px solid #0a1424; border-right: 1px solid #0a1424; box-shadow: inset 0 0 14px rgba(0,0,0,.55); }
+  .wxframe > .wxrow:first-child { border-radius: 9px 9px 0 0; border-top: 1px solid #0a1424; border-bottom: 1px solid rgba(240,220,156,.28); }
+  .wxframe > .wxrow:last-child { border-radius: 0 0 9px 9px; border-bottom: 1px solid #0a1424; }
+  .wxrow { display: flex; flex-wrap: wrap; gap: .15rem 1.3rem; align-items: center; }
   .wx .sm { display: none; }
-  .wxlab { color: #f0dc9c; min-width: 13.5em; } .wx a { color: #fff; text-decoration: none; border-bottom: 1px dotted #f0dc9c; } .wx b { font-family: var(--display); font-weight: 900; color: #fff; }
-  .wx .yes { color: #bfe9ff; } .wx .no { color: #e9d8a8; } .wx .fl { display: inline-block; animation: flk 3s linear infinite; } @keyframes flk { to { transform: rotate(360deg); } }
+  .wxlab { color: #f0dc9c; min-width: 14.5em; font-style: italic; } .wx a { color: #fff; text-decoration: none; } .wx a:hover .dt, .wx a:focus .dt { text-decoration: underline; } .wx b { font-family: var(--display); font-weight: 900; color: #fff; }
+  .wx .dt { color: #d9c88f; font-size: .9em; } .wx .more { color: #e6ddc4; }
+  .wx .yes { color: #bfe9ff; } .wx .no { color: #f3dc98; } .wx .wait { color: #e6ddc4; }
+  .wx img.ico { display: inline-block; max-width: none; width: 1.7em; height: 1.7em; vertical-align: -.5em; margin: -.2em .2em -.2em .1em; filter: drop-shadow(0 1px 1px rgba(0,0,0,.6)); }
   .ledger { position: relative; margin: 1rem .6rem 0; }
   .roll { height: 26px; margin: 0 -14px; border-radius: 13px; background: linear-gradient(#d9c79a, #fbf3dc 28%, #cdb984 62%, #8f7b4c); box-shadow: 0 6px 10px -4px rgba(0,0,0,.55), inset 0 0 0 1px rgba(90,60,20,.35); position: relative; z-index: 1; }
   .roll::before, .roll::after { content: ""; position: absolute; top: -3px; width: 14px; height: 32px; border-radius: 5px; background: var(--brass); box-shadow: 0 2px 4px rgba(0,0,0,.5); } .roll::before { left: -6px; } .roll::after { right: -6px; }
@@ -537,7 +543,7 @@
   #clocknote { color: #d8cba6; font-style: italic; margin: .2rem auto .6rem; } .eve .rockrow { margin-top: 1rem; } .eve .rock { max-width: 170px; }
   .pop { font-size: 1rem; padding: .55rem 1.2rem; }
   @media (max-width: 820px) {
-    .wx .sm { display: inline; } .nav-inner { display: flex; } .wx { font-size: .9rem; padding-bottom: .35rem; } .wxlab { min-width: 6.8em; } .wx .lg, .wx .more { display: none; } .wxrow { gap: .1rem .7rem; flex-wrap: nowrap; }
+    .wx .sm { display: inline; } .nav-inner { display: flex; } .wx { font-size: .8rem; padding-bottom: .5rem; } .wxlab { min-width: 5.4em; } .wx .lg, .wx .more, .wx .dt { display: none; } .wxrow { gap: .1rem .45rem; flex-wrap: nowrap; white-space: nowrap; } .wxframe > .wxrow { padding: .32rem .5rem; overflow: hidden; } .wx img.ico { width: 1.5em; height: 1.5em; }
     .ledger { margin-inline: .5rem; } .ledger .checks span { font-size: 1.05rem; line-height: 1.3; padding-block: .62rem; } .ledger .checks label, .ledger-head { grid-template-columns: 2.2rem 1fr 3.2rem; }
     .ledger-body { background: #f8f0d8; max-height: 360px; } .ledger .checks li { border-bottom: 1px solid rgba(60,90,140,.32); }
     .dv span { -webkit-text-stroke-width: 1px; }
@@ -577,8 +583,10 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
     </ul>
   </div>
   <div class="wx" id="wx" hidden>
-    <div class="wxrow"><span class="wxlab"><span class="lg">Snow forecast, next 7 days</span><span class="sm">Snow, 7 days</span></span><a id="wx-ct" href="https://forecast.weather.gov/MapClick.php?lat=41.453&amp;lon=-72.461">CT &hellip;</a><a id="wx-nh" href="https://forecast.weather.gov/MapClick.php?lat=44.258&amp;lon=-71.441">NH &hellip;</a></div>
-    <div class="wxrow"><span class="wxlab"><span class="lg">Snow on the ground now</span><span class="sm">On the ground</span></span><span id="wd-ct">CT &hellip;</span><span id="wd-nh">NH &hellip;</span></div>
+    <div class="wxframe">
+      <div class="wxrow"><span class="wxlab"><span class="lg">Snow forecast for the visit</span><span class="sm">Snow forecast</span></span><a id="wx-ct" href="https://forecast.weather.gov/MapClick.php?lat=41.453&amp;lon=-72.461">CT &hellip;</a><a id="wx-nh" href="https://forecast.weather.gov/MapClick.php?lat=44.258&amp;lon=-71.441">NH &hellip;</a></div>
+      <div class="wxrow"><span class="wxlab"><span class="lg">Average snow depth, same dates</span><span class="sm">Avg depth</span></span><span id="wd-ct">CT &hellip;</span><span id="wd-nh">NH &hellip;</span></div>
+    </div>
   </div>
 </nav>
 
@@ -762,7 +770,7 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
       </li>
       <li>
         <div class="stamp"><span class="dow">Sat</span><span class="day">2</span><span class="mon">Jan</span></div>
-        <div><h3>Hyde Park with Uncle Jeff and Aunt Sue</h3><p class="where">Hyde Park, New York, about two hours each way</p><p>All six of us at Uncle Jeff and Aunt Sue's for the day. <strong>Alyssa and Rich stay the night</strong> in Hyde Park or Poughkeepsie, which frees the evening for a Poughkeepsie dart bar. The two of us drive home after dinner to the dogs.</p><p class="closed"><strong>The Culinary Institute of America is closed.</strong> Its restaurants shut for winter break from Dec 18 through Jan 7, so there is no CIA lunch or dinner on this trip.</p><div class="snaps"><figure class="snap"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Frederic%20Edwin%20Church%20-%20View%20from%20Olana%20in%20the%20Snow.jpg?width=960" alt="A painting of a snow-covered valley seen from a hilltop" onerror="this.closest('figure').remove()"><figcaption>The Hudson Valley in snow, painted from Olana by Frederic Church. <a href="https://commons.wikimedia.org/wiki/File:Frederic_Edwin_Church_-_View_from_Olana_in_the_Snow.jpg">Wikimedia Commons, public domain</a></figcaption></figure><figure class="snap"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Vanderbilt%20Mansion%20in%20the%20Winter.JPG?width=960" alt="The Vanderbilt Mansion in Hyde Park in winter" onerror="this.closest('figure').remove()"><figcaption>The Vanderbilt Mansion, Hyde Park. <a href="https://commons.wikimedia.org/wiki/File:Vanderbilt_Mansion_in_the_Winter.JPG">Photo: Wikimedia Commons</a></figcaption></figure><figure class="snap"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Christmas%20lights%20Main%20Street%20Poughkeepsie%2C%20NY.JPG?width=960" alt="Trees wrapped in Christmas lights on Main Street in Poughkeepsie at night" onerror="this.closest('figure').remove()"><figcaption>Main Street, Poughkeepsie, lit for Christmas. <a href="https://commons.wikimedia.org/wiki/File:Christmas_lights_Main_Street_Poughkeepsie%2C_NY.JPG">Photo: Wikimedia Commons</a></figcaption></figure></div></div>
+        <div><h3>Hyde Park with Uncle Jeff and Aunt Sue</h3><p class="where">Hyde Park, New York, about two hours each way</p><p>All six of us at Uncle Jeff and Aunt Sue's for the day. <strong>Alyssa and Rich stay the night</strong> in Hyde Park or Poughkeepsie, which frees the evening for a Poughkeepsie dart bar. The two of us drive home after dinner to the dogs.</p><p class="closed"><strong>The Culinary Institute of America is closed.</strong> Its restaurants shut for winter break from Dec 18 through Jan 7, so there is no CIA lunch or dinner on this trip.</p><div class="snaps"><figure class="snap"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Frederic%20Edwin%20Church%20-%20View%20from%20Olana%20in%20the%20Snow.jpg?width=960" alt="A painting of a snow-covered valley seen from a hilltop" onerror="this.closest('figure').remove()"><figcaption>The Hudson Valley in snow, painted from Olana by Frederic Church. <a href="https://commons.wikimedia.org/wiki/File:Frederic_Edwin_Church_-_View_from_Olana_in_the_Snow.jpg">Wikimedia Commons, public domain</a></figcaption></figure><figure class="snap"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Christmas%20lights%20Main%20Street%20Poughkeepsie%2C%20NY.JPG?width=960" alt="Trees wrapped in Christmas lights on Main Street in Poughkeepsie at night" onerror="this.closest('figure').remove()"><figcaption>Main Street, Poughkeepsie, lit for Christmas. <a href="https://commons.wikimedia.org/wiki/File:Christmas_lights_Main_Street_Poughkeepsie%2C_NY.JPG">Photo: Wikimedia Commons</a></figcaption></figure></div></div>
       </li>
       <li>
         <div class="stamp"><span class="dow">Sun</span><span class="day">3</span><span class="mon">Jan</span></div>
@@ -1533,26 +1541,61 @@ window.addEventListener('DOMContentLoaded', function () {
     document.addEventListener('keydown', function (e) { if (z.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
   })();
 
-  // ---------- Snow forecast and snow depth (Open-Meteo) ----------
+  // ---------- Snow for the visit dates only (Open-Meteo) ----------
+  // CT covers the whole stay, NH the Omni nights. Inside the 16-day forecast window the strip shows the forecast
+  // for those dates; before that it shows what the same dates did last winter, and says when the forecast opens.
   (function () {
     var box = $('wx'); if (!box || !window.fetch) return;
-    var url = 'https://api.open-meteo.com/v1/forecast?latitude=41.453,44.258&longitude=-72.461,-71.441&current=snow_depth&daily=snowfall_sum,precipitation_probability_max&forecast_days=7&timezone=America%2FNew_York';
+    var P = [{ k: 'ct', n: 'CT', from: '2026-12-30', to: '2027-01-09' }, { k: 'nh', n: 'NH', from: '2027-01-04', to: '2027-01-06' }];
+    var Q = 'latitude=41.453,44.258&longitude=-72.461,-71.441&daily=snowfall_sum&hourly=snow_depth&timezone=America%2FNew_York';
+    var ICO = { snow: 'https://img.icons8.com/?id=15356&format=png&size=96', sun: 'https://img.icons8.com/?id=15352&format=png&size=96', past: 'https://img.icons8.com/?id=18537&format=png&size=96' };
     var inch = function (n) { return n < 0.05 ? '0 in' : (n < 10 ? (Math.round(n * 10) / 10) : Math.round(n)) + ' in'; };
-    fetch(url).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
-      if (!Array.isArray(d) || d.length < 2) throw 0;
-      [['ct', 'CT'], ['nh', 'NH']].forEach(function (k, idx) {
-        var x = d[idx], sf = x.daily.snowfall_sum, pp = x.daily.precipitation_probability_max, tm = x.daily.time, tot = 0, best = 0, first = '';
-        sf.forEach(function (cm, i) { if (cm > 0.1) { tot += cm / 2.54; if ((pp[i] || 0) > best) best = pp[i] || 0; if (!first) first = new Date(tm[i] + 'T12:00').toLocaleDateString('en-US', { weekday: 'short' }); } });
-        var f = $('wx-' + k[0]), g = $('wd-' + k[0]);
-        f.textContent = ''; var lab = document.createElement('b'); lab.textContent = k[1] + ' '; f.appendChild(lab);
-        var sp = document.createElement('span');
-        if (tot > 0) { sp.className = 'yes'; var fl = document.createElement('span'); fl.className = 'fl'; fl.textContent = '❄'; sp.appendChild(fl); var pc = document.createElement('b'); pc.textContent = ' ' + best + '%'; sp.appendChild(pc); var mo = document.createElement('span'); mo.className = 'more'; mo.textContent = ' chance of snow, about ' + inch(tot) + ' from ' + first; sp.appendChild(mo); }
-        else { sp.className = 'no'; sp.textContent = '☁ none'; var m2 = document.createElement('span'); m2.className = 'more'; m2.textContent = ' in sight'; sp.appendChild(m2); }
-        f.appendChild(sp);
-        var depth = (x.current && x.current.snow_depth != null) ? x.current.snow_depth * 39.37 : null;
-        g.textContent = ''; var l2 = document.createElement('b'); l2.textContent = k[1] + ' '; g.appendChild(l2); g.appendChild(document.createTextNode(depth == null ? 'not reported' : inch(depth)));
+    var md = function (iso) { return new Date(iso + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
+    var shift = function (iso, days) { var t = new Date(iso + 'T12:00'); t.setDate(t.getDate() + days); return t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2); };
+    var lastYear = function (iso) { return (parseInt(iso.slice(0, 4), 10) - 1) + iso.slice(4); };
+    var el = function (tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+    var ico = function (src) { var i = el('img', 'ico'); i.src = src; i.alt = ''; i.onerror = function () { i.remove(); }; return i; };
+    // Sum snowfall and average depth over [from, to]; null when no day of the range is in the data.
+    var slice = function (x, from, to) {
+      var o = { days: 0, fall: 0, pop: null, depth: null, last: '' }, n = 0, sum = 0, d = x.daily || {}, h = x.hourly || {};
+      (d.time || []).forEach(function (t, i) {
+        if (t < from || t > to) return; o.days++; o.last = t;
+        var cm = (d.snowfall_sum || [])[i] || 0; o.fall += cm / 2.54;
+        var pp = (d.precipitation_probability_max || [])[i]; if (cm > 0.1 && pp != null && (o.pop == null || pp > o.pop)) o.pop = pp;
       });
-      box.hidden = false;
+      (h.time || []).forEach(function (t, i) { var day = t.slice(0, 10), v = (h.snow_depth || [])[i]; if (day < from || day > to || v == null) return; n++; sum += v; });
+      if (n) o.depth = sum / n * 39.37;
+      return o.days ? o : null;
+    };
+    var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { if (!Array.isArray(d) || d.length < 2) throw 0; return d; }); };
+    var fc = get('https://api.open-meteo.com/v1/forecast?' + Q + ',precipitation_probability_max&forecast_days=16').catch(function () { return null; });
+    var end = new Date().toISOString().slice(0, 10) > '2027-01-09';
+    var ar = get('https://archive-api.open-meteo.com/v1/archive?' + Q + '&start_date=2025-12-30&end_date=2026-01-09').catch(function () { return null; });
+    Promise.all([fc, ar]).then(function (r) {
+      var shown = 0;
+      P.forEach(function (p, idx) {
+        var f = $('wx-' + p.k), g = $('wd-' + p.k); f.textContent = ''; g.textContent = '';
+        var now = r[0] && !end ? slice(r[0][idx], p.from, p.to) : null;
+        var old = r[1] ? slice(r[1][idx], lastYear(p.from), lastYear(p.to)) : null;
+        var range = md(p.from) + ' to ' + md(p.to);
+        f.appendChild(el('b', '', p.n + ' ')); g.appendChild(el('b', '', p.n + ' '));
+        f.appendChild(el('span', 'dt', range + ' '));
+        if (now) {
+          shown++;
+          var part = now.last < p.to ? ' (through ' + md(now.last) + ' so far)' : '';
+          if (now.fall >= 0.05) { var y = el('span', 'yes'); y.appendChild(ico(ICO.snow)); y.appendChild(el('b', '', (now.pop != null ? now.pop + '%' : inch(now.fall)))); y.appendChild(el('span', 'more', (now.pop != null ? ' chance, about ' + inch(now.fall) : ' expected') + part)); f.appendChild(y); }
+          else { var z = el('span', 'no'); z.appendChild(ico(ICO.sun)); z.appendChild(el('b', '', 'none')); z.appendChild(el('span', 'more', ' in the forecast' + part)); f.appendChild(z); }
+          g.appendChild(document.createTextNode(now.depth == null ? 'not reported' : inch(now.depth))); g.appendChild(el('span', 'more', ' forecast average'));
+        } else {
+          var opens = md(shift(p.from, -15)), w = el('span', 'wait');
+          w.appendChild(ico(ICO.past));
+          if (old) { shown++; w.appendChild(el('b', '', inch(old.fall))); w.appendChild(el('span', 'lg', ' last winter')); w.appendChild(el('span', 'sm', ' last yr')); w.appendChild(el('span', 'more', '; forecast opens ' + opens)); }
+          else { w.appendChild(el('span', '', 'opens ')); w.appendChild(el('b', '', opens)); }
+          f.appendChild(w);
+          g.appendChild(document.createTextNode(old && old.depth != null ? inch(old.depth) : 'to come')); if (old && old.depth != null) { g.appendChild(el('span', 'lg', ' last winter')); g.appendChild(el('span', 'sm', ' last yr')); }
+        }
+      });
+      box.hidden = !(shown || r[0]);
     }).catch(function () { box.hidden = true; });
   })();
 
