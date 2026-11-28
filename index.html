@@ -452,8 +452,9 @@
   .mapbtn { font-family: var(--holiday); font-size: 1rem; padding: .3rem .9rem; border-radius: 999px; border: 1px solid #b08d3c; background: linear-gradient(#fffaf0, #efe2c2); color: #5b3a22; cursor: pointer; } .mapbtn.on { background: var(--brass); color: #2a1a0a; }
   #leaf { display: none; height: clamp(340px, 52vw, 520px); background: #e8dcc0; border: 10px solid #5b3a22; outline: 2px solid #b08d3c; outline-offset: -6px; box-shadow: inset 0 0 60px rgba(90,60,20,.45), 0 18px 30px -16px rgba(0,0,0,.6); }
   #map.has-leaf #leaf { display: block; } #map.has-leaf .map-frame svg, #map:not(.has-leaf) .mapbar { display: none; }
-  #leaf .leaflet-tile-pane { filter: sepia(.9) saturate(.75) contrast(.92) brightness(1.03) hue-rotate(-10deg); }
-  #leaf::after { content: ""; position: absolute; inset: 0; z-index: 450; pointer-events: none; background: radial-gradient(ellipse at center, rgba(120,80,30,0) 55%, rgba(90,55,15,.38) 100%), var(--grain); mix-blend-mode: multiply; }
+  #leaf .leaflet-tile-pane { filter: sepia(.7) saturate(.85) contrast(1.12) brightness(.93) hue-rotate(-8deg); }
+  #leaf svg, #leaf img { max-width: none; } #leaf .leaflet-attribution-flag { display: none !important; }
+  #leaf::after { content: ""; position: absolute; inset: 0; z-index: 450; pointer-events: none; background: radial-gradient(ellipse at center, rgba(120,80,30,0) 55%, rgba(90,55,15,.42) 100%), var(--grain), rgba(214,178,110,.22); mix-blend-mode: multiply; }
   .pin { width: 30px; height: 30px; border-radius: 50%; display: grid; place-content: center; background: #a32025; color: #fffaf0; border: 2px solid #f0dc9c; font: 700 15px/1 Georgia, serif; box-shadow: 0 3px 6px rgba(0,0,0,.6); }
   .pin.homepin { background: #17352b; width: 36px; height: 36px; font-size: 20px; } .pin.opt { background: #7a6a55; }
   .leaflet-popup-content-wrapper { background: #fbf6ea; border: 2px solid #b08d3c; border-radius: 4px; font-family: var(--serif); font-size: 1.02rem; } .leaflet-popup-content { margin: .5rem .7rem; }
@@ -474,6 +475,17 @@
     .peek { width: 86px; }
   }
   @media print { .carousel .cbtn, #totop, .menu-btn, .mapbar { display: none; } }
+
+  /* ================= Photo zoom ================= */
+  .ph img, .snap img, .slide img, .swatch img, .rock img, .scene img { cursor: zoom-in; }
+  #zoom { position: fixed; inset: 0; z-index: 100; display: grid; grid-template-columns: auto 1fr auto; align-items: center; background: rgba(8,14,11,.93); padding: 1rem; }
+  #zoom[hidden] { display: none; }
+  #zoom figure { margin: 0; display: grid; justify-items: center; gap: .5rem; min-width: 0; }
+  #zoom img { max-width: 100%; max-height: 82vh; width: auto; height: auto; border: 8px solid transparent; border-image: var(--brass) 1; background: #1c2f2a; box-shadow: 0 30px 80px rgba(0,0,0,.8); cursor: zoom-out; }
+  #zoom figcaption { color: #fbf1d6; font-style: italic; text-align: center; max-width: 60ch; }
+  #zoomx, .znav { font-size: 2rem; line-height: 1; width: 3rem; height: 3rem; border-radius: 50%; border: 1px solid #f0dc9c; background: var(--brass); color: #2a1a0a; cursor: pointer; }
+  #zoomx { position: absolute; right: 14px; top: 14px; z-index: 2; }
+  @media (max-width: 820px) { #zoom { grid-template-columns: 1fr; padding: .5rem; } .znav { position: absolute; bottom: 14px; } #zprev { left: 14px; } #znext { right: 14px; } #zoom img { max-height: 74vh; border-width: 5px; } }
 </style>
 <script>
 // Add ?check to the address to list every picture that failed to load.
@@ -575,7 +587,7 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
       <button class="cbtn next" type="button" aria-label="Next photo">&#8250;</button>
       <div class="dots" aria-hidden="true"></div>
     </div>
-    <p class="hint">Swipe, or use the arrows. It also turns the page by itself.</p>
+    <p class="hint">Swipe, or use the arrows. Tap any photo on the page to see it large.</p>
     <h3 class="sub3">Around town</h3>
     <div class="extras three">
       <div class="extra">
@@ -707,7 +719,7 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
       </li>
       <li>
         <div class="stamp"><span class="dow">Thu</span><span class="day">7</span><span class="mon">Jan</span></div>
-        <div><h3>Mystic: shops, lights and lobster country <span class="must">Must eat</span></h3><p class="where">Mystic</p><p>A late start, then an afternoon in downtown Mystic's bookshop, galleries and boutiques. Half a million lights come on at five in Olde Mistick Village, and dinner is seafood at The Shipwright's Daughter.</p><span class="work"><img class="ic sm" src="https://img.icons8.com/?id=dkJjwk0X5JYU&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Optional working morning: we leave after lunch</span><div class="snaps"><figure class="snap"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Caboose%20at%20Olde%20Mistick%20Village%2C%20December%202025.JPG?width=960" alt="A red caboose hung with Christmas wreaths at Olde Mistick Village" onerror="this.closest('figure').remove()"><figcaption>Olde Mistick Village in December. <a href="https://commons.wikimedia.org/wiki/File:Caboose_at_Olde_Mistick_Village%2C_December_2025.JPG">Photo: Wikimedia Commons</a></figcaption></figure></div></div>
+        <div><h3>Mystic: shops, lights and lobster country <span class="must">Must eat</span></h3><p class="where">Mystic</p><p>A late start, then an afternoon in downtown Mystic's bookshop, galleries and boutiques. Half a million lights come on at five in Olde Mistick Village, and dinner is seafood at The Shipwright's Daughter.</p><span class="work"><img class="ic sm" src="https://img.icons8.com/?id=dkJjwk0X5JYU&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Optional working morning: we leave after lunch</span><div class="snaps"><figure class="snap"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Mystic%20River%20Bascule%20Bridge%20in%20winter.JPG?width=960" alt="The Mystic River drawbridge and downtown Mystic, Connecticut, in winter" onerror="this.closest('figure').remove()"><figcaption>Downtown Mystic, Connecticut, and its drawbridge in winter. <a href="https://commons.wikimedia.org/wiki/File:Mystic_River_Bascule_Bridge_in_winter.JPG">Photo: Wikimedia Commons</a></figcaption></figure></div></div>
       </li>
       <li>
         <div class="stamp"><span class="dow">Fri</span><span class="day">8</span><span class="mon">Jan</span></div>
@@ -997,7 +1009,7 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
         <p class="also"><strong>More doors to try:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query=Chester+Gallery%2C+Chester%2C+CT">Chester Gallery</a> and <a href="https://www.google.com/maps/search/?api=1&amp;query=Leif+Nilsson+Spring+Street+Studio%2C+Chester%2C+CT">Leif Nilsson Spring Street Studio</a> for paintings; <a href="https://www.google.com/maps/search/?api=1&amp;query=Atmosphere+Arch+One+Glass%2C+Chester%2C+CT">Atmosphere Arch One Glass</a>, a glass studio at 51 Main Street; <a href="https://www.google.com/maps/search/?api=1&amp;query=The+French+Hen%2C+Chester%2C+CT">The French Hen</a> for gifts; <a href="https://www.google.com/maps/search/?api=1&amp;query=Lark%2C+Chester%2C+CT">Lark</a> and <a href="https://www.google.com/maps/search/?api=1&amp;query=Amber+%26+Lowell%2C+Chester%2C+CT">Amber &amp; Lowell</a> for clothes; <a href="https://www.google.com/maps/search/?api=1&amp;query=Blackkat+Leather%2C+Chester%2C+CT">Blackkat Leather</a> at 36 Main Street; <a href="https://www.google.com/maps/search/?api=1&amp;query=Chester+Americana+Antiques%2C+Chester%2C+CT">Chester Americana Antiques</a> and <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Wayfinder%27s+Society%2C+Chester%2C+CT">The Wayfinder's Society</a> for antiques; <a href="https://www.google.com/maps/search/?api=1&amp;query=Montgomery+%26+Taggert%2C+Chester%2C+CT">Montgomery &amp; Taggert</a>, a romance bookshop; a pint at <a href="https://www.google.com/maps/search/?api=1&amp;query=Little+House+Brewing+Company%2C+Chester%2C+CT">Little House Brewing Company</a>; coffee at <a href="https://www.google.com/maps/search/?api=1&amp;query=Simon%27s+Marketplace%2C+Chester%2C+CT">Simon's Marketplace</a>. <a href="https://visitchesterct.squarespace.com/shop">All Chester shops</a>.</p>
       </div>
       <div class="town">
-        <figure class="ph" data-fallback="Essex"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Main%20Street%2C%20Essex%20CT.jpg?width=960" alt="Main Street in Essex, Connecticut" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Main_Street%2C_Essex_CT.jpg">Photo: Wikimedia Commons, CC BY-SA 4.0</a></figcaption></figure>
+        <figure class="ph" data-fallback="Essex"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Valley%20Railroad%2C%20Essex%2C%20Connecticut%20Postcard.jpg?width=960" alt="A postcard of a steam locomotive and its train at the Essex station" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Valley_Railroad%2C_Essex%2C_Connecticut_Postcard.jpg">The Valley Railroad at Essex, from a postcard. Wikimedia Commons, CC BY 2.0</a></figcaption></figure>
         <h3>Essex</h3>
         <p class="sub">Twenty minutes. Main Street runs straight down to the river.</p>
         <p class="day">Sunday, Jan 3, before the Griswold Inn</p>
@@ -1010,11 +1022,11 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
         <p class="also"><strong>More doors to try:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query=English+Accents+Antiques%2C+Essex%2C+CT">English Accents Antiques</a>, on the corner as you come into the village, Thursday to Sunday; <a href="https://www.google.com/maps/search/?api=1&amp;query=Essex+Mercantile%2C+Essex%2C+CT">Essex Mercantile</a> for clothes and home accents; <a href="https://www.google.com/maps/search/?api=1&amp;query=Emmy%27s+On+Main%2C+Essex%2C+CT">Emmy's On Main</a> for gifts; <a href="https://www.google.com/maps/search/?api=1&amp;query=Toys+Ahoy%2C+Essex%2C+CT">Toys Ahoy</a>; <a href="https://www.ctvisit.com/listings/old-beautiful">Old &amp; Beautiful</a>, a gallery at 2 Main Street, Wednesday to Sunday; <a href="https://www.google.com/maps/search/?api=1&amp;query=Essex+Coffee+and+Tea+Company%2C+Essex%2C+CT">Essex Coffee &amp; Tea</a> to warm up; the <a href="https://www.google.com/maps/search/?api=1&amp;query=Connecticut+River+Museum%2C+Essex%2C+CT">Connecticut River Museum</a> at the water. <a href="https://essexct.com/shop">All Essex shops</a>.</p>
       </div>
       <div class="town">
-        <figure class="ph" data-fallback="Mystic"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Caboose%20at%20Olde%20Mistick%20Village%2C%20December%202025.JPG?width=960" alt="A red caboose hung with Christmas wreaths at Olde Mistick Village" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Caboose_at_Olde_Mistick_Village%2C_December_2025.JPG">Olde Mistick Village in December. Photo: Wikimedia Commons, CC BY-SA 4.0</a></figcaption></figure>
+        <figure class="ph" data-fallback="Mystic"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Draw%20Bridge%2C%20Mystic%20Conn%20%2877897%29.jpg?width=960" alt="A hand-tinted postcard of the drawbridge over the Mystic River" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Draw_Bridge%2C_Mystic_Conn_%2877897%29.jpg">The drawbridge at Mystic, Connecticut, on a 1930s postcard. Wikimedia Commons, public domain</a></figcaption></figure>
         <h3>Mystic</h3>
-        <p class="sub">Forty-five minutes. A drawbridge downtown, and a storybook village up the road.</p>
+        <p class="sub">Forty-five minutes. A drawbridge downtown in Mystic, Connecticut, and a storybook shopping village up the road.</p>
         <p class="day">Thursday, Jan 7, before the lights</p>
-        <p class="why"><strong>Why it feels like a Christmas card:</strong> two places in one. Downtown is 19th-century brick along the river, with about fifty shops in walking distance of a drawbridge that still lifts for boats. Olde Mistick Village is a car-free cluster of shops strung with more than half a million lights, lit nightly from five through January.</p>
+        <p class="why"><strong>Why it feels like a Christmas card:</strong> two places in one. Downtown is 19th-century brick along the river, with about fifty shops in walking distance of a drawbridge that still lifts for boats. Olde Mistick Village (that is how the village spells its name; it is in Mystic, Connecticut) is a car-free cluster of shops strung with more than half a million lights, lit nightly from five through January.</p>
         <ul class="picks">
           <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://mysticknotwork.com/">Mystic Knotwork</a></strong><br>Sailor-knot bracelets and rope work made by hand; the shop is now at the front of Olde Mistick Village.</li>
           <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Alice%27s+Haunted+Little+Bookshop%2C+27+Coogan+Blvd%2C+Mystic%2C+CT">Alice's Haunted Little Bookshop</a></strong><br>Mysteries and ghost stories in a Victorian library, in Olde Mistick Village.</li>
@@ -1198,6 +1210,7 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
   <figure class="peek l" data-at="#map"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Saturday%20Evening%20Post%201918-12-07.jpg?width=330" alt="" onerror="this.closest('figure').remove()"></figure>
   <figure class="peek r" data-at="#decide"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ghost%20of%20Christmas%20Present%20John%20Leech%201843.jpg?width=330" alt="" onerror="this.closest('figure').remove()"></figure>
 </div>
+<div id="zoom" role="dialog" aria-modal="true" aria-label="Enlarged photo" hidden><button type="button" id="zoomx" aria-label="Close">&times;</button><button type="button" class="znav" id="zprev" aria-label="Previous photo">&#8249;</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="znav" id="znext" aria-label="Next photo">&#8250;</button></div>
 <button id="totop" type="button" aria-label="Back to the top">&#8593; Top</button>
 <footer>
   <figure class="rock l"><a href="https://commons.wikimedia.org/wiki/File:Grandpa%27s_Little_Ballerina-Norman_Rockwell-Saturday_Evening_Post-1923-02-03.png" data-t="Grandpa's Little Ballerina"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Grandpa%27s%20Little%20Ballerina-Norman%20Rockwell-Saturday%20Evening%20Post-1923-02-03.png?width=500" alt="Norman Rockwell, Grandpa's Little Ballerina, 1923" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, Grandpa's Little Ballerina, 1923</figcaption></figure>
@@ -1404,6 +1417,7 @@ window.addEventListener('DOMContentLoaded', function () {
       [4, 'Hyde Park', 41.785, -73.933, 'Sat, Jan 2: Uncle Jeff and Aunt Sue'], [5, 'Essex', 41.353, -72.391, 'Sun, Jan 3: Main Street and the Griswold Inn'], [6, 'Bretton Woods', 44.258, -71.441, 'Jan 4 to 6: the Omni Mount Washington'],
       [7, 'Chester', 41.403, -72.451, 'Fri, Jan 8: shops and Grano Arso'], [8, 'New Haven', 41.308, -72.928, 'Thu, Dec 31: a museum and Pepe\'s'], [9, 'Old Saybrook', 41.292, -72.376, 'Fri, Jan 8: darts and The Kate'], [10, 'Groton', 41.387, -72.088, 'Optional: Submarine Force Museum'] ];
     var map = L.map(box, { scrollWheelZoom: false, dragging: !small, tap: false, zoomControl: true, attributionControl: true });
+    map.attributionControl.setPrefix(false);
     var got = 0, bad = 0;
     var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 13, minZoom: 6, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
     tiles.on('tileload', function () { got++; }); tiles.on('tileerror', function () { bad++; if (bad > 5 && !got) sec.classList.remove('has-leaf'); });
@@ -1421,6 +1435,28 @@ window.addEventListener('DOMContentLoaded', function () {
     if (small) map.on('click', function () { map.dragging.enable(); });
     sec.querySelectorAll('.mapbtn').forEach(function (b) { b.addEventListener('click', function () { sec.querySelectorAll('.mapbtn').forEach(function (x) { x.classList.toggle('on', x === b); }); view(b.getAttribute('data-view')); }); });
   });
+
+  // ---------- Tap any photo to see it large ----------
+  (function () {
+    var z = $('zoom'); if (!z) return;
+    var zi = z.querySelector('img'), zc = z.querySelector('figcaption'), list = [], at = 0, last = null;
+    var big = function (im) { var u = im.currentSrc || im.src; return u.indexOf('Special:FilePath') > -1 ? u.replace(/width=\d+/, 'width=1920') : u; };
+    var show = function (k) { at = (k + list.length) % list.length; var im = list[at], fig = im.closest('figure'), cap = fig && fig.querySelector('figcaption');
+      zi.src = im.currentSrc || im.src; var hi = big(im); if (hi !== zi.src) { var pre = new Image(); pre.onload = function () { if (list[at] === im) zi.src = hi; }; pre.src = hi; }
+      zi.alt = im.alt || ''; zc.textContent = cap ? cap.textContent.trim() : (im.alt || ''); };
+    var close = function () { z.hidden = true; document.documentElement.style.overflow = ''; if (last) last.focus && last.focus(); };
+    document.addEventListener('click', function (e) {
+      var im = e.target.closest && e.target.closest('.ph img, .snap img, .slide img, .swatch img, .rock img, .scene img');
+      if (!im || !im.naturalWidth) return;
+      e.preventDefault(); last = im;
+      list = Array.prototype.filter.call(document.querySelectorAll('.ph img, .snap img, .slide img, .swatch img, .rock img, .scene img'), function (x) { return x.naturalWidth > 0; });
+      z.hidden = false; document.documentElement.style.overflow = 'hidden'; show(list.indexOf(im)); $('zoomx').focus();
+    });
+    $('zoomx').addEventListener('click', close); zi.addEventListener('click', close);
+    z.addEventListener('click', function (e) { if (e.target === z) close(); });
+    $('zprev').addEventListener('click', function () { show(at - 1); }); $('znext').addEventListener('click', function () { show(at + 1); });
+    document.addEventListener('keydown', function (e) { if (z.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+  })();
 
   // Remember ticks on this device.
   var KEY = 'ne-new-year-decided', saved = {};
