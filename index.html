@@ -139,11 +139,6 @@
 
   /* ---------- Parallax snow country ---------- */
   #backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-  #backdrop .moon { position: absolute; right: 9%; top: 12%; width: clamp(70px, 9vw, 130px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 38% 36%, #fffdf2, #f3e6b8 70%); box-shadow: 0 0 60px 22px rgba(255,243,201,.28), 0 0 160px 70px rgba(255,243,201,.12); }
-  #backdrop .ridge { position: absolute; left: -4%; width: 108%; bottom: -26vh; will-change: transform; }
-  #backdrop .far { height: 80vh; fill: #1b4034; opacity: .75; }
-  #backdrop .mid { height: 66vh; fill: #0c211a; }
-  #backdrop .near { height: 50vh; } #backdrop .near .bank { fill: #dfeae4; } #backdrop .near .tree { fill: #081811; }
   #snowfield { position: absolute; inset: 0; width: 100%; height: 100%; }
   #progress { position: fixed; left: 0; top: 0; height: 4px; width: 100%; z-index: 40; transform: scaleX(0); transform-origin: 0 50%; background: var(--foil); background-size: 220% auto; pointer-events: none; }
   .puff { position: fixed; z-index: 45; width: 9px; height: 9px; margin: -4px 0 0 -4px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px 2px rgba(255,255,255,.7); pointer-events: none; }
@@ -159,6 +154,28 @@
   .nav .brand { font-size: 2.3rem; line-height: 1.25; }
   .masthead h1 .foil { -webkit-text-stroke: 1px rgba(138,106,43,.6); }
   .masthead .names { font-size: clamp(2.2rem, 6vw, 3.6rem); }
+
+
+  /* ---------- Paint and canvas ---------- */
+  :root { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.38'/%3E%3C/svg%3E");
+    --weave: repeating-linear-gradient(0deg, rgba(90,60,10,.055) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(90,60,10,.05) 0 1px, transparent 1px 3px); }
+  body { background: #14241f; }
+  #backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: #1c2f2a; }
+  #backdrop .painting { position: absolute; inset: -6% -4%; background-size: cover; background-position: center 40%; filter: saturate(.92) brightness(.82) contrast(1.05); will-change: transform; }
+  #backdrop .veil { position: absolute; inset: 0; background: linear-gradient(rgba(8,20,16,.6), rgba(8,20,16,.12) 35%, rgba(8,20,16,.2) 70%, rgba(8,20,16,.55)), var(--grain); }
+  .sheet { background-image: var(--grain), var(--weave); }
+  .town, .extra:not(.game), .outfitter, .ticket, .cast li:not(.star) { background-image: var(--grain); }
+  .scene img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .scene { min-height: 120px; }
+  .plate { font-family: var(--serif); font-style: italic; text-align: center; color: var(--soft); margin: .55rem 0 0; font-size: 1.02rem; }
+  .swatch { position: relative; z-index: 1; margin: clamp(1.5rem, 3.5vw, 2.5rem) 0 0; height: clamp(120px, 17vw, 210px); overflow: hidden; border: 6px solid transparent; border-image: linear-gradient(135deg, #7a5a22, #f7e7a9 28%, #c9a24b 52%, #8a6a2b 78%, #f1dc9a) 1; box-shadow: 0 22px 44px -18px rgba(0,0,0,.75); background: var(--spruce-deep); }
+  .swatch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.02); }
+  .swatch figcaption { position: absolute; right: 0; bottom: 0; background: rgba(8,22,17,.78); color: var(--paper); font-family: var(--holiday); font-size: .9rem; padding: .1rem .7rem; }
+  .swatch figcaption a { color: inherit; text-decoration: none; }
+  .town .ph, .outfitter .ph { margin: 0 0 .8rem; } .town .ph img, .outfitter .ph img { aspect-ratio: 16 / 9; }
+  .town ul.picks a, .town .also a { color: var(--spruce); text-decoration-color: var(--gilt); }
+  .links { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin: .6rem 0 0; }
+  .closed { background: #fbebeb; border-left: 5px solid var(--cranberry); padding: .5rem .8rem; margin: .6rem 0 0; }
 
   /* ---------- Sheets ---------- */
   main { padding-bottom: 3rem; }
@@ -331,7 +348,7 @@
     .flake { display: none; } html { scroll-behavior: auto; }
     .foil, .nav::after, .sheet::before, .bar.fun, .pop, .laurels li::before, .lights i, .marquee, .burst, .baubles b { animation: none; }
   }
-  @media print { body { background: #fff; } .nav, .flake, #glitter, #backdrop, #progress, #imgcheck, .lights, .pop, .marquee, .burst, .baubles { display: none; } .sheet, .cover-frame { box-shadow: none; } footer { color: #333; } }
+  @media print { body { background: #fff; } .nav, .flake, .swatch, #glitter, #backdrop, #progress, #imgcheck, .lights, .pop, .marquee, .burst, .baubles { display: none; } .sheet, .cover-frame { box-shadow: none; } footer { color: #333; } }
 </style>
 <script>
 // Add ?check to the address to list every picture that failed to load.
@@ -342,11 +359,9 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
 <body>
 
 <div id="backdrop" aria-hidden="true">
-  <div class="moon"></div>
-  <svg class="ridge far" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 320 L0 190 L55 122 L111 195 L187 148 L264 174 L333 136 L402 193 L474 146 L546 202 L594 151 L643 175 L705 53 L768 174 L818 137 L868 205 L930 145 L992 206 L1034 103 L1077 210 L1152 145 L1227 206 L1299 59 L1371 173 L1420 149 L1469 205 L1440 320 Z"/></svg>
-  <svg class="ridge mid" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M-8 143 L14 192 L-30 192 Z M-8 169 L26 218 L-42 218 Z M-8 194 L37 244 L-53 244 Z M-10 218 h4 V256 h-4 Z M32 162 L50 202 L14 202 Z M32 183 L60 224 L4 224 Z M32 204 L69 245 L-5 245 Z M30 224 h4 V256 h-4 Z M67 165 L85 204 L49 204 Z M67 185 L94 224 L40 224 Z M67 206 L103 245 L31 245 Z M65 224 h4 V256 h-4 Z M99 141 L122 191 L76 191 Z M99 167 L133 217 L65 217 Z M99 193 L145 243 L53 243 Z M97 217 h4 V256 h-4 Z M130 157 L150 200 L110 200 Z M130 179 L159 222 L101 222 Z M130 202 L169 244 L91 244 Z M128 222 h4 V256 h-4 Z M147 106 L177 172 L117 172 Z M147 141 L192 207 L102 207 Z M147 175 L207 241 L87 241 Z M145 207 h4 V256 h-4 Z M193 156 L213 199 L173 199 Z M193 179 L223 222 L163 222 Z M193 201 L232 244 L154 244 Z M191 222 h4 V256 h-4 Z M218 168 L235 206 L201 206 Z M218 188 L244 225 L192 225 Z M218 207 L252 245 L184 245 Z M216 225 h4 V256 h-4 Z M255 172 L271 208 L239 208 Z M255 191 L280 227 L230 227 Z M255 209 L288 245 L222 245 Z M253 227 h4 V256 h-4 Z M287 173 L303 208 L271 208 Z M287 191 L311 227 L263 227 Z M287 210 L319 245 L255 245 Z M285 227 h4 V256 h-4 Z M320 154 L340 198 L300 198 Z M320 177 L350 221 L290 221 Z M320 200 L360 244 L280 244 Z M318 221 h4 V256 h-4 Z M347 112 L376 175 L318 175 Z M347 145 L390 209 L304 209 Z M347 178 L405 242 L289 242 Z M345 209 h4 V256 h-4 Z M376 140 L399 191 L353 191 Z M376 166 L411 217 L341 217 Z M376 193 L422 243 L330 243 Z M374 217 h4 V256 h-4 Z M408 106 L438 172 L378 172 Z M408 141 L453 207 L363 207 Z M408 175 L468 241 L348 241 Z M406 207 h4 V256 h-4 Z M440 134 L464 187 L416 187 Z M440 162 L477 215 L403 215 Z M440 190 L489 243 L391 243 Z M438 215 h4 V256 h-4 Z M466 149 L487 195 L445 195 Z M466 173 L498 220 L434 220 Z M466 197 L508 244 L424 244 Z M464 220 h4 V256 h-4 Z M493 149 L514 195 L472 195 Z M493 173 L525 220 L461 220 Z M493 197 L535 244 L451 244 Z M491 220 h4 V256 h-4 Z M522 107 L552 173 L492 173 Z M522 141 L567 207 L477 207 Z M522 176 L582 241 L462 241 Z M520 207 h4 V256 h-4 Z M560 113 L589 176 L531 176 Z M560 146 L603 209 L517 209 Z M560 179 L618 242 L502 242 Z M558 209 h4 V256 h-4 Z M597 137 L621 189 L573 189 Z M597 164 L633 216 L561 216 Z M597 191 L644 243 L550 243 Z M595 216 h4 V256 h-4 Z M637 123 L664 181 L610 181 Z M637 153 L677 212 L597 212 Z M637 184 L690 242 L584 242 Z M635 212 h4 V256 h-4 Z M654 103 L685 171 L623 171 Z M654 138 L700 206 L608 206 Z M654 174 L716 241 L592 241 Z M652 206 h4 V256 h-4 Z M678 165 L696 204 L660 204 Z M678 185 L705 224 L651 224 Z M678 206 L714 245 L642 245 Z M676 224 h4 V256 h-4 Z M724 127 L750 184 L698 184 Z M724 157 L763 213 L685 213 Z M724 186 L776 243 L672 243 Z M722 213 h4 V256 h-4 Z M744 137 L768 189 L720 189 Z M744 164 L780 216 L708 216 Z M744 191 L791 243 L697 243 Z M742 216 h4 V256 h-4 Z M774 118 L802 179 L746 179 Z M774 150 L816 210 L732 210 Z M774 181 L829 242 L719 242 Z M772 210 h4 V256 h-4 Z M814 175 L830 210 L798 210 Z M814 193 L838 228 L790 228 Z M814 211 L846 246 L782 246 Z M812 228 h4 V256 h-4 Z M854 171 L871 207 L837 207 Z M854 190 L879 226 L829 226 Z M854 209 L887 245 L821 245 Z M852 226 h4 V256 h-4 Z M888 109 L918 174 L858 174 Z M888 143 L932 208 L844 208 Z M888 177 L947 242 L829 242 Z M886 208 h4 V256 h-4 Z M913 140 L936 191 L890 191 Z M913 166 L948 217 L878 217 Z M913 193 L959 243 L867 243 Z M911 217 h4 V256 h-4 Z M937 136 L961 188 L913 188 Z M937 163 L973 216 L901 216 Z M937 191 L985 243 L889 243 Z M935 216 h4 V256 h-4 Z M977 117 L1005 178 L949 178 Z M977 149 L1019 210 L935 210 Z M977 181 L1033 242 L921 242 Z M975 210 h4 V256 h-4 Z M1007 122 L1034 181 L980 181 Z M1007 153 L1047 212 L967 212 Z M1007 183 L1061 242 L953 242 Z M1005 212 h4 V256 h-4 Z M1023 169 L1040 206 L1006 206 Z M1023 188 L1049 226 L997 226 Z M1023 208 L1057 245 L989 245 Z M1021 226 h4 V256 h-4 Z M1060 120 L1087 180 L1033 180 Z M1060 151 L1101 211 L1019 211 Z M1060 182 L1115 242 L1005 242 Z M1058 211 h4 V256 h-4 Z M1105 172 L1121 208 L1089 208 Z M1105 191 L1130 227 L1080 227 Z M1105 209 L1138 245 L1072 245 Z M1103 227 h4 V256 h-4 Z M1115 141 L1138 191 L1092 191 Z M1115 167 L1149 217 L1081 217 Z M1115 193 L1161 243 L1069 243 Z M1113 217 h4 V256 h-4 Z M1166 107 L1196 173 L1136 173 Z M1166 141 L1211 207 L1121 207 Z M1166 176 L1226 241 L1106 241 Z M1164 207 h4 V256 h-4 Z M1198 123 L1225 181 L1171 181 Z M1198 153 L1238 212 L1158 212 Z M1198 184 L1251 242 L1145 242 Z M1196 212 h4 V256 h-4 Z M1217 131 L1242 186 L1192 186 Z M1217 160 L1254 214 L1180 214 Z M1217 188 L1267 243 L1167 243 Z M1215 214 h4 V256 h-4 Z M1261 136 L1285 188 L1237 188 Z M1261 163 L1297 216 L1225 216 Z M1261 191 L1309 243 L1213 243 Z M1259 216 h4 V256 h-4 Z M1271 121 L1298 180 L1244 180 Z M1271 152 L1312 211 L1230 211 Z M1271 183 L1325 242 L1217 242 Z M1269 211 h4 V256 h-4 Z M1313 159 L1332 201 L1294 201 Z M1313 181 L1342 223 L1284 223 Z M1313 203 L1351 245 L1275 245 Z M1311 223 h4 V256 h-4 Z M1353 166 L1371 205 L1335 205 Z M1353 186 L1379 225 L1327 225 Z M1353 206 L1388 245 L1318 245 Z M1351 225 h4 V256 h-4 Z M1380 173 L1396 208 L1364 208 Z M1380 191 L1404 227 L1356 227 Z M1380 210 L1412 245 L1348 245 Z M1378 227 h4 V256 h-4 Z M1402 144 L1424 193 L1380 193 Z M1402 169 L1435 218 L1369 218 Z M1402 195 L1447 244 L1357 244 Z M1400 218 h4 V256 h-4 Z M0 244 Q360 222 720 240 T1440 236 V320 H0 Z"/></svg>
+  <div class="painting" style="background-image: url('https://commons.wikimedia.org/wiki/Special:FilePath/George%20Henry%20Durrie%20-%20Winter%20in%20the%20Country.jpg?width=1920')"></div>
+  <div class="veil"></div>
   <canvas id="snowfield"></canvas>
-  <svg class="ridge near" viewBox="0 0 1440 320" preserveAspectRatio="none"><path class="bank" d="M0 150 Q240 90 520 140 T1020 120 T1440 150 V320 H0 Z"/><path class="tree" d="M-8 19 L24 88 L-40 88 Z M-8 55 L40 125 L-56 125 Z M-8 91 L55 161 L-71 161 Z M-10 125 h4 V176 h-4 Z M160 0 L196 78 L124 78 Z M160 41 L214 119 L106 119 Z M160 82 L231 160 L89 160 Z M158 119 h4 V176 h-4 Z M323 40 L350 100 L296 100 Z M323 71 L364 131 L282 131 Z M323 102 L378 162 L268 162 Z M321 131 h4 V176 h-4 Z M473 -7 L510 74 L436 74 Z M473 35 L529 117 L417 117 Z M473 78 L547 159 L399 159 Z M471 117 h4 V176 h-4 Z M640 -20 L680 67 L600 67 Z M640 26 L700 113 L580 113 Z M640 71 L720 159 L560 159 Z M638 113 h4 V176 h-4 Z M796 33 L825 96 L767 96 Z M796 66 L839 129 L753 129 Z M796 99 L854 162 L738 162 Z M794 129 h4 V176 h-4 Z M961 -20 L1001 67 L921 67 Z M961 26 L1021 113 L901 113 Z M961 71 L1041 159 L881 159 Z M959 113 h4 V176 h-4 Z M1116 -40 L1160 57 L1072 57 Z M1116 10 L1182 107 L1050 107 Z M1116 61 L1204 157 L1028 157 Z M1114 107 h4 V176 h-4 Z M1281 5 L1316 81 L1246 81 Z M1281 45 L1333 120 L1229 120 Z M1281 84 L1350 160 L1212 160 Z M1279 120 h4 V176 h-4 Z"/></svg>
 </div>
 <div id="glitter" aria-hidden="true"></div>
 <div id="progress" aria-hidden="true"></div>
@@ -392,106 +407,9 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
       <span>December 30, 2026 to January 9, 2027</span>
       <span id="countdown">Ten nights, one snow trip</span>
     </div>
-    <div class="scene" id="scene" aria-hidden="true">
-<svg viewBox="0 0 880 520" xmlns="http://www.w3.org/2000/svg" role="img">
-        <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#0f261f"/>
-            <stop offset="0.7" stop-color="#2c5a4b"/>
-            <stop offset="1" stop-color="#6f8f7c"/>
-          </linearGradient>
-          <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0" stop-color="#fff3c9" stop-opacity="0.55"/>
-            <stop offset="1" stop-color="#fff3c9" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <rect width="880" height="520" fill="url(#sky)"/>
-        <!-- moon and stars -->
-        <circle cx="690" cy="96" r="92" fill="url(#glow)"/>
-        <circle cx="690" cy="96" r="38" fill="#fdf3d2"/>
-        <g fill="#fdf3d2">
-          <circle cx="120" cy="70" r="1.8"/><circle cx="210" cy="130" r="1.3"/><circle cx="330" cy="58" r="1.6"/>
-          <circle cx="455" cy="110" r="1.2"/><circle cx="560" cy="48" r="1.7"/><circle cx="800" cy="170" r="1.3"/>
-          <circle cx="70" cy="180" r="1.2"/><circle cx="395" cy="170" r="1.4"/>
-        </g>
-        <!-- far hills -->
-        <path d="M0 330 C120 250 240 270 360 310 C480 250 620 240 760 300 C820 285 860 290 880 300 L880 520 L0 520 Z" fill="#cfdcd2"/>
-        <!-- far pines -->
-        <g fill="#1d4034">
-          <path d="M60 318 l14 -44 l14 44 z"/><path d="M92 322 l12 -36 l12 36 z"/>
-          <path d="M770 300 l14 -46 l14 46 z"/><path d="M806 304 l12 -38 l12 38 z"/><path d="M838 300 l10 -30 l10 30 z"/>
-        </g>
-        <!-- middle snowfield -->
-        <path d="M0 380 C160 330 300 350 440 372 C580 340 740 344 880 372 L880 520 L0 520 Z" fill="#e9efe6"/>
-
-        <!-- church -->
-        <g>
-          <rect x="250" y="280" width="120" height="90" fill="#fffaf0"/>
-          <path d="M240 284 L310 236 L380 284 Z" fill="#f1e9d6"/>
-          <rect x="292" y="196" width="36" height="52" fill="#fffaf0"/>
-          <path d="M286 198 L310 120 L334 198 Z" fill="#f1e9d6"/><path d="M310 120 L334 198 L310 198 Z" fill="#d9cfb8"/>
-          <rect x="309" y="104" width="2.5" height="20" fill="#c9a24b"/>
-          <rect x="302" y="110" width="16.5" height="2.5" fill="#c9a24b"/>
-          <rect x="303" y="210" width="14" height="22" rx="7" fill="#17352b"/>
-          <g fill="#f2c868">
-            <rect x="264" y="302" width="16" height="34" rx="8"/>
-            <rect x="302" y="302" width="16" height="34" rx="8"/>
-            <rect x="340" y="302" width="16" height="34" rx="8"/>
-          </g>
-          <rect x="300" y="344" width="20" height="26" fill="#a32025"/>
-          <!-- snow on roof -->
-          <path d="M240 284 L310 236 L380 284 L372 284 L310 244 L248 284 Z" fill="#fffaf0"/>
-        </g>
-
-        <!-- houses -->
-        <g>
-          <rect x="430" y="318" width="74" height="50" fill="#a32025"/>
-          <path d="M422 322 L467 288 L512 322 Z" fill="#fffaf0"/>
-          <rect x="444" y="334" width="14" height="16" fill="#f2c868"/>
-          <rect x="476" y="334" width="14" height="16" fill="#f2c868"/>
-          <rect x="488" y="292" width="10" height="20" fill="#7b1519"/>
-          <path d="M493 290 q-8 -14 2 -24 q10 -10 0 -24" fill="none" stroke="#dfe7de" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
-
-          <rect x="150" y="330" width="66" height="44" fill="#f1e9d6"/>
-          <path d="M142 334 L183 302 L224 334 Z" fill="#fffaf0"/>
-          <rect x="162" y="344" width="13" height="15" fill="#f2c868"/>
-          <rect x="190" y="344" width="13" height="15" fill="#f2c868"/>
-          <circle cx="183" cy="322" r="6" fill="#1d4034"/><circle cx="183" cy="322" r="2" fill="#a32025"/>
-        </g>
-
-        <!-- covered bridge -->
-        <g>
-          <path d="M560 392 q70 26 150 0 L710 410 L560 410 Z" fill="#9db3ad"/>
-          <rect x="566" y="344" width="138" height="46" fill="#a32025"/>
-          <path d="M556 348 L635 318 L714 348 Z" fill="#fffaf0"/>
-          <rect x="612" y="356" width="46" height="34" fill="#3a0d0f"/>
-          <g stroke="#7b1519" stroke-width="2">
-            <path d="M580 348 V390"/><path d="M596 348 V390"/><path d="M674 348 V390"/><path d="M690 348 V390"/>
-          </g>
-          <circle cx="635" cy="338" r="7" fill="#1d4034"/><circle cx="635" cy="338" r="2.4" fill="#a32025"/>
-        </g>
-
-        <!-- near pines with snow -->
-        <g>
-          <g fill="#17352b">
-            <path d="M40 470 L84 330 L128 470 Z"/><path d="M52 400 L84 300 L116 400 Z"/><path d="M62 340 L84 270 L106 340 Z"/>
-            <path d="M770 480 L818 320 L866 480 Z"/><path d="M783 404 L818 288 L853 404 Z"/><path d="M795 338 L818 258 L841 338 Z"/>
-          </g>
-          <g fill="#fffaf0" opacity="0.92">
-            <path d="M70 322 L84 276 L98 322 q-14 -10 -28 0z"/><path d="M60 386 L84 312 L108 386 q-24 -14 -48 0z"/>
-            <path d="M803 322 L818 266 L833 322 q-15 -10 -30 0z"/><path d="M792 390 L818 300 L844 390 q-26 -14 -52 0z"/>
-          </g>
-        </g>
-
-        <!-- foreground drift and fence -->
-        <path d="M0 440 C180 400 380 430 520 446 C660 420 780 424 880 446 L880 520 L0 520 Z" fill="#fffaf0"/>
-        <g stroke="#6b4a2f" stroke-width="5" stroke-linecap="round">
-          <path d="M150 440 V476"/><path d="M230 446 V482"/><path d="M310 452 V488"/><path d="M390 456 V492"/>
-          <path d="M150 452 L390 468"/><path d="M150 466 L390 482"/>
-        </g>
-        <g fill="#fffaf0"><ellipse cx="150" cy="438" rx="7" ry="3.5"/><ellipse cx="230" cy="444" rx="7" ry="3.5"/><ellipse cx="310" cy="450" rx="7" ry="3.5"/><ellipse cx="390" cy="454" rx="7" ry="3.5"/></g>
-      </svg>
-    </div>
+    <figure class="scene" id="scene"><a href="https://commons.wikimedia.org/wiki/File:George_Henry_Durrie_-_Farmyard_in_Winter_-_Google_Art_Project.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/George%20Henry%20Durrie%20-%20Farmyard%20in%20Winter%20-%20Google%20Art%20Project.jpg?width=1920" alt="Farmyard in Winter, a snow scene painted by George Henry Durrie of New Haven" onerror="this.remove()"></a>
+    </figure>
+    <p class="plate">George Henry Durrie of New Haven, <i>Farmyard in Winter</i>. He painted Connecticut winters like this one in the 1850s.</p>
     <p class="cover-foot">Fires, snow, small plates and all the hugs</p>
   </div>
 </header>
@@ -508,7 +426,7 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
           <div class="ticket"><img class="airline" src="https://img.icons8.com/?id=de31Jx2vDSMJ&amp;format=png&amp;size=96" alt="United Airlines" width="44" height="44" loading="lazy" onerror="this.remove()"><span class="way">Heading home</span><div class="big"><img class="ic" src="https://img.icons8.com/?id=rPgOLrpXBdzM&amp;format=png&amp;size=96" alt="" width="40" height="40" loading="lazy" onerror="this.remove()"> Sat, Jan 9</div><p>Bradley to Tucson on United. Leaves at 3:23 pm; we roll out around 12:45.</p></div>
         </div>
       </div>
-      <figure class="rock "><a href="https://commons.wikimedia.org/wiki/File:1922-12-02-Saturday-Evening-Post-Norman-Rockwell-cover-Christmas-Santa-with-Elves-no-logo-400.jpg" data-t="Santa with Elves"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/1922-12-02-Saturday-Evening-Post-Norman-Rockwell-cover-Christmas-Santa-with-Elves-no-logo-400.jpg?width=520" alt="Norman Rockwell, Santa with Elves, 1922" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, Santa with Elves, 1922</figcaption></figure>
+      <figure class="rock "><a href="https://commons.wikimedia.org/wiki/File:1922-12-02-Saturday-Evening-Post-Norman-Rockwell-cover-Christmas-Santa-with-Elves-no-logo-400.jpg" data-t="Santa with Elves"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/1922-12-02-Saturday-Evening-Post-Norman-Rockwell-cover-Christmas-Santa-with-Elves-no-logo-400.jpg?width=500" alt="Norman Rockwell, Santa with Elves, 1922" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, Santa with Elves, 1922</figcaption></figure>
     </div>
   </section>
 
@@ -573,6 +491,8 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
     </div>
   </section>
 
+  <figure class="swatch"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Love%20Song%20Norman%20Rockwell.jpg?width=1280" alt="" onerror="this.closest('figure').remove()"><figcaption><a href="https://commons.wikimedia.org/wiki/File:The_Love_Song_Norman_Rockwell.jpg">A detail from Norman Rockwell, The Love Song, 1926</a></figcaption></figure>
+
   <section class="sheet" id="days">
     <div class="with-rock">
       <div>
@@ -580,7 +500,7 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
         <p class="lede">Green stamps are the days up north. Everything is a proposal until you say otherwise.</p>
         <div class="note"><p><img class="ic sm" src="https://img.icons8.com/?id=dkJjwk0X5JYU&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> <strong>Working mornings are optional.</strong> Jesse may or may not be at his desk on a few weekday mornings. Nothing on the schedule depends on it: if he works, the day simply starts after lunch or you two go ahead with the car.</p></div>
       </div>
-      <figure class="rock l"><a href="https://commons.wikimedia.org/wiki/File:Norman-Rockwell-Daydreaming-bookeeper-adventure-1924.jpg" data-t="Daydreaming Bookkeeper"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Norman-Rockwell-Daydreaming-bookeeper-adventure-1924.jpg?width=520" alt="Norman Rockwell, Daydreaming Bookkeeper, 1924" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, Daydreaming Bookkeeper, 1924</figcaption></figure>
+      <figure class="rock l"><a href="https://commons.wikimedia.org/wiki/File:Norman-Rockwell-Daydreaming-bookeeper-adventure-1924.jpg" data-t="Daydreaming Bookkeeper"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Norman-Rockwell-Daydreaming-bookeeper-adventure-1924.jpg?width=500" alt="Norman Rockwell, Daydreaming Bookkeeper, 1924" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, Daydreaming Bookkeeper, 1924</figcaption></figure>
     </div>
     <ol class="timetable">
       <li>
@@ -593,11 +513,11 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
       </li>
       <li>
         <div class="stamp"><span class="dow">Fri</span><span class="day">1</span><span class="mon">Jan</span></div>
-        <div><h3>New Year's Day, nice and slow</h3><p class="where">East Haddam</p><p>Sleep in. A walk around Gillette Castle if the weather is kind, then leftovers, the fire, and three playoff quarterfinals on the couch: the Cotton, Peach and Rose Bowls. Nothing booked on a day when half of New England is closed.</p></div>
+        <div><h3>New Year's Day, nice and slow</h3><p class="where">East Haddam</p><p>Sleep in. A walk around <a href="https://www.google.com/maps/search/?api=1&amp;query=Gillette+Castle+State+Park%2C+East+Haddam%2C+CT">Gillette Castle</a> if the weather is kind, then leftovers, the fire, and three playoff quarterfinals on the couch: the Cotton, Peach and Rose Bowls. Nothing booked on a day when half of New England is closed.</p></div>
       </li>
       <li>
         <div class="stamp"><span class="dow">Sat</span><span class="day">2</span><span class="mon">Jan</span></div>
-        <div><h3>Hyde Park with Uncle Jeff and Aunt Sue</h3><p class="where">Hyde Park, New York: a day trip</p><p>All six of us at Uncle Jeff and Aunt Sue's for the day. Home the same night.</p></div>
+        <div><h3>Hyde Park with Uncle Jeff and Aunt Sue</h3><p class="where">Hyde Park, New York: a day trip</p><p>All six of us at Uncle Jeff and Aunt Sue's for the day. Home the same night.</p><p class="closed"><strong>The Culinary Institute of America is closed.</strong> Its restaurants shut for winter break from Dec 18 through Jan 7, so there is no CIA lunch or dinner on this trip.</p></div>
       </li>
       <li>
         <div class="stamp"><span class="dow">Sun</span><span class="day">3</span><span class="mon">Jan</span></div>
@@ -613,7 +533,7 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
       </li>
       <li class="north">
         <div class="stamp"><span class="dow">Wed</span><span class="day">6</span><span class="mon">Jan</span></div>
-        <div><h3>One more run, then home <span class="tag">snow trip</span></h3><p class="where">Bretton Woods, then East Haddam</p><p>Tubing, dog sledding, skating or the gondola for whoever wants it. Check out by eleven. Ice Castles on the way if it has opened.</p></div>
+        <div><h3>One more run, then home <span class="tag">snow trip</span></h3><p class="where">Bretton Woods, then East Haddam</p><p>Tubing, dog sledding, skating or the gondola for whoever wants it. Check out by eleven and drive home.</p></div>
       </li>
       <li>
         <div class="stamp"><span class="dow">Thu</span><span class="day">7</span><span class="mon">Jan</span></div>
@@ -643,7 +563,7 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
     </div>
     <p id="clocknote">until midnight in Connecticut</p>
     <button class="pop" id="pop" type="button"><img class="ic sm" src="https://img.icons8.com/?id=ClT6dyTsRTDi&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Pop the cork</button>
-    <div class="rockrow"><figure class="rock l"><a href="https://commons.wikimedia.org/wiki/File:Norman_Rockwell_Pardon_Me.jpg" data-t="Pardon Me"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Norman%20Rockwell%20Pardon%20Me.jpg?width=520" alt="Norman Rockwell, Pardon Me, 1918" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, Pardon Me, 1918</figcaption></figure></div>
+    <div class="rockrow"><figure class="rock l"><a href="https://commons.wikimedia.org/wiki/File:Norman_Rockwell_Pardon_Me.jpg" data-t="Pardon Me"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Norman%20Rockwell%20Pardon%20Me.jpg?width=500" alt="Norman Rockwell, Pardon Me, 1918" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, Pardon Me, 1918</figcaption></figure></div>
   </section>
 
   <section class="sheet" id="map">
@@ -726,18 +646,20 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
     <p class="credits">Drive times are estimates. The map is hand-drawn and roughly to scale.</p>
   </section>
 
+  <figure class="swatch"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Norman%20Rockwell%20The%20Book%20of%20Romance%20-LHJ%20painting%201927.jpg?width=1280" alt="" onerror="this.closest('figure').remove()"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Norman_Rockwell_The_Book_of_Romance_-LHJ_painting_1927.jpg">A detail from Norman Rockwell, The Book of Romance, 1927</a></figcaption></figure>
+
   <section class="sheet" id="places">
     <div class="with-rock">
       <div>
         <h2><span class="scr">Where we're going,</span> and why it's worth the drive</h2>
         <p class="lede">We did not pick these by accident.</p>
       </div>
-      <figure class="rock "><a href="https://commons.wikimedia.org/wiki/File:The_Love_Song_Norman_Rockwell.jpg" data-t="The Love Song"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Love%20Song%20Norman%20Rockwell.jpg?width=520" alt="Norman Rockwell, The Love Song, 1926" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, The Love Song, 1926</figcaption></figure>
+      <figure class="rock "><a href="https://commons.wikimedia.org/wiki/File:The_Love_Song_Norman_Rockwell.jpg" data-t="The Love Song"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Love%20Song%20Norman%20Rockwell.jpg?width=500" alt="Norman Rockwell, The Love Song, 1926" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, The Love Song, 1926</figcaption></figure>
     </div>
 <article class="place">
       <div class="shots two">
-        <figure class="ph" data-fallback="The Mount Washington"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Mt.%20Washington%20Hotel.jpg?width=900" alt="The white, red-roofed Mount Washington Hotel below the Presidential Range" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Mt._Washington_Hotel.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
-        <figure class="ph" data-fallback="Bretton Woods"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Mount%20Washington%20Hotel%2C%20Bretton%20Woods%2C%20NH.jpg?width=900" alt="The Mount Washington Hotel at Bretton Woods" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:The_Mount_Washington_Hotel,_Bretton_Woods,_NH.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
+        <figure class="ph" data-fallback="The Mount Washington"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Mt.%20Washington%20Hotel.jpg?width=960" alt="The white, red-roofed Mount Washington Hotel below the Presidential Range" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Mt._Washington_Hotel.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
+        <figure class="ph" data-fallback="Bretton Woods"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Mount%20Washington%20Hotel%2C%20Bretton%20Woods%2C%20NH.jpg?width=960" alt="The Mount Washington Hotel at Bretton Woods" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:The_Mount_Washington_Hotel,_Bretton_Woods,_NH.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
       </div>
       <div>
         <p class="when">Jan 4 to 6, Bretton Woods, New Hampshire</p>
@@ -750,12 +672,13 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
           <li>Next door to New Hampshire's largest ski area, with sleigh rides, sled dogs and a skating rink on the grounds.</li>
         </ul>
         <p><a href="https://www.omnihotels.com/hotels/bretton-woods-mount-washington">Visit the hotel's site</a></p>
+        <p class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Omni+Mount+Washington+Resort%2C+Bretton+Woods%2C+NH">Map</a></p>
       </div>
     </article>
 
     <article class="place">
       <div class="shots">
-        <figure class="ph tall" data-fallback="The Shipwright's Daughter"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/2025-07-12%20The%20Shipwright%27s%20Daughter.jpg?width=900" alt="The Shipwright's Daughter restaurant in downtown Mystic" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:2025-07-12_The_Shipwright%27s_Daughter.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
+        <figure class="ph tall" data-fallback="The Shipwright's Daughter"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/2025-07-12%20The%20Shipwright%27s%20Daughter.jpg?width=960" alt="The Shipwright's Daughter restaurant in downtown Mystic" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:2025-07-12_The_Shipwright%27s_Daughter.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
       </div>
       <div>
         <p class="when">Thu, Jan 7, Mystic <span class="must">Must eat</span></p>
@@ -768,13 +691,14 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
         </ul>
         <p>First, the lights: Olde Mistick Village strings up more than half a million of them, free, from five o'clock.</p>
         <p><a href="https://www.shipwrightsdaughter.com/press">See their press and photos</a></p>
+        <p class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Shipwright%27s+Daughter%2C+Mystic%2C+CT">Map</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Olde+Mistick+Village%2C+Mystic%2C+CT">Olde Mistick Village lights</a></p>
       </div>
     </article>
 
     <article class="place">
       <div class="shots two">
-        <figure class="ph" data-fallback="The Gris, since 1776"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/GRISWOLD%20INN%2C%20ESSEX%2C%20CT.jpg?width=900" alt="The white clapboard Griswold Inn on Main Street in Essex" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:GRISWOLD_INN,_ESSEX,_CT.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
-        <figure class="ph" data-fallback="The Tap Room"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Essex%20CT%20Griswold%20Inn%20interior%2001%20(9363070657).jpg?width=900" alt="The bar inside the Griswold Inn" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Essex_CT_Griswold_Inn_interior_01_(9363070657).jpg">Photo: Wikimedia Commons</a></figcaption></figure>
+        <figure class="ph" data-fallback="The Gris, since 1776"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/GRISWOLD%20INN%2C%20ESSEX%2C%20CT.jpg?width=960" alt="The white clapboard Griswold Inn on Main Street in Essex" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:GRISWOLD_INN,_ESSEX,_CT.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
+        <figure class="ph" data-fallback="The Tap Room"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Essex%20CT%20Griswold%20Inn%20interior%2001%20(9363070657).jpg?width=960" alt="The bar inside the Griswold Inn" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Essex_CT_Griswold_Inn_interior_01_(9363070657).jpg">Photo: Wikimedia Commons</a></figcaption></figure>
       </div>
       <div>
         <p class="when">Sun, Jan 3, Essex</p>
@@ -786,12 +710,13 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
           <li>Sea chantey nights for more than fifty years.</li>
         </ul>
         <p><a href="https://www.griswoldinn.com/">Visit the inn's site</a></p>
+        <p class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Griswold+Inn%2C+Essex%2C+CT">Map</a></p>
       </div>
     </article>
 
     <article class="place">
       <div class="shots">
-        <figure class="ph" data-fallback="Grano Arso"><img loading="lazy" src="images/grano-arso.jpg" alt="The dining room at Grano Arso in Chester" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://www.opentable.com/r/grano-restaurant-chester?rid=988669">Photos on their reservations page</a></figcaption></figure>
+        <figure class="ph" data-fallback="Main Street, Chester"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Main%20Street%2C%20Chester%20CT.jpg?width=960" alt="Main Street in Chester, Connecticut, the block Grano Arso sits on" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Main_Street%2C_Chester_CT.jpg">Main Street, Chester; Grano Arso is at number 6. Photo: Wikimedia Commons, CC BY-SA 4.0</a></figcaption></figure>
       </div>
       <div>
         <p class="when">Fri, Jan 8, Chester <span class="must">Must eat</span></p>
@@ -802,13 +727,14 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
           <li>Named the best Italian restaurant in Connecticut by The Daily Meal.</li>
           <li>Rated 4.9 out of 5 by more than 1,700 OpenTable diners.</li>
         </ul>
+        <p class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Grano+Arso%2C+6+Main+St%2C+Chester%2C+CT">Map</a> <a href="https://ctvisit.com/listings/grano-arso">More about it</a></p>
       </div>
     </article>
 
     <article class="place">
       <div class="shots two">
-        <figure class="ph" data-fallback="Frank Pepe's"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Frank%20Pepe%20(20663).jpg?width=900" alt="Frank Pepe Pizzeria Napoletana on Wooster Street" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Frank_Pepe_(20663).jpg">Photo: Rhododendrites, CC BY-SA 4.0</a></figcaption></figure>
-        <figure class="ph" data-fallback="White clam pie"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Frank%20pepe%20clam%20pie.jpg?width=900" alt="A white clam pizza at Frank Pepe's" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Frank_pepe_clam_pie.jpg">Photo: Wikimedia Commons, CC BY 2.0</a></figcaption></figure>
+        <figure class="ph" data-fallback="Frank Pepe's"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Frank%20Pepe%20(20663).jpg?width=960" alt="Frank Pepe Pizzeria Napoletana on Wooster Street" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Frank_Pepe_(20663).jpg">Photo: Rhododendrites, CC BY-SA 4.0</a></figcaption></figure>
+        <figure class="ph" data-fallback="White clam pie"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Frank%20pepe%20clam%20pie.jpg?width=960" alt="A white clam pizza at Frank Pepe's" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Frank_pepe_clam_pie.jpg">Photo: Wikimedia Commons, CC BY 2.0</a></figcaption></figure>
       </div>
       <div>
         <p class="when">Thu, Dec 31, New Haven</p>
@@ -820,12 +746,13 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
           <li>Called the best pizza on Earth by The Guardian in 2009.</li>
           <li>The white clam pie was named the best pizza in the country by The Daily Meal in 2013 and 2014.</li>
         </ul>
+        <p class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Frank+Pepe+Pizzeria+Napoletana%2C+Wooster+St%2C+New+Haven%2C+CT">Map and hours</a></p>
       </div>
     </article>
 
     <article class="place">
       <div class="shots">
-        <figure class="ph" data-fallback="Yale Peabody Museum"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Yale%20Peabody%20Museum%20(54106346944).jpg?width=1000" alt="The Yale Peabody Museum in New Haven" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Yale_Peabody_Museum_(54106346944).jpg">Photo: Ajay Suresh, via Wikimedia Commons</a></figcaption></figure>
+        <figure class="ph" data-fallback="Yale Peabody Museum"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Yale%20Peabody%20Museum%20(54106346944).jpg?width=960" alt="The Yale Peabody Museum in New Haven" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Yale_Peabody_Museum_(54106346944).jpg">Photo: Ajay Suresh, via Wikimedia Commons</a></figcaption></figure>
       </div>
       <div>
         <p class="when">Thu, Dec 31, New Haven</p>
@@ -838,12 +765,13 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
           <li>Free for everyone.</li>
         </ul>
         <p><a href="https://peabody.yale.edu/visit">Plan the visit</a></p>
+        <p class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Yale+Peabody+Museum%2C+New+Haven%2C+CT">Map</a></p>
       </div>
     </article>
 
     <article class="place">
       <div class="shots">
-        <figure class="ph" data-fallback="The Kate"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Katharine-Hepburn-Cultural-Arts-Center.jpg?width=900" alt="The Katharine Hepburn Cultural Arts Center in Old Saybrook" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Katharine-Hepburn-Cultural-Arts-Center.jpg">Photo: Wikimedia Commons, CC BY-SA 3.0</a></figcaption></figure>
+        <figure class="ph" data-fallback="The Kate"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Katharine-Hepburn-Cultural-Arts-Center.jpg?width=960" alt="The Katharine Hepburn Cultural Arts Center in Old Saybrook" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Katharine-Hepburn-Cultural-Arts-Center.jpg">Photo: Wikimedia Commons, CC BY-SA 3.0</a></figcaption></figure>
       </div>
       <div>
         <p class="when">Fri, Jan 8, Old Saybrook</p>
@@ -855,6 +783,7 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
           <li>Small enough that every seat is a good one.</li>
         </ul>
         <p><a href="https://www.thekate.org/events/">See what's on</a></p>
+        <p class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Kate%2C+Old+Saybrook%2C+CT">Map</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Monkey+Farm+Cafe%2C+571+Boston+Post+Rd%2C+Old+Saybrook%2C+CT">The Monkey Farm, for darts</a></p>
       </div>
     </article>
   </section>
@@ -865,41 +794,44 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
         <h2><span class="scr">Little shops</span> for Alyssa: art, books and treasures</h2>
         <p class="lede">Three villages made for wandering with a coffee and coming home with something small. Winter hours are short in January, so check before you go.</p>
       </div>
-      <figure class="rock "><a href="https://commons.wikimedia.org/wiki/File:Norman_Rockwell_The_Book_of_Romance_-LHJ_painting_1927.jpg" data-t="The Book of Romance"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Norman%20Rockwell%20The%20Book%20of%20Romance%20-LHJ%20painting%201927.jpg?width=520" alt="Norman Rockwell, The Book of Romance, 1927" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, The Book of Romance, 1927</figcaption></figure>
+      <figure class="rock "><a href="https://commons.wikimedia.org/wiki/File:Norman_Rockwell_The_Book_of_Romance_-LHJ_painting_1927.jpg" data-t="The Book of Romance"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Norman%20Rockwell%20The%20Book%20of%20Romance%20-LHJ%20painting%201927.jpg?width=500" alt="Norman Rockwell, The Book of Romance, 1927" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, The Book of Romance, 1927</figcaption></figure>
     </div>
     <div class="towns three">
       <div class="town">
+        <figure class="ph" data-fallback="Chester"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Main%20Street%2C%20Chester%20CT.jpg?width=960" alt="Shopfronts along Main Street in Chester" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Main_Street%2C_Chester_CT.jpg">Photo: Wikimedia Commons, CC BY-SA 4.0</a></figcaption></figure>
         <h3>Chester</h3>
         <p class="sub">Fifteen minutes from home. Three blocks, a brook under Main Street.</p>
         <p class="day">Friday, Jan 8, before Grano Arso</p>
         <ul class="picks">
-          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong>Swoon</strong><br>Art-minded gifts, beneath the Lori Warner Gallery.</li>
-          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong>Dina Varano</strong><br>A designer's own jewelry boutique.</li>
-          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong>The Little Shop by Nora Murphy Country House</strong><br>Small country-house finds that fit in a suitcase.</li>
+          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Swoon%2C+21+Main+St%2C+Chester%2C+CT">Swoon</a></strong><br>Art-and-design gifts at 21 Main Street, downstairs from the Lori Warner gallery.</li>
+          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://ctvisit.com/listings/dina-varano-gallery">Dina Varano Gallery</a></strong><br>A jeweler's own gallery at 27 Main Street; she makes the pieces by hand.</li>
+          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Lori+Warner+Gallery%2C+21+Main+St%2C+Chester%2C+CT">Lori Warner Studio/Gallery</a></strong><br>Prints, paintings and objects, upstairs from Swoon.</li>
         </ul>
-        <p class="also"><strong>Also on the walk:</strong> Lori Warner Gallery and Leif Nilsson's Spring Street Studio for art; Lark and Amber &amp; Lowell for clothes; Blackkat Leather; Chester Americana Antiques &amp; Gallery and The Wayfinder's Society for antiques; Montgomery &amp; Taggert, a romance bookshop on Water Street; coffee at Simon's Marketplace.</p>
+        <p class="also"><strong>Also on the walk:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query=Leif+Nilsson+Spring+Street+Studio%2C+Chester%2C+CT">Leif Nilsson Spring Street Studio</a> for art; <a href="https://www.google.com/maps/search/?api=1&amp;query=Lark%2C+Chester%2C+CT">Lark</a> at 4 Water Street and <a href="https://www.google.com/maps/search/?api=1&amp;query=Amber+%26+Lowell%2C+Chester%2C+CT">Amber &amp; Lowell</a> for clothes; <a href="https://www.google.com/maps/search/?api=1&amp;query=Blackkat+Leather%2C+Chester%2C+CT">Blackkat Leather</a>; <a href="https://www.google.com/maps/search/?api=1&amp;query=Chester+Americana+Antiques%2C+Chester%2C+CT">Chester Americana Antiques</a> and <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Wayfinder%27s+Society%2C+Chester%2C+CT">The Wayfinder's Society</a> for antiques; <a href="https://www.google.com/maps/search/?api=1&amp;query=Montgomery+%26+Taggert%2C+Chester%2C+CT">Montgomery &amp; Taggert</a>, a romance bookshop; coffee at <a href="https://www.google.com/maps/search/?api=1&amp;query=Simon%27s+Marketplace%2C+Chester%2C+CT">Simon's Marketplace</a>. <a href="https://visitchesterct.squarespace.com/shop">All Chester shops</a>.</p>
       </div>
       <div class="town">
+        <figure class="ph" data-fallback="Essex"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Main%20Street%2C%20Essex%20CT.jpg?width=960" alt="Main Street in Essex, Connecticut" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Main_Street%2C_Essex_CT.jpg">Photo: Wikimedia Commons, CC BY-SA 4.0</a></figcaption></figure>
         <h3>Essex</h3>
         <p class="sub">Twenty minutes. Main Street runs straight down to the river.</p>
         <p class="day">Sunday, Jan 3, before the Griswold Inn</p>
         <ul class="picks">
-          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong>The RiverLane</strong><br>A women's clothing boutique.</li>
-          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong>Pough Interiors</strong><br>Things for the house, at the top of Main Street. One for two designers.</li>
-          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong>English Accents Antiques</strong><br>Small antiques at 4 North Main Street, open Thursday to Sunday.</li>
+          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://theriverlane.com/">The RiverLane</a></strong><br>Women's clothing at 7 Main Street, with a men's shop at number 11 for Rich.</li>
+          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://noramurphycountryhouse.com">The Little Shop by Nora Murphy</a></strong><br>Country-house finds, vintage and new, at 8 Main Street. It moved here from Chester in 2025.</li>
+          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Pough+Interiors%2C+8+Main+St%2C+Essex%2C+CT">Pough Interiors</a></strong><br>A home design shop at 8 Main Street. One for two designers.</li>
         </ul>
-        <p class="also"><strong>Also on the walk:</strong> Essex Mercantile for clothing, artisan jewelry and gifts; Emmy's On Main for gifts; Old &amp; Beautiful, a gallery at 2 Main Street; the Connecticut River Museum at the foot of the street.</p>
+        <p class="also"><strong>Also on the walk:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query=English+Accents+Antiques%2C+Essex%2C+CT">English Accents Antiques</a>; <a href="https://www.google.com/maps/search/?api=1&amp;query=Essex+Mercantile%2C+Essex%2C+CT">Essex Mercantile</a>; <a href="https://www.ctvisit.com/listings/old-beautiful">Old &amp; Beautiful</a>, a gallery at 2 Main Street; the <a href="https://www.google.com/maps/search/?api=1&amp;query=Connecticut+River+Museum%2C+Essex%2C+CT">Connecticut River Museum</a> at the foot of the street. <a href="https://essexct.com/shop">All Essex shops</a>.</p>
       </div>
       <div class="town">
+        <figure class="ph" data-fallback="Mystic"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Caboose%20at%20Olde%20Mistick%20Village%2C%20December%202025.JPG?width=960" alt="A red caboose hung with Christmas wreaths at Olde Mistick Village" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Caboose_at_Olde_Mistick_Village%2C_December_2025.JPG">Olde Mistick Village in December. Photo: Wikimedia Commons, CC BY-SA 4.0</a></figcaption></figure>
         <h3>Mystic</h3>
         <p class="sub">Forty-five minutes. A drawbridge downtown, and a storybook village up the road.</p>
         <p class="day">Thursday, Jan 7, before the lights</p>
         <ul class="picks">
-          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong>Bank Square Books</strong><br>The downtown bookshop, independent since 1988.</li>
-          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong>Mystic Knotwork</strong><br>The country's oldest knot shop: tchotchkes worth the suitcase space.</li>
-          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong>Alice's Haunted Little Bookshop</strong><br>In Olde Mistick Village, where the lights are.</li>
+          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://mysticknotwork.com/">Mystic Knotwork</a></strong><br>Sailor-knot bracelets and rope work made by hand; the shop is now at the front of Olde Mistick Village.</li>
+          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Alice%27s+Haunted+Little+Bookshop%2C+27+Coogan+Blvd%2C+Mystic%2C+CT">Alice's Haunted Little Bookshop</a></strong><br>Mysteries and ghost stories in a Victorian library, in Olde Mistick Village.</li>
+          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Bank+Square+Books%2C+80+Stonington+Rd%2C+Mystic%2C+CT">Bank Square Books</a></strong><br>The big independent bookshop. It left downtown in 2024 and is now at 80 Stonington Road, a short drive.</li>
         </ul>
-        <p class="also"><strong>Also on the walk:</strong> The Finer Line Gallery; Trade Winds Gallery for marine paintings; Mixed Bag for her and Trove for the well-dressed gentleman; Franklin's General Store in the village.</p>
+        <p class="also"><strong>Also on the walk:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Finer+Line+Gallery%2C+Mystic%2C+CT">The Finer Line Gallery</a>; <a href="https://www.google.com/maps/search/?api=1&amp;query=Trade+Winds+Gallery%2C+Mystic%2C+CT">Trade Winds Gallery</a> for marine paintings; <a href="https://www.google.com/maps/search/?api=1&amp;query=Mixed+Bag%2C+Mystic%2C+CT">Mixed Bag</a> for her and <a href="https://www.google.com/maps/search/?api=1&amp;query=Trove%2C+Mystic%2C+CT">Trove</a> for him; <a href="https://www.google.com/maps/search/?api=1&amp;query=Franklin%27s+General+Store%2C+Olde+Mistick+Village%2C+Mystic%2C+CT">Franklin's General Store, Olde Mistick Village</a>.</p>
       </div>
     </div>
   </section>
@@ -910,7 +842,7 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
         <h2><span class="scr">Optional extras</span> if the mood strikes</h2>
         <p class="lede">Nothing here is booked. Pick what sounds good.</p>
       </div>
-      <figure class="rock l"><a href="https://commons.wikimedia.org/wiki/File:Norman_Rockwell_-_Painting_the_little_House_%281921%29.jpg" data-t="Painting the Little House"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Norman%20Rockwell%20-%20Painting%20the%20little%20House%20%281921%29.jpg?width=520" alt="Norman Rockwell, Painting the Little House, 1921" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, Painting the Little House, 1921</figcaption></figure>
+      <figure class="rock l"><a href="https://commons.wikimedia.org/wiki/File:Norman_Rockwell_-_Painting_the_little_House_%281921%29.jpg" data-t="Painting the Little House"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Norman%20Rockwell%20-%20Painting%20the%20little%20House%20%281921%29.jpg?width=500" alt="Norman Rockwell, Painting the Little House, 1921" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, Painting the Little House, 1921</figcaption></figure>
     </div>
     <div class="extras">
       <div class="extra game">
@@ -944,6 +876,8 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
     </div>
   </section>
 
+  <figure class="swatch"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Norman%20Rockwell%20-%20Painting%20the%20little%20House%20%281921%29.jpg?width=1280" alt="" onerror="this.closest('figure').remove()"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Norman_Rockwell_-_Painting_the_little_House_%281921%29.jpg">A detail from Norman Rockwell, Painting the Little House, 1921</a></figcaption></figure>
+
   <section class="sheet" id="snow">
     <div class="with-rock">
       <div>
@@ -959,7 +893,7 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
     </ul>
         <p>Early January is early for snowmobile trails. If they are not open at Bretton Woods, the same outfitter runs a second base half an hour away.</p>
       </div>
-      <figure class="rock "><a href="https://commons.wikimedia.org/wiki/File:1913-12-Boys-Life-Norman-Rockwell-cover-Santa-and-Scouts-in-Snow-400.jpg" data-t="Santa and Scouts in Snow"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/1913-12-Boys-Life-Norman-Rockwell-cover-Santa-and-Scouts-in-Snow-400.jpg?width=520" alt="Norman Rockwell, Santa and Scouts in Snow, 1913" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, Santa and Scouts in Snow, 1913</figcaption></figure>
+      <figure class="rock "><a href="https://commons.wikimedia.org/wiki/File:1913-12-Boys-Life-Norman-Rockwell-cover-Santa-and-Scouts-in-Snow-400.jpg" data-t="Santa and Scouts in Snow"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/1913-12-Boys-Life-Norman-Rockwell-cover-Santa-and-Scouts-in-Snow-400.jpg?width=500" alt="Norman Rockwell, Santa and Scouts in Snow, 1913" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, Santa and Scouts in Snow, 1913</figcaption></figure>
     </div>
   </section>
 
@@ -968,24 +902,28 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
     <p class="lede">Four makers who have been dressing people for this weather for a long time. No need to buy any of it: we have spares, and the snowmobile outfitter rents outerwear.</p>
 <div class="outfitters">
       <div class="outfitter">
+        <figure class="ph" data-fallback="L.L.Bean"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/L.L.%20Bean%20entrance%20and%20boot.jpg?width=960" alt="The giant Bean Boot outside the L.L.Bean flagship store in Freeport, Maine" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:L.L._Bean_entrance_and_boot.jpg">The flagship store in Freeport. Photo: Wikimedia Commons, CC BY 4.0</a></figcaption></figure>
         <h3><img class="ic" src="https://img.icons8.com/?id=7Q1VgJwRVnce&amp;format=png&amp;size=96" alt="" width="34" height="34" loading="lazy" onerror="this.remove()"> L.L.Bean</h3>
         <p class="from">Freeport, Maine, since 1912</p>
         <ul><li>Bean Boots, the rubber-bottomed original</li><li>Flannel shirts and wool socks</li><li>Down parkas built for a Maine winter</li></ul>
         <a href="https://www.llbean.com/">Shop L.L.Bean</a>
       </div>
       <div class="outfitter">
+        <figure class="ph" data-fallback="Sorel"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Sorel%20Scott%20Downey%20snowboarding%20boots%2020230606%20001.jpg?width=960" alt="A pair of black Sorel winter boots" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Sorel_Scott_Downey_snowboarding_boots_20230606_001.jpg">Photo: Wikimedia Commons, CC BY 4.0</a></figcaption></figure>
         <h3><img class="ic" src="https://img.icons8.com/?id=0bnWYA0ITAdD&amp;format=png&amp;size=96" alt="" width="34" height="34" loading="lazy" onerror="this.remove()"> Sorel</h3>
         <p class="from">Snow boots, born in Canada</p>
         <ul><li>The Caribou, the classic felt-lined pac boot</li><li>Waterproof and warm for standing in snow</li></ul>
         <a href="https://www.sorel.com/">Shop Sorel</a>
       </div>
       <div class="outfitter">
+        <figure class="ph" data-fallback="Pendleton"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pendleton%20Woolen%20Mills.jpg?width=960" alt="The brick Pendleton Woolen Mills building in Pendleton, Oregon" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Pendleton_Woolen_Mills.jpg">The mill in Pendleton, Oregon. Photo: Wikimedia Commons</a></figcaption></figure>
         <h3><img class="ic" src="https://img.icons8.com/?id=tUhjEGeBJ62n&amp;format=png&amp;size=96" alt="" width="34" height="34" loading="lazy" onerror="this.remove()"> Pendleton</h3>
         <p class="from">Woolen mills in the Pacific Northwest</p>
         <ul><li>National Park striped wool blankets</li><li>Wool board shirts and scarves</li><li>What you want on your lap in the sleigh</li></ul>
         <a href="https://www.pendleton-usa.com/">Shop Pendleton</a>
       </div>
       <div class="outfitter">
+        <figure class="ph" data-fallback="Burton"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Burtons%2C%20Burtons%20everywhere%20%2826903301882%29.jpg?width=960" alt="A rack of Burton snowboards" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Burtons%2C_Burtons_everywhere_%2826903301882%29.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
         <h3><img class="ic" src="https://img.icons8.com/?id=5esfsIY8G6W1&amp;format=png&amp;size=96" alt="" width="34" height="34" loading="lazy" onerror="this.remove()"> Burton</h3>
         <p class="from">Burlington, Vermont, since 1977</p>
         <ul><li>Waterproof mittens and gloves</li><li>Base layers and shell jackets</li><li>Made by snowboarders, so made for cold hands</li></ul>
@@ -1004,16 +942,17 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
           <li><label><input type="checkbox" data-k="room"><span>Which room at the Omni: Deluxe, Mountain View, Corner Vista or Presidential Wing?</span></label></li>
           <li><label><input type="checkbox" data-k="sleds"><span>Snowmobiles: a sled each, or two to a sled? Drivers need a license.</span></label></li>
           <li><label><input type="checkbox" data-k="dogs"><span>Dog sledding: yes or no? It books separately.</span></label></li>
-          <li><label><input type="checkbox" data-k="castles"><span>Ice Castles, if it is open: worth the stop on the way home?</span></label></li>
           <li><label><input type="checkbox" data-k="mornings"><span>Dinner times for the two must-eats: The Shipwright's Daughter around 6 on Jan 7, Grano Arso at 5:15 on Jan 8?</span></label></li>
           <li><label><input type="checkbox" data-k="train"><span>The steam train, if it is running: yes or no?</span></label></li>
           <li><label><input type="checkbox" data-k="gris"><span>The Griswold Inn: early dinner, or the Sunday Hunt Breakfast?</span></label></li>
           <li><label><input type="checkbox" data-k="missing"><span>Anything on your own list that is missing here?</span></label></li>
         </ul>
       </div>
-      <figure class="rock l"><a href="https://commons.wikimedia.org/wiki/File:Norman_Rockwell_Santa_and_expense_book.jpg" data-t="Santa and Expense Book"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Norman%20Rockwell%20Santa%20and%20expense%20book.jpg?width=520" alt="Norman Rockwell, Santa and Expense Book, 1920" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, Santa and Expense Book, 1920</figcaption></figure>
+      <figure class="rock l"><a href="https://commons.wikimedia.org/wiki/File:Norman_Rockwell_Santa_and_expense_book.jpg" data-t="Santa and Expense Book"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Norman%20Rockwell%20Santa%20and%20expense%20book.jpg?width=500" alt="Norman Rockwell, Santa and Expense Book, 1920" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, Santa and Expense Book, 1920</figcaption></figure>
     </div>
   </section>
+
+  <figure class="swatch"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Norman%20Rockwell%20Santa%20and%20expense%20book.jpg?width=1280" alt="" onerror="this.closest('figure').remove()"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Norman_Rockwell_Santa_and_expense_book.jpg">A detail from Norman Rockwell, Santa and Expense Book, 1920</a></figcaption></figure>
 
   <section class="sheet" id="pack">
     <div class="with-rock">
@@ -1035,14 +974,14 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
       <li>Lip balm and hand lotion</li>
     </ul>
       </div>
-      <figure class="rock "><a href="https://commons.wikimedia.org/wiki/File:1921-01-29-The-Literary-Digest-Norman-Rockwell-cover-Mother-Tucking-Children-400-Digimarc.jpg" data-t="Mother Tucking Children into Bed"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/1921-01-29-The-Literary-Digest-Norman-Rockwell-cover-Mother-Tucking-Children-400-Digimarc.jpg?width=520" alt="Norman Rockwell, Mother Tucking Children into Bed, 1921" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, Mother Tucking Children into Bed, 1921</figcaption></figure>
+      <figure class="rock "><a href="https://commons.wikimedia.org/wiki/File:1921-01-29-The-Literary-Digest-Norman-Rockwell-cover-Mother-Tucking-Children-400-Digimarc.jpg" data-t="Mother Tucking Children into Bed"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/1921-01-29-The-Literary-Digest-Norman-Rockwell-cover-Mother-Tucking-Children-400-Digimarc.jpg?width=500" alt="Norman Rockwell, Mother Tucking Children into Bed, 1921" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, Mother Tucking Children into Bed, 1921</figcaption></figure>
     </div>
   </section>
 
 </main>
 
 <footer>
-  <figure class="rock l"><a href="https://commons.wikimedia.org/wiki/File:Grandpa%27s_Little_Ballerina-Norman_Rockwell-Saturday_Evening_Post-1923-02-03.png" data-t="Grandpa's Little Ballerina"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Grandpa%27s%20Little%20Ballerina-Norman%20Rockwell-Saturday%20Evening%20Post-1923-02-03.png?width=520" alt="Norman Rockwell, Grandpa's Little Ballerina, 1923" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, Grandpa's Little Ballerina, 1923</figcaption></figure>
+  <figure class="rock l"><a href="https://commons.wikimedia.org/wiki/File:Grandpa%27s_Little_Ballerina-Norman_Rockwell-Saturday_Evening_Post-1923-02-03.png" data-t="Grandpa's Little Ballerina"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Grandpa%27s%20Little%20Ballerina-Norman%20Rockwell-Saturday%20Evening%20Post-1923-02-03.png?width=500" alt="Norman Rockwell, Grandpa's Little Ballerina, 1923" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, Grandpa's Little Ballerina, 1923</figcaption></figure>
   <span class="script foil">See you soon</span><br>
   The Myer &times; Diaz Holiday Extravaganza, one season only.<br>
   Plans change with the weather. This page changes with them.<br>
@@ -1153,13 +1092,13 @@ window.addEventListener('DOMContentLoaded', function () {
 
     // The hills slide past each other as the page scrolls, and lean with the pointer.
     var whole = { trigger: document.documentElement, start: 0, end: 'max', scrub: 0.6 };
-    gsap.fromTo('#backdrop .far', { y: '6vh' }, { y: '-4vh', ease: 'none', scrollTrigger: whole });
-    gsap.fromTo('#backdrop .mid', { y: '12vh' }, { y: '-8vh', ease: 'none', scrollTrigger: whole });
-    gsap.fromTo('#backdrop .near', { y: '22vh' }, { y: '-12vh', ease: 'none', scrollTrigger: whole });
-    gsap.fromTo('#backdrop .moon', { y: 0 }, { y: '30vh', ease: 'none', scrollTrigger: whole });
+    gsap.fromTo('#backdrop .painting', { yPercent: -3, scale: 1.06 }, { yPercent: 3, scale: 1.16, ease: 'none', scrollTrigger: whole });
     gsap.to('#progress', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: document.documentElement, start: 0, end: 'max', scrub: 0.2 } });
-    var lean = [['#backdrop .far', 10], ['#backdrop .mid', 22], ['#backdrop .near', 40], ['#backdrop .moon', 6]].map(function (l) { return [gsap.quickTo(l[0], 'x', { duration: 1.2, ease: 'power3.out' }), l[1]]; });
-    window.addEventListener('pointermove', function (e) { var mx = e.clientX / window.innerWidth - 0.5; lean.forEach(function (l) { l[0](-mx * l[1]); }); }, { passive: true });
+    var leanX = gsap.quickTo('#backdrop .painting', 'x', { duration: 1.4, ease: 'power3.out' });
+    window.addEventListener('pointermove', function (e) { leanX(-(e.clientX / window.innerWidth - 0.5) * 40); }, { passive: true });
+    gsap.utils.toArray('.swatch img').forEach(function (im) {
+      gsap.fromTo(im, { objectPosition: '50% 15%' }, { objectPosition: '50% 70%', ease: 'none', scrollTrigger: { trigger: im, start: 'top bottom', end: 'bottom top', scrub: 0.4 } });
+    });
 
     // Curtain up.
     gsap.timeline({ defaults: { ease: 'power3.out' } })

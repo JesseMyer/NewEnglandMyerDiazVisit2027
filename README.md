@@ -53,7 +53,10 @@ All motion is switched off for visitors who ask their device for reduced motion.
 
 - **Rockwell:** ten covers and illustrations published 1913 to 1927, public domain in the United States. Later Rockwell work is still under copyright, so the footer links to the Norman Rockwell Museum.
 - **Places:** Wikimedia Commons photos under free licenses; each links to its file page for author and license.
-- **Grano Arso:** no free photo exists. Save one you have the right to use as `images/grano-arso.jpg` and it appears automatically.
+- **Background and cover:** two snow scenes by George Henry Durrie of New Haven (1850s, public domain), loaded from Wikimedia Commons. The bands between sections are details from the same public-domain Rockwell works.
+- **Grano Arso:** no freely licensed photo of the restaurant exists, so its card shows Main Street, Chester, the block it sits on.
+- **Gear:** freely licensed photos of each maker (the L.L.Bean flagship, Sorel boots, the Pendleton mill, Burton boards). The makers' own holiday campaign photos are copyrighted and are not used.
+- **Shops:** one photo per town. Shop names link to the shop's own site where one was confirmed, otherwise to a Google Maps search.
 - **Logos:** the flight cards show the United Airlines mark from Icons8; it is United's trademark, used only to say which airline. Icons8 has no marks for L.L.Bean, Sorel, Pendleton or Burton, so the gear cards carry plain winter icons. No product photos.
 
 ## Editing
