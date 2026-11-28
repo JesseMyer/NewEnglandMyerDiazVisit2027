@@ -2,13 +2,19 @@
 
 The plan for Alyssa and Rich's visit, December 30, 2026 to January 9, 2027.
 
-One page: `index.html`. No build step.
+One page, `index.html`, plus the `vendor/` folder of animation libraries. No build step.
+
+## Test it locally first
+
+Unzip, then double-click `index.html`. It runs straight from disk; nothing needs a server.
+
+To check every picture in one pass, open `index.html?check` (type `?check` after the file name in the address bar). After a few seconds a panel lists how many pictures loaded and the address of each one that failed. Fix or remove those before pushing.
 
 ## Publish with GitHub Pages
 
 ```sh
 git init
-git add index.html README.md images
+git add index.html README.md images vendor
 git commit -m "New Year visit plan"
 git branch -M main
 git remote add origin https://github.com/JesseMyer/NewEnglandMyerDiazVisit2027.git
@@ -24,11 +30,22 @@ Everything degrades quietly if a source is unreachable.
 | What | From | If it fails |
 | --- | --- | --- |
 | Fonts: Bodoni Moda, Cormorant Garamond, Great Vibes, Mountains of Christmas | Google Fonts | System serif and script faces |
-| Gold glitter drifting behind the page | tsParticles 2.12.0, jsDelivr | No glitter |
-| Confetti and fireworks on New Year's Eve | canvas-confetti 1.9.3, jsDelivr | Button does nothing |
-| Tilt and glare on frames and photos | vanilla-tilt 1.8.1, jsDelivr | Flat frames |
 | Icons | Icons8 (free PNG; the footer carries the required credit link) | Icon is removed |
 | Photographs and Rockwell paintings | Wikimedia Commons | A green title card |
+
+## What ships in `vendor/`
+
+These load from the site itself, so they work offline and from disk.
+
+| Library | Version | Does |
+| --- | --- | --- |
+| GSAP, with ScrollTrigger and Physics2D | 3.15.1 | Curtain-up on the masthead, parallax hills, calendar and date-stamp reveals, marching map route, snowballs when you click the margins |
+| Lenis | 1.3.29 | Smooth scrolling |
+| tsParticles | 2.12.0 | Gold glitter |
+| canvas-confetti | 1.9.3 | Confetti and fireworks |
+| vanilla-tilt | 1.8.1 | Tilt and glare on frames and photos |
+
+The falling snow is a small canvas script inside `index.html`: three depths that move at different speeds as you scroll and lean with the pointer. GSAP is free to use under its standard license; the rest are MIT.
 
 All motion is switched off for visitors who ask their device for reduced motion.
 
@@ -37,13 +54,13 @@ All motion is switched off for visitors who ask their device for reduced motion.
 - **Rockwell:** ten covers and illustrations published 1913 to 1927, public domain in the United States. Later Rockwell work is still under copyright, so the footer links to the Norman Rockwell Museum.
 - **Places:** Wikimedia Commons photos under free licenses; each links to its file page for author and license.
 - **Grano Arso:** no free photo exists. Save one you have the right to use as `images/grano-arso.jpg` and it appears automatically.
-- **Brands:** the gear section uses names and links only; no brand logos or product photos.
+- **Logos:** the flight cards show the United Airlines mark from Icons8; it is United's trademark, used only to say which airline. Icons8 has no marks for L.L.Bean, Sorel, Pendleton or Burton, so the gear cards carry plain winter icons. No product photos.
 
 ## Editing
 
 - Days: one `<li>` each inside `<ol class="timetable">`. Add `class="north"` for a green stamp; the `<span class="work">` pill marks a working morning.
 - Calendar chart: each bar is a `<div class="bar ...">` placed with `grid-column` (column 2 is Dec 30, column 12 is Jan 9).
-- Places: one `<article class="place">` each. Shops: the two `<div class="town">` blocks.
+- Places: one `<article class="place">` each. Shops: the three `<div class="town">` blocks.
 - Colors and fonts: CSS variables at the top of the `<style>` block.
 
 ## Privacy

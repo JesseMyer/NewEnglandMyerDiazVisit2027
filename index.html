@@ -128,6 +128,24 @@
   .extra.game { background: linear-gradient(#245243, #17352b); color: var(--paper); border-color: var(--gilt); }
   .extra.game h3 { color: var(--gilt-hi); } .extra.game .who { color: #f7e7a9; } .extra.game a { color: var(--gilt-hi); }
 
+
+  /* ---------- Parallax snow country ---------- */
+  #backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  #backdrop .moon { position: absolute; right: 9%; top: 12%; width: clamp(70px, 9vw, 130px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 38% 36%, #fffdf2, #f3e6b8 70%); box-shadow: 0 0 60px 22px rgba(255,243,201,.28), 0 0 160px 70px rgba(255,243,201,.12); }
+  #backdrop .ridge { position: absolute; left: -4%; width: 108%; bottom: -26vh; will-change: transform; }
+  #backdrop .far { height: 80vh; fill: #1b4034; opacity: .75; }
+  #backdrop .mid { height: 66vh; fill: #0c211a; }
+  #backdrop .near { height: 50vh; } #backdrop .near .bank { fill: #dfeae4; } #backdrop .near .tree { fill: #081811; }
+  #snowfield { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #progress { position: fixed; left: 0; top: 0; height: 4px; width: 100%; z-index: 40; transform: scaleX(0); transform-origin: 0 50%; background: var(--foil); background-size: 220% auto; pointer-events: none; }
+  .puff { position: fixed; z-index: 45; width: 9px; height: 9px; margin: -4px 0 0 -4px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px 2px rgba(255,255,255,.7); pointer-events: none; }
+  .rock, .ph { translate: 0 var(--py, 0px); }
+  html.lenis, html.lenis body { height: auto; } .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .ticket .airline { float: right; width: 44px; height: 44px; margin: 0 0 .2rem .5rem; }
+  .outfitter h3 { display: flex; align-items: center; gap: .5rem; }
+  #imgcheck { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 99; max-height: 46vh; overflow: auto; background: #fffaf0; color: #1b2a24; border: 2px solid #c9a24b; box-shadow: 0 20px 50px rgba(0,0,0,.6); padding: .8rem 1rem; font: 15px/1.45 Georgia, serif; }
+  #imgcheck h4 { margin: 0 0 .4rem; font-size: 1.1rem; } #imgcheck ul { margin: .3rem 0 0; padding-left: 1.2rem; } #imgcheck li { word-break: break-all; } #imgcheck .bad { color: #a32025; } #imgcheck .ok { color: #1f6b52; }
+
   /* ---------- Sheets ---------- */
   main { padding-bottom: 3rem; }
   .sheet { background: var(--paper); margin-top: clamp(1.5rem, 3.5vw, 2.5rem); padding: clamp(1.25rem, 4vw, 2.6rem); position: relative; box-shadow: var(--lift); border-top: 0; }
@@ -299,12 +317,25 @@
     .flake { display: none; } html { scroll-behavior: auto; }
     .foil, .nav::after, .sheet::before, .bar.fun, .pop, .laurels li::before, .lights i, .marquee, .burst, .baubles b { animation: none; }
   }
-  @media print { body { background: #fff; } .nav, .flake, #glitter, .lights, .pop, .marquee, .burst, .baubles { display: none; } .sheet, .cover-frame { box-shadow: none; } footer { color: #333; } }
+  @media print { body { background: #fff; } .nav, .flake, #glitter, #backdrop, #progress, #imgcheck, .lights, .pop, .marquee, .burst, .baubles { display: none; } .sheet, .cover-frame { box-shadow: none; } footer { color: #333; } }
 </style>
+<script>
+// Add ?check to the address to list every picture that failed to load.
+window.__imgFail = []; window.__imgCheck = /[?&]check\b/.test(location.search);
+if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG') window.__imgFail.push(t.getAttribute('src')); }, true);
+</script>
 </head>
 <body>
 
+<div id="backdrop" aria-hidden="true">
+  <div class="moon"></div>
+  <svg class="ridge far" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 320 L0 190 L55 122 L111 195 L187 148 L264 174 L333 136 L402 193 L474 146 L546 202 L594 151 L643 175 L705 53 L768 174 L818 137 L868 205 L930 145 L992 206 L1034 103 L1077 210 L1152 145 L1227 206 L1299 59 L1371 173 L1420 149 L1469 205 L1440 320 Z"/></svg>
+  <svg class="ridge mid" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M-8 143 L14 192 L-30 192 Z M-8 169 L26 218 L-42 218 Z M-8 194 L37 244 L-53 244 Z M-10 218 h4 V256 h-4 Z M32 162 L50 202 L14 202 Z M32 183 L60 224 L4 224 Z M32 204 L69 245 L-5 245 Z M30 224 h4 V256 h-4 Z M67 165 L85 204 L49 204 Z M67 185 L94 224 L40 224 Z M67 206 L103 245 L31 245 Z M65 224 h4 V256 h-4 Z M99 141 L122 191 L76 191 Z M99 167 L133 217 L65 217 Z M99 193 L145 243 L53 243 Z M97 217 h4 V256 h-4 Z M130 157 L150 200 L110 200 Z M130 179 L159 222 L101 222 Z M130 202 L169 244 L91 244 Z M128 222 h4 V256 h-4 Z M147 106 L177 172 L117 172 Z M147 141 L192 207 L102 207 Z M147 175 L207 241 L87 241 Z M145 207 h4 V256 h-4 Z M193 156 L213 199 L173 199 Z M193 179 L223 222 L163 222 Z M193 201 L232 244 L154 244 Z M191 222 h4 V256 h-4 Z M218 168 L235 206 L201 206 Z M218 188 L244 225 L192 225 Z M218 207 L252 245 L184 245 Z M216 225 h4 V256 h-4 Z M255 172 L271 208 L239 208 Z M255 191 L280 227 L230 227 Z M255 209 L288 245 L222 245 Z M253 227 h4 V256 h-4 Z M287 173 L303 208 L271 208 Z M287 191 L311 227 L263 227 Z M287 210 L319 245 L255 245 Z M285 227 h4 V256 h-4 Z M320 154 L340 198 L300 198 Z M320 177 L350 221 L290 221 Z M320 200 L360 244 L280 244 Z M318 221 h4 V256 h-4 Z M347 112 L376 175 L318 175 Z M347 145 L390 209 L304 209 Z M347 178 L405 242 L289 242 Z M345 209 h4 V256 h-4 Z M376 140 L399 191 L353 191 Z M376 166 L411 217 L341 217 Z M376 193 L422 243 L330 243 Z M374 217 h4 V256 h-4 Z M408 106 L438 172 L378 172 Z M408 141 L453 207 L363 207 Z M408 175 L468 241 L348 241 Z M406 207 h4 V256 h-4 Z M440 134 L464 187 L416 187 Z M440 162 L477 215 L403 215 Z M440 190 L489 243 L391 243 Z M438 215 h4 V256 h-4 Z M466 149 L487 195 L445 195 Z M466 173 L498 220 L434 220 Z M466 197 L508 244 L424 244 Z M464 220 h4 V256 h-4 Z M493 149 L514 195 L472 195 Z M493 173 L525 220 L461 220 Z M493 197 L535 244 L451 244 Z M491 220 h4 V256 h-4 Z M522 107 L552 173 L492 173 Z M522 141 L567 207 L477 207 Z M522 176 L582 241 L462 241 Z M520 207 h4 V256 h-4 Z M560 113 L589 176 L531 176 Z M560 146 L603 209 L517 209 Z M560 179 L618 242 L502 242 Z M558 209 h4 V256 h-4 Z M597 137 L621 189 L573 189 Z M597 164 L633 216 L561 216 Z M597 191 L644 243 L550 243 Z M595 216 h4 V256 h-4 Z M637 123 L664 181 L610 181 Z M637 153 L677 212 L597 212 Z M637 184 L690 242 L584 242 Z M635 212 h4 V256 h-4 Z M654 103 L685 171 L623 171 Z M654 138 L700 206 L608 206 Z M654 174 L716 241 L592 241 Z M652 206 h4 V256 h-4 Z M678 165 L696 204 L660 204 Z M678 185 L705 224 L651 224 Z M678 206 L714 245 L642 245 Z M676 224 h4 V256 h-4 Z M724 127 L750 184 L698 184 Z M724 157 L763 213 L685 213 Z M724 186 L776 243 L672 243 Z M722 213 h4 V256 h-4 Z M744 137 L768 189 L720 189 Z M744 164 L780 216 L708 216 Z M744 191 L791 243 L697 243 Z M742 216 h4 V256 h-4 Z M774 118 L802 179 L746 179 Z M774 150 L816 210 L732 210 Z M774 181 L829 242 L719 242 Z M772 210 h4 V256 h-4 Z M814 175 L830 210 L798 210 Z M814 193 L838 228 L790 228 Z M814 211 L846 246 L782 246 Z M812 228 h4 V256 h-4 Z M854 171 L871 207 L837 207 Z M854 190 L879 226 L829 226 Z M854 209 L887 245 L821 245 Z M852 226 h4 V256 h-4 Z M888 109 L918 174 L858 174 Z M888 143 L932 208 L844 208 Z M888 177 L947 242 L829 242 Z M886 208 h4 V256 h-4 Z M913 140 L936 191 L890 191 Z M913 166 L948 217 L878 217 Z M913 193 L959 243 L867 243 Z M911 217 h4 V256 h-4 Z M937 136 L961 188 L913 188 Z M937 163 L973 216 L901 216 Z M937 191 L985 243 L889 243 Z M935 216 h4 V256 h-4 Z M977 117 L1005 178 L949 178 Z M977 149 L1019 210 L935 210 Z M977 181 L1033 242 L921 242 Z M975 210 h4 V256 h-4 Z M1007 122 L1034 181 L980 181 Z M1007 153 L1047 212 L967 212 Z M1007 183 L1061 242 L953 242 Z M1005 212 h4 V256 h-4 Z M1023 169 L1040 206 L1006 206 Z M1023 188 L1049 226 L997 226 Z M1023 208 L1057 245 L989 245 Z M1021 226 h4 V256 h-4 Z M1060 120 L1087 180 L1033 180 Z M1060 151 L1101 211 L1019 211 Z M1060 182 L1115 242 L1005 242 Z M1058 211 h4 V256 h-4 Z M1105 172 L1121 208 L1089 208 Z M1105 191 L1130 227 L1080 227 Z M1105 209 L1138 245 L1072 245 Z M1103 227 h4 V256 h-4 Z M1115 141 L1138 191 L1092 191 Z M1115 167 L1149 217 L1081 217 Z M1115 193 L1161 243 L1069 243 Z M1113 217 h4 V256 h-4 Z M1166 107 L1196 173 L1136 173 Z M1166 141 L1211 207 L1121 207 Z M1166 176 L1226 241 L1106 241 Z M1164 207 h4 V256 h-4 Z M1198 123 L1225 181 L1171 181 Z M1198 153 L1238 212 L1158 212 Z M1198 184 L1251 242 L1145 242 Z M1196 212 h4 V256 h-4 Z M1217 131 L1242 186 L1192 186 Z M1217 160 L1254 214 L1180 214 Z M1217 188 L1267 243 L1167 243 Z M1215 214 h4 V256 h-4 Z M1261 136 L1285 188 L1237 188 Z M1261 163 L1297 216 L1225 216 Z M1261 191 L1309 243 L1213 243 Z M1259 216 h4 V256 h-4 Z M1271 121 L1298 180 L1244 180 Z M1271 152 L1312 211 L1230 211 Z M1271 183 L1325 242 L1217 242 Z M1269 211 h4 V256 h-4 Z M1313 159 L1332 201 L1294 201 Z M1313 181 L1342 223 L1284 223 Z M1313 203 L1351 245 L1275 245 Z M1311 223 h4 V256 h-4 Z M1353 166 L1371 205 L1335 205 Z M1353 186 L1379 225 L1327 225 Z M1353 206 L1388 245 L1318 245 Z M1351 225 h4 V256 h-4 Z M1380 173 L1396 208 L1364 208 Z M1380 191 L1404 227 L1356 227 Z M1380 210 L1412 245 L1348 245 Z M1378 227 h4 V256 h-4 Z M1402 144 L1424 193 L1380 193 Z M1402 169 L1435 218 L1369 218 Z M1402 195 L1447 244 L1357 244 Z M1400 218 h4 V256 h-4 Z M0 244 Q360 222 720 240 T1440 236 V320 H0 Z"/></svg>
+  <canvas id="snowfield"></canvas>
+  <svg class="ridge near" viewBox="0 0 1440 320" preserveAspectRatio="none"><path class="bank" d="M0 150 Q240 90 520 140 T1020 120 T1440 150 V320 H0 Z"/><path class="tree" d="M-8 19 L24 88 L-40 88 Z M-8 55 L40 125 L-56 125 Z M-8 91 L55 161 L-71 161 Z M-10 125 h4 V176 h-4 Z M160 0 L196 78 L124 78 Z M160 41 L214 119 L106 119 Z M160 82 L231 160 L89 160 Z M158 119 h4 V176 h-4 Z M323 40 L350 100 L296 100 Z M323 71 L364 131 L282 131 Z M323 102 L378 162 L268 162 Z M321 131 h4 V176 h-4 Z M473 -7 L510 74 L436 74 Z M473 35 L529 117 L417 117 Z M473 78 L547 159 L399 159 Z M471 117 h4 V176 h-4 Z M640 -20 L680 67 L600 67 Z M640 26 L700 113 L580 113 Z M640 71 L720 159 L560 159 Z M638 113 h4 V176 h-4 Z M796 33 L825 96 L767 96 Z M796 66 L839 129 L753 129 Z M796 99 L854 162 L738 162 Z M794 129 h4 V176 h-4 Z M961 -20 L1001 67 L921 67 Z M961 26 L1021 113 L901 113 Z M961 71 L1041 159 L881 159 Z M959 113 h4 V176 h-4 Z M1116 -40 L1160 57 L1072 57 Z M1116 10 L1182 107 L1050 107 Z M1116 61 L1204 157 L1028 157 Z M1114 107 h4 V176 h-4 Z M1281 5 L1316 81 L1246 81 Z M1281 45 L1333 120 L1229 120 Z M1281 84 L1350 160 L1212 160 Z M1279 120 h4 V176 h-4 Z"/></svg>
+</div>
 <div id="glitter" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
 
 <nav class="nav" aria-label="Sections">
   <div class="nav-inner">
@@ -459,8 +490,8 @@
         <h2><span class="scr">The plan,</span> in one breath</h2>
         <p class="lede">Ten nights at home in East Haddam, with one trip north to the White Mountains for real snow. One big thing a day, plenty of sitting by fires, and nobody has to do anything they would sooner watch.</p>
         <div class="flights">
-          <div class="ticket"><span class="way">Coming east</span><div class="big"><img class="ic" src="https://img.icons8.com/?id=rPgOLrpXBdzM&amp;format=png&amp;size=96" alt="" width="40" height="40" loading="lazy" onerror="this.remove()"> Wed, Dec 30</div><p>Tucson to Bradley on United. Wheels down at 3:39 pm.</p></div>
-          <div class="ticket"><span class="way">Heading home</span><div class="big"><img class="ic" src="https://img.icons8.com/?id=rPgOLrpXBdzM&amp;format=png&amp;size=96" alt="" width="40" height="40" loading="lazy" onerror="this.remove()"> Sat, Jan 9</div><p>Bradley to Tucson on United. Leaves at 3:23 pm; we roll out around 12:45.</p></div>
+          <div class="ticket"><img class="airline" src="https://img.icons8.com/?id=de31Jx2vDSMJ&amp;format=png&amp;size=96" alt="United Airlines" width="44" height="44" loading="lazy" onerror="this.remove()"><span class="way">Coming east</span><div class="big"><img class="ic" src="https://img.icons8.com/?id=rPgOLrpXBdzM&amp;format=png&amp;size=96" alt="" width="40" height="40" loading="lazy" onerror="this.remove()"> Wed, Dec 30</div><p>Tucson to Bradley on United. Wheels down at 3:39 pm.</p></div>
+          <div class="ticket"><img class="airline" src="https://img.icons8.com/?id=de31Jx2vDSMJ&amp;format=png&amp;size=96" alt="United Airlines" width="44" height="44" loading="lazy" onerror="this.remove()"><span class="way">Heading home</span><div class="big"><img class="ic" src="https://img.icons8.com/?id=rPgOLrpXBdzM&amp;format=png&amp;size=96" alt="" width="40" height="40" loading="lazy" onerror="this.remove()"> Sat, Jan 9</div><p>Bradley to Tucson on United. Leaves at 3:23 pm; we roll out around 12:45.</p></div>
         </div>
       </div>
       <figure class="rock "><a href="https://commons.wikimedia.org/wiki/File:1922-12-02-Saturday-Evening-Post-Norman-Rockwell-cover-Christmas-Santa-with-Elves-no-logo-400.jpg" data-t="Santa with Elves"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/1922-12-02-Saturday-Evening-Post-Norman-Rockwell-cover-Christmas-Santa-with-Elves-no-logo-400.jpg?width=520" alt="Norman Rockwell, Santa with Elves, 1922" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, Santa with Elves, 1922</figcaption></figure>
@@ -923,25 +954,25 @@
     <p class="lede">Four makers who have been dressing people for this weather for a long time. No need to buy any of it: we have spares, and the snowmobile outfitter rents outerwear.</p>
 <div class="outfitters">
       <div class="outfitter">
-        <h3>L.L.Bean</h3>
+        <h3><img class="ic" src="https://img.icons8.com/?id=7Q1VgJwRVnce&amp;format=png&amp;size=96" alt="" width="34" height="34" loading="lazy" onerror="this.remove()"> L.L.Bean</h3>
         <p class="from">Freeport, Maine, since 1912</p>
         <ul><li>Bean Boots, the rubber-bottomed original</li><li>Flannel shirts and wool socks</li><li>Down parkas built for a Maine winter</li></ul>
         <a href="https://www.llbean.com/">Shop L.L.Bean</a>
       </div>
       <div class="outfitter">
-        <h3>Sorel</h3>
+        <h3><img class="ic" src="https://img.icons8.com/?id=0bnWYA0ITAdD&amp;format=png&amp;size=96" alt="" width="34" height="34" loading="lazy" onerror="this.remove()"> Sorel</h3>
         <p class="from">Snow boots, born in Canada</p>
         <ul><li>The Caribou, the classic felt-lined pac boot</li><li>Waterproof and warm for standing in snow</li></ul>
         <a href="https://www.sorel.com/">Shop Sorel</a>
       </div>
       <div class="outfitter">
-        <h3>Pendleton</h3>
+        <h3><img class="ic" src="https://img.icons8.com/?id=tUhjEGeBJ62n&amp;format=png&amp;size=96" alt="" width="34" height="34" loading="lazy" onerror="this.remove()"> Pendleton</h3>
         <p class="from">Woolen mills in the Pacific Northwest</p>
         <ul><li>National Park striped wool blankets</li><li>Wool board shirts and scarves</li><li>What you want on your lap in the sleigh</li></ul>
         <a href="https://www.pendleton-usa.com/">Shop Pendleton</a>
       </div>
       <div class="outfitter">
-        <h3>Burton</h3>
+        <h3><img class="ic" src="https://img.icons8.com/?id=5esfsIY8G6W1&amp;format=png&amp;size=96" alt="" width="34" height="34" loading="lazy" onerror="this.remove()"> Burton</h3>
         <p class="from">Burlington, Vermont, since 1977</p>
         <ul><li>Waterproof mittens and gloves</li><li>Base layers and shell jackets</li><li>Made by snowboarders, so made for cold hands</li></ul>
         <a href="https://www.burton.com/">Shop Burton</a>
@@ -1005,9 +1036,13 @@
   Photographs from Wikimedia Commons; each links to its source, author and license. Icons by <a href="https://icons8.com">Icons8</a>.
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js" defer></script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/Physics2DPlugin.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="vendor/tsparticles.bundle.min.js" defer></script>
+<script src="vendor/confetti.browser.js" defer></script>
+<script src="vendor/vanilla-tilt.min.js" defer></script>
 <script>
 window.addEventListener('DOMContentLoaded', function () {
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1043,6 +1078,112 @@ window.addEventListener('DOMContentLoaded', function () {
       scene.appendChild(f);
     }
   }
+
+
+  // ---------- Picture check: open index.html?check ----------
+  if (window.__imgCheck) {
+    var all = Array.prototype.map.call(document.images, function (im) { im.loading = 'eager'; return im; });
+    window.addEventListener('load', function () { setTimeout(function () {
+      var bad = window.__imgFail.slice();
+      all.forEach(function (im) { var u = im.getAttribute('src'); if (im.isConnected && im.complete && !im.naturalWidth && bad.indexOf(u) < 0) bad.push(u); });
+      var box = document.createElement('div'); box.id = 'imgcheck';
+      var h = document.createElement('h4'); h.className = bad.length ? 'bad' : 'ok';
+      h.textContent = 'Pictures: ' + (all.length - bad.length) + ' of ' + all.length + ' loaded' + (bad.length ? '; ' + bad.length + ' failed:' : '. All good.');
+      box.appendChild(h); var ul = document.createElement('ul');
+      bad.forEach(function (u) { var li = document.createElement('li'); li.textContent = decodeURIComponent(u); ul.appendChild(li); });
+      box.appendChild(ul); document.body.appendChild(box);
+    }, 6000); });
+  }
+
+  // ---------- Parallax snowfall on three depths ----------
+  var mouse = { x: 0, y: 0 }, cv = $('snowfield');
+  if (cv && cv.getContext) {
+    var ctx = cv.getContext('2d'), W = 0, H = 0, flakes = [], dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var size = function () { W = window.innerWidth; H = window.innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    size(); window.addEventListener('resize', size);
+    var count = Math.round(Math.min(220, W * H / 7000));
+    for (var n = 0; n < count; n++) {
+      var d = n % 3 === 0 ? 1 : n % 3 === 1 ? 0.6 : 0.3;
+      flakes.push({ x: Math.random(), y: Math.random(), d: d, r: (0.7 + Math.random() * 1.6) * (0.6 + d * 1.4), v: (14 + Math.random() * 22) * d, ph: Math.random() * 6.28, a: 0.35 + Math.random() * 0.55 });
+    }
+    var t0 = performance.now(), wind = 0;
+    var draw = function (now) {
+      var t = (now - t0) / 1000, sy = window.scrollY || 0;
+      wind += (mouse.x - wind) * 0.04;
+      ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#fff';
+      for (var k = 0; k < flakes.length; k++) {
+        var f = flakes[k];
+        var y = (((f.y * H + t * f.v - sy * f.d * 0.35) % H) + H) % H;
+        var x = (((f.x * W + Math.sin(t * 0.6 + f.ph) * 18 * f.d + wind * 60 * f.d) % W) + W) % W;
+        ctx.globalAlpha = f.a * (f.d === 1 ? 0.8 : 1);
+        ctx.beginPath(); ctx.arc(x, y, f.r, 0, 6.2832); ctx.fill();
+      }
+      if (!still) requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+    window.addEventListener('pointermove', function (e) { mouse.x = e.clientX / window.innerWidth - 0.5; mouse.y = e.clientY / window.innerHeight - 0.5; }, { passive: true });
+  }
+
+  // ---------- GSAP: smooth scroll, parallax, reveals ----------
+  window.addEventListener('load', function () {
+    if (!window.gsap || !window.ScrollTrigger || still) return;
+    gsap.registerPlugin(ScrollTrigger);
+    if (window.Physics2DPlugin) gsap.registerPlugin(Physics2DPlugin);
+
+    if (window.Lenis) {
+      var lenis = new Lenis({ lerp: 0.1, anchors: { offset: -64 } });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    // The hills slide past each other as the page scrolls, and lean with the pointer.
+    var whole = { trigger: document.documentElement, start: 0, end: 'max', scrub: 0.6 };
+    gsap.fromTo('#backdrop .far', { y: '6vh' }, { y: '-4vh', ease: 'none', scrollTrigger: whole });
+    gsap.fromTo('#backdrop .mid', { y: '12vh' }, { y: '-8vh', ease: 'none', scrollTrigger: whole });
+    gsap.fromTo('#backdrop .near', { y: '22vh' }, { y: '-12vh', ease: 'none', scrollTrigger: whole });
+    gsap.fromTo('#backdrop .moon', { y: 0 }, { y: '30vh', ease: 'none', scrollTrigger: whole });
+    gsap.to('#progress', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: document.documentElement, start: 0, end: 'max', scrub: 0.2 } });
+    var lean = [['#backdrop .far', 10], ['#backdrop .mid', 22], ['#backdrop .near', 40], ['#backdrop .moon', 6]].map(function (l) { return [gsap.quickTo(l[0], 'x', { duration: 1.2, ease: 'power3.out' }), l[1]]; });
+    window.addEventListener('pointermove', function (e) { var mx = e.clientX / window.innerWidth - 0.5; lean.forEach(function (l) { l[0](-mx * l[1]); }); }, { passive: true });
+
+    // Curtain up.
+    gsap.timeline({ defaults: { ease: 'power3.out' } })
+      .from('.baubles', { y: -160, duration: 1.3, ease: 'bounce.out' })
+      .from('.presents', { autoAlpha: 0, y: 14, duration: 0.5 }, 0.1)
+      .from('.masthead .script', { autoAlpha: 0, scale: 0.5, rotation: -14, duration: 1.2, ease: 'elastic.out(1, 0.55)' }, 0.25)
+      .from('.masthead h1', { autoAlpha: 0, yPercent: 70, duration: 0.9 }, 0.6)
+      .from('.masthead .names', { autoAlpha: 0, y: 18, duration: 0.6 }, 0.95)
+      .from('.cast li', { autoAlpha: 0, rotationX: -90, transformPerspective: 700, transformOrigin: '50% 0%', duration: 0.9, stagger: 0.15, ease: 'back.out(1.6)' }, 1.05);
+
+    // Calendar bars grow in; date stamps thump down like a postmark.
+    gsap.from('.gantt .bar', { scaleX: 0, transformOrigin: '0 50%', duration: 0.6, stagger: 0.035, ease: 'power2.out', scrollTrigger: { trigger: '.gantt', start: 'top 82%', once: true } });
+    ScrollTrigger.batch('.stamp', { start: 'top 92%', once: true, onEnter: function (els) { gsap.from(els, { scale: 2.2, rotation: -18, autoAlpha: 0, duration: 0.55, ease: 'back.out(2.2)', stagger: 0.1 }); } });
+    ScrollTrigger.batch('.must, .pick', { start: 'top 90%', once: true, onEnter: function (els) { gsap.from(els, { rotation: -14, scale: 0.6, duration: 0.9, ease: 'elastic.out(1.2, 0.4)', stagger: 0.08 }); } });
+    ScrollTrigger.batch('.town, .extra, .outfitter, .cast-card', { start: 'top 90%', once: true, onEnter: function (els) { gsap.from(els, { y: 46, autoAlpha: 0, duration: 0.7, ease: 'power3.out', stagger: 0.12 }); } });
+    gsap.utils.toArray('h2 .scr').forEach(function (el) { gsap.from(el, { xPercent: -12, autoAlpha: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }); });
+
+    // Framed pictures and photos drift against the page.
+    gsap.utils.toArray('.rock, .ph').forEach(function (el, i) {
+      var amt = el.classList.contains('rock') ? 34 : 18;
+      gsap.fromTo(el, { '--py': amt + 'px' }, { '--py': -amt + 'px', ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 0.5 } });
+    });
+
+    // The map: pins pop in order and the red route keeps marching.
+    gsap.from('#map svg g[font-family] circle', { scale: 0, transformOrigin: '50% 50%', duration: 0.5, stagger: 0.07, ease: 'back.out(3)', scrollTrigger: { trigger: '#map svg', start: 'top 70%', once: true } });
+    gsap.to('#map svg g[stroke="#a32025"] path', { strokeDashoffset: -22, duration: 1.1, ease: 'none', repeat: -1 });
+
+    // Click the snowy margins to throw a snowball.
+    if (window.Physics2DPlugin) document.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('.sheet, .cover-frame, .nav, footer, #imgcheck')) return;
+      for (var q = 0; q < 16; q++) {
+        var b = document.createElement('span'); b.className = 'puff'; b.style.left = e.clientX + 'px'; b.style.top = e.clientY + 'px';
+        var sz = 4 + Math.random() * 9; b.style.width = b.style.height = sz + 'px';
+        document.body.appendChild(b);
+        gsap.to(b, { duration: 1.1 + Math.random() * 0.6, physics2D: { velocity: 180 + Math.random() * 320, angle: 200 + Math.random() * 140, gravity: 700 }, opacity: 0, onComplete: (function (el) { return function () { el.remove(); }; })(b) });
+      }
+    });
+  });
 
   // Remember ticks on this device.
   var KEY = 'ne-new-year-decided', saved = {};
@@ -1096,7 +1237,7 @@ window.addEventListener('DOMContentLoaded', function () {
       tsParticles.load('glitter', {
         fullScreen: { enable: false }, detectRetina: true, fpsLimit: 40,
         particles: {
-          number: { value: 90, density: { enable: true, area: 900 } },
+          number: { value: 55, density: { enable: true, area: 900 } },
           color: { value: ['#f7e7a9', '#c9a24b', '#fffaf0'] },
           shape: { type: ['circle', 'star'] },
           opacity: { value: { min: 0.1, max: 0.95 }, animation: { enable: true, speed: 1.4, sync: false } },
