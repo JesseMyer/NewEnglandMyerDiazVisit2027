@@ -3,6 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jessemyer.github.io/NewEnglandMyerDiazVisit2027/">
+<meta property="og:title" content="Myer &times; Diaz Holiday Extravaganza">
+<meta property="og:description" content="A New England New Year, December 30 to January 9. A suggested itinerary: open it to see the plan.">
+<meta property="og:image" content="https://jessemyer.github.io/NewEnglandMyerDiazVisit2027/images/postcard.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="vendor/fonts/playfair-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fonts/pinyon-script-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <title>Myer x Diaz Holiday Extravaganza: a New England New Year</title>
 <meta name="description" content="The Myer x Diaz Holiday Extravaganza: ten nights of snow, fires and feasts in New England, December 30 to January 9.">
 <meta name="robots" content="noindex">
@@ -349,6 +360,68 @@
     .foil, .nav::after, .sheet::before, .bar.fun, .pop, .laurels li::before, .lights i, .marquee, .burst, .baubles b { animation: none; }
   }
   @media print { body { background: #fff; } .nav, .flake, .swatch, #glitter, #backdrop, #progress, #imgcheck, .lights, .pop, .marquee, .burst, .baubles { display: none; } .sheet, .cover-frame { box-shadow: none; } footer { color: #333; } }
+
+  /* ================= Wood, brass, bronze, snow and ice ================= */
+  :root { --wood: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011 .34' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .15  0 0 0 0 .08  0 0 0 0 .03  1.9 0 0 0 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%236a4226'/%3E%3Crect width='100%25' height='100%25' filter='url%28%23w%29'/%3E%3C/svg%3E"); --brass: linear-gradient(135deg, #6e5320, #ecd592 28%, #b08d3c 52%, #7a5c22 78%, #f0dc9c);
+    --bronze: linear-gradient(180deg, #cfa262 0%, #8a5a26 44%, #d6ab69 54%, #62390f 100%); --paper: #efe6d0; --snow: #fbf6ea; --paper-shade: #dccfae; }
+  #backdrop .painting { background-image: url('https://commons.wikimedia.org/wiki/Special:FilePath/George%20Henry%20Durrie%20-%20Winter%20in%20the%20Country.jpg?width=1920'); }
+  .nav { background: var(--wood), #3d2616; background-size: 600px 300px; border-bottom: 3px solid #b08d3c; box-shadow: 0 10px 30px -12px rgba(0,0,0,.8), inset 0 -1px 0 #f0dc9c, inset 0 0 40px rgba(0,0,0,.45); backdrop-filter: none; }
+  .nav li a { text-shadow: 0 1px 0 rgba(0,0,0,.6); }
+  .icicles { position: absolute; left: 0; right: 0; top: 100%; height: 28px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23cfe6f3' stop-opacity='.75'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0 L2 0 L6.5 10 L11 0 L14 0 L18.5 22 L23 0 L26 0 L29.0 12 L32 0 L38 0 L42.5 14 L47 0 L50 0 L53.0 8 L56 0 L62 0 L66.5 16 L71 0 L74 0 L77.0 8 L80 0 L86 0 L88.5 26 L91 0 L98 0 L102.5 22 L107 0 L110 0 L113.0 26 L116 0 L122 0 L124.5 10 L127 0 L134 0 L136.5 8 L139 0 L146 0 L148.5 12 L151 0 L158 0 L161.0 26 L164 0 L170 0 L172.5 10 L175 0 L182 0 L186.5 16 L191 0 L194 0 L198.5 26 L203 0 L206 0 L209.0 26 L212 0 L218 0 L221.0 14 L224 0 L230 0 L234.0 22 L238 0 L240 0 Z' fill='url%28%23g%29'/%3E%3C/svg%3E") repeat-x; background-size: 240px 28px; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
+  .sheet { border: clamp(9px, 1.5vw, 16px) solid transparent; background: var(--grain) padding-box, radial-gradient(130% 90% at 50% 0%, #f6efdc, #e6dabd) padding-box, var(--wood) border-box; background-size: auto, auto, 600px 300px; box-shadow: 0 30px 60px -24px rgba(0,0,0,.85), 0 0 0 1px #24140a; }
+  .sheet::after { inset: 5px; border: 2px solid transparent; border-image: var(--brass) 1; }
+  .sheet::before { left: -16px; right: -16px; top: -28px; height: 26px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='26'%3E%3Cpath d='M0 14 Q14 2 34 8 T74 6 T118 10 T160 4 T206 9 T260 14 L260 18 Q248 26 236 19 Q222 12 208 20 Q196 27 182 19 Q168 13 150 20 Q138 26 122 19 Q108 12 92 20 Q78 26 62 19 Q46 13 30 20 Q14 26 0 18 Z' fill='%23fdfdfb'/%3E%3Cpath d='M0 14 Q14 2 34 8 T74 6 T118 10 T160 4 T206 9 T260 14' fill='none' stroke='%23d7e6ee' stroke-width='1'/%3E%3C/svg%3E") repeat-x; background-size: 260px 26px; animation: none; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
+  .cover-frame { background: var(--grain), radial-gradient(130% 90% at 50% 0%, #f6efdc, #e6dabd); border-image: var(--wood) 60 round; border-width: clamp(10px, 1.8vw, 18px); box-shadow: var(--lift), inset 0 0 0 2px #b08d3c, inset 0 0 60px rgba(90,60,20,.22); }
+  .town, .extra, .ticket { border-top: 10px solid #5b3a22; background: var(--grain), var(--snow); box-shadow: 0 16px 28px -16px rgba(0,0,0,.55), inset 0 2px 0 #c9a24b; }
+  .extra { border-bottom: 0; } .extra.game { border-top-color: #b08d3c; background: linear-gradient(#245243, #17352b); }
+  h2 { background: var(--bronze); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1px 0 rgba(255,246,220,.8)) drop-shadow(0 -1px 0 rgba(48,24,6,.55)); padding-bottom: .1em; }
+  h2 .scr { background: linear-gradient(180deg, #b8743a, #7a3518 55%, #a8602c); -webkit-background-clip: text; background-clip: text; color: transparent; padding: .12em .1em .06em 0; }
+  h2::before { content: ""; display: block; height: 2.1rem; margin-bottom: .2rem; background: url('https://img.icons8.com/?id=5Oj3N16NNbos&format=png&size=96') 0 50% / 2rem no-repeat, url('https://img.icons8.com/?id=qc8kiWqFjOyc&format=png&size=96') 2.4rem 50% / 2rem no-repeat, url('https://img.icons8.com/?id=gNRu1S5dVt37&format=png&size=96') 4.8rem 50% / 2rem no-repeat, linear-gradient(90deg, #8a5a26, #d6ab69 30%, rgba(138,90,38,0)) 7.6rem 50% / calc(100% - 7.6rem) 2px no-repeat; filter: sepia(1) saturate(1.8) hue-rotate(-14deg) brightness(.8) contrast(1.15); }
+  .eve h2::before { filter: sepia(1) saturate(1.4) hue-rotate(-8deg) brightness(1.15); }
+  .masthead h1 .foil { background: var(--bronze); -webkit-background-clip: text; background-clip: text; animation: none; -webkit-text-stroke: 0; filter: drop-shadow(0 1px 0 rgba(255,246,220,.85)) drop-shadow(0 -1px 0 rgba(48,24,6,.6)) drop-shadow(0 3px 2px rgba(60,30,5,.25)); }
+  .sub3 { font-family: var(--display); font-weight: 900; font-size: 1.45rem; color: #6b4218; margin: 1.6rem 0 .5rem; padding-top: .9rem; border-top: 2px solid; border-image: var(--brass) 1; }
+  .draft { position: relative; margin: .8rem auto .9rem; max-width: 760px; text-align: center; background: var(--wood); background-size: 600px 300px; color: #fbf1d6; padding: .65rem 1rem; border: 2px solid #b08d3c; box-shadow: inset 0 0 0 1px #f0dc9c, 0 10px 18px -10px rgba(0,0,0,.6); font-size: 1.08rem; }
+  .draft strong { color: #f7e7a9; }
+  .scene img { aspect-ratio: 16 / 10; object-position: 50% 42%; }
+  .swatch { height: clamp(190px, 28vw, 360px); border-width: 8px; }
+  .bar.home, .k.home { background: var(--wood), #6a4226; background-size: 600px 300px; }
+  .bar.river, .k.river { background: linear-gradient(#2d6f78, #1d4d55); } .k.trip { background: linear-gradient(#6b4577, #4d2f57); } .k.north { background: linear-gradient(#245243, #17352b); }
+  .gantt.flat { grid-template-columns: 8.2rem repeat(11, minmax(3.6rem, 1fr)); min-width: 760px; row-gap: .28rem; grid-auto-rows: minmax(2.1rem, auto); }
+  .gantt.flat .grid { grid-row: 2 / span 5; }
+  .gantt.flat .lab.big { font-family: var(--display); font-style: normal; font-weight: 900; color: #6b4218; font-size: 1.12rem; }
+  .bar.loc { min-height: 3.5rem; display: grid; place-content: center; text-align: center; white-space: normal; font-family: var(--display); font-weight: 700; font-size: 1.02rem; line-height: 1.1; padding: .3rem .25rem; border: 1px solid rgba(240,220,156,.55); box-shadow: 0 8px 14px -8px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.25); }
+  .bar.sleep { background: #d9cdb0; color: var(--ink); text-align: center; font-size: .9rem; padding-inline: .2rem; } .bar.sleep.north { background: #b9cbbf; } .bar.sleep.alt { background: #dccbe0; white-space: normal; line-height: 1.05; font-size: .8rem; }
+  .bar.eat, .bar.fun, .bar.fly { font-size: .88rem; }
+  .key { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem 1.3rem; margin: .9rem 0 0; padding: 0; font-size: 1rem; }
+  .key .k { display: inline-block; width: 1.1rem; height: 1.1rem; margin-right: .4rem; vertical-align: -2px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
+  .homegrid { columns: 3 240px; column-gap: 1rem; margin-top: 1.1rem; } .homegrid figure { break-inside: avoid; margin: 0 0 1rem; }
+  .ph.mine img { aspect-ratio: 4 / 3; height: auto; } .ph.mine.tall img { aspect-ratio: 3 / 4; } .ph.mine figcaption { font-style: italic; }
+  .extras.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } .extra .ph { margin: 0 0 .7rem; } .extra .ph img { aspect-ratio: 16 / 10; }
+  .snap { margin: .7rem 0 0; max-width: 380px; padding: 5px; background: var(--snow); border: 1px solid var(--paper-shade); box-shadow: 0 12px 20px -12px rgba(0,0,0,.55); transform: rotate(-1.2deg); }
+  .snap img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+  .town .why { margin: 0 0 .6rem; padding: .55rem .7rem; background: rgba(176,141,60,.14); border-left: 4px solid #b08d3c; font-size: 1.04rem; }
+  .alts { padding: .2rem 0 1.6rem; border-top: 1px solid var(--paper-shade); }
+  .tablewrap { overflow-x: auto; margin: .6rem 0; } .rates { border-collapse: collapse; width: 100%; min-width: 520px; background: var(--snow); font-variant-numeric: lining-nums tabular-nums; }
+  .rates th, .rates td { text-align: left; padding: .42rem .65rem; border-bottom: 1px solid var(--paper-shade); vertical-align: top; }
+  .rates thead th { background: var(--wood); background-size: 600px 300px; color: #fbf1d6; font-family: var(--holiday); font-weight: 400; }
+  .rates .tier th { background: rgba(176,141,60,.2); color: #6b4218; font-family: var(--display); } .rates td:nth-child(3), .rates td:nth-child(4) { white-space: nowrap; }
+  .peek { position: fixed; z-index: 25; bottom: 10vh; width: clamp(120px, 12vw, 180px); margin: 0; padding: 6px; background: var(--brass); box-shadow: 0 18px 30px -10px rgba(0,0,0,.75), inset 0 0 0 1px #6e5320; visibility: hidden; pointer-events: none; }
+  .peek.l { left: 0; } .peek.r { right: 0; } .peek img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 20%; filter: sepia(.28) contrast(1.05); background: #e9dcc0; }
+  @media (max-width: 820px) {
+    #backdrop .painting { background-image: url('https://commons.wikimedia.org/wiki/Special:FilePath/George%20Henry%20Durrie%20-%20Winter%20in%20the%20Country.jpg?width=960'); }
+    .sheet { border-width: 8px; } .sheet::before { left: -8px; right: -8px; }
+    .scene img { aspect-ratio: 4 / 5; }
+    h2::before { height: 1.7rem; background-size: 1.6rem, 1.6rem, 1.6rem, calc(100% - 6.2rem) 2px; background-position: 0 50%, 1.9rem 50%, 3.8rem 50%, 6.2rem 50%; }
+    .extras.three, .extras { grid-template-columns: 1fr; }
+    .homegrid { columns: 2 140px; column-gap: .6rem; } .homegrid figure { margin-bottom: .6rem; }
+    .gantt.flat { grid-template-columns: 5.4rem repeat(11, 4.1rem); min-width: 0; width: max-content; } .gantt.flat .lab { font-size: .88rem; position: sticky; left: 0; z-index: 3; background: #efe6d0; align-self: stretch; }
+    .gantt-scroll { -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; border: 1px solid var(--paper-shade); }
+    .snap { max-width: 100%; } .draft { font-size: 1rem; }
+    .peek { width: 92px; padding: 4px; bottom: 7vh; }
+    .nav li a { padding: .85rem .7rem; }
+    .swatch { height: 200px; }
+  }
+  @media print { .peeks, .icicles, .swatch { display: none; } }
 </style>
 <script>
 // Add ?check to the address to list every picture that failed to load.
@@ -359,7 +432,7 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
 <body>
 
 <div id="backdrop" aria-hidden="true">
-  <div class="painting" style="background-image: url('https://commons.wikimedia.org/wiki/Special:FilePath/George%20Henry%20Durrie%20-%20Winter%20in%20the%20Country.jpg?width=1920')"></div>
+  <div class="painting"></div>
   <div class="veil"></div>
   <canvas id="snowfield"></canvas>
 </div>
@@ -367,11 +440,13 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
 <div id="progress" aria-hidden="true"></div>
 
 <nav class="nav" aria-label="Sections">
+  <div class="icicles" aria-hidden="true"></div>
   <div class="nav-inner">
     <a class="brand foil" href="#top">Myer &times; Diaz</a>
     <ul id="navlist">
       <li><a href="#glance">The plan</a></li>
-      <li><a href="#calendar">Calendar</a></li>
+      <li><a href="#home">Home base</a></li>
+    <li><a href="#calendar">Where we are</a></li>
       <li><a href="#days">Day by day</a></li>
       <li><a href="#eve">New Year's Eve</a></li>
       <li><a href="#map">Map</a></li>
@@ -379,7 +454,6 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
       <li><a href="#shops">Shops</a></li>
       <li><a href="#extras">Extras</a></li>
       <li><a href="#snow">Up north</a></li>
-      <li><a href="#gear">Gear</a></li>
       <li><a href="#decide">To decide</a></li>
       <li><a href="#pack">Packing</a></li>
     </ul>
@@ -402,14 +476,14 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
         <li><span>With special guests</span><b>Uncle Jeff &amp; Aunt Sue</b><i>Hyde Park, New York</i></li>
       </ul>
     </div>
+    <p class="draft"><strong>A suggested itinerary, nothing more.</strong> None of it is fixed and there is plenty of room to change things. Tell us what to add, drop or swap.</p>
     <div class="dateline">
       <span>East Haddam, Connecticut</span>
       <span>December 30, 2026 to January 9, 2027</span>
       <span id="countdown">Ten nights, one snow trip</span>
     </div>
-    <figure class="scene" id="scene"><a href="https://commons.wikimedia.org/wiki/File:George_Henry_Durrie_-_Farmyard_in_Winter_-_Google_Art_Project.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/George%20Henry%20Durrie%20-%20Farmyard%20in%20Winter%20-%20Google%20Art%20Project.jpg?width=1920" alt="Farmyard in Winter, a snow scene painted by George Henry Durrie of New Haven" onerror="this.remove()"></a>
-    </figure>
-    <p class="plate">George Henry Durrie of New Haven, <i>Farmyard in Winter</i>. He painted Connecticut winters like this one in the 1850s.</p>
+    <figure class="scene" id="scene"><img src="images/home-night.jpg" width="1700" height="2257" alt="The house in East Haddam at night, every window lit, with deep snow across the lawn" fetchpriority="high" decoding="async"></figure>
+    <p class="plate">Home base: the house in East Haddam on a snowy night last winter.</p>
     <p class="cover-foot">Fires, snow, small plates and all the hugs</p>
   </div>
 </header>
@@ -430,65 +504,102 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
     </div>
   </section>
 
-  <section class="sheet" id="calendar">
-    <h2><span class="scr">Two weeks</span> at a glance</h2>
-    <p class="lede">Where we are sleeping, where we are eating, and when the big things happen.</p>
-    <div class="gantt-scroll" tabindex="0" role="region" aria-label="Calendar chart of the visit">
-      <div class="gantt">
-        <div class="week" style="grid-column: 2 / span 5; grid-row: 1;">Week one</div>
-        <div class="week" style="grid-column: 7 / span 6; grid-row: 1;">Week two</div>
-        <div class="d" style="grid-column: 2; grid-row: 2;">Wed<b>30</b></div>
-        <div class="d" style="grid-column: 3; grid-row: 2;">Thu<b>31</b></div>
-        <div class="d" style="grid-column: 4; grid-row: 2;">Fri<b>1</b></div>
-        <div class="d we" style="grid-column: 5; grid-row: 2;">Sat<b>2</b></div>
-        <div class="d we" style="grid-column: 6; grid-row: 2;">Sun<b>3</b></div>
-        <div class="d" style="grid-column: 7; grid-row: 2;">Mon<b>4</b></div>
-        <div class="d" style="grid-column: 8; grid-row: 2;">Tue<b>5</b></div>
-        <div class="d" style="grid-column: 9; grid-row: 2;">Wed<b>6</b></div>
-        <div class="d" style="grid-column: 10; grid-row: 2;">Thu<b>7</b></div>
-        <div class="d" style="grid-column: 11; grid-row: 2;">Fri<b>8</b></div>
-        <div class="d we" style="grid-column: 12; grid-row: 2;">Sat<b>9</b></div>
-        <div class="grid" aria-hidden="true"></div>
-
-        <div class="lab" style="grid-column: 1; grid-row: 3;"><img class="ic sm" src="https://img.icons8.com/?id=rPgOLrpXBdzM&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Flights</div>
-        <div class="bar fly" style="grid-column: 2; grid-row: 3;" title="Lands 3:39 pm">In</div>
-        <div class="bar fly" style="grid-column: 12; grid-row: 3;" title="Leaves 3:23 pm">Out</div>
-
-        <div class="lab" style="grid-column: 1; grid-row: 4;"><img class="ic sm" src="https://img.icons8.com/?id=dkJjwk0X5JYU&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Jesse at work, maybe</div>
-        <div class="bar work" style="grid-column: 2; grid-row: 4;" title="Optional working morning">maybe</div>
-        <div class="bar work" style="grid-column: 3; grid-row: 4;" title="Optional working morning">maybe</div>
-        <div class="bar work" style="grid-column: 10; grid-row: 4;" title="Optional working morning">maybe</div>
-        <div class="bar work" style="grid-column: 11; grid-row: 4;" title="Optional working morning">maybe</div>
-
-        <div class="lab" style="grid-column: 1; grid-row: 5;"><img class="ic sm" src="https://img.icons8.com/?id=Xt5q8KnCd00x&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> At home</div>
-        <div class="bar home" style="grid-column: 2 / span 5; grid-row: 5;">East Haddam</div>
-        <div class="bar home" style="grid-column: 10 / span 3; grid-row: 5;">East Haddam</div>
-
-        <div class="lab" style="grid-column: 1; grid-row: 6;"><img class="ic sm" src="https://img.icons8.com/?id=llnqvTERRls7&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Road trips</div>
-        <div class="bar trip" style="grid-column: 3; grid-row: 6;" title="Yale Peabody Museum and Pepe's">New Haven</div>
-                <div class="bar trip" style="grid-column: 5; grid-row: 6;" title="Hyde Park day trip to Uncle Jeff and Aunt Sue">Hyde Park</div>
-        <div class="bar north" style="grid-column: 7 / span 3; grid-row: 6;">Omni Mount Washington</div>
-        <div class="bar trip" style="grid-column: 10; grid-row: 6;" title="Shops, lights and dinner">Mystic</div>
-        <div class="bar trip" style="grid-column: 11; grid-row: 6;" title="Chester shops, then Old Saybrook">Chester</div>
-
-        <div class="lab" style="grid-column: 1; grid-row: 7;"><img class="ic sm" src="https://img.icons8.com/?id=Mvbzy3ZDRcVj&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Snow fun</div>
-        <div class="bar north" style="grid-column: 8; grid-row: 7;" title="Snowmobiles and sleigh ride">Sleds</div>
-        <div class="bar north" style="grid-column: 9; grid-row: 7;" title="Tubing, dog sledding, skating or gondola">Tubing</div>
-
-        <div class="lab" style="grid-column: 1; grid-row: 8;"><img class="ic sm" src="https://img.icons8.com/?id=0M0jyfju1JeN&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Big meals</div>
-        <div class="bar eat" style="grid-column: 3; grid-row: 8;" title="Pepe's for lunch, Wagyu filets at home for dinner">Wagyu</div>
-        <div class="bar eat" style="grid-column: 6; grid-row: 8;" title="The Griswold Inn, Essex">The Gris</div>
-        <div class="bar eat" style="grid-column: 10; grid-row: 8;" title="Must eat: The Shipwright's Daughter, Mystic">Fish &#9733;</div>
-        <div class="bar eat" style="grid-column: 11; grid-row: 8;" title="Must eat: Grano Arso, Chester">Pasta &#9733;</div>
-
-        <div class="lab" style="grid-column: 1; grid-row: 9;"><img class="ic sm" src="https://img.icons8.com/?id=CVpfpcLBGAtl&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Sparkle</div>
-        <div class="bar fun" style="grid-column: 2; grid-row: 9;" title="Fiesta Bowl playoff quarterfinal, 7:30 pm">Bowl</div>
-        <div class="bar fun" style="grid-column: 4; grid-row: 9;" title="Cotton, Peach and Rose Bowl playoff quarterfinals">Bowls</div>
-        <div class="bar fun" style="grid-column: 3; grid-row: 9;" title="New Year's Eve">NYE</div>
-        <div class="bar fun" style="grid-column: 10; grid-row: 9;" title="Olde Mistick Village lights">Lights</div>
-        <div class="bar fun" style="grid-column: 11; grid-row: 9;" title="Darts at The Monkey Farm, then Double Vision at The Kate">Show</div>
+  <section class="sheet" id="home">
+    <h2><span class="scr">Home base</span> East Haddam in the snow</h2>
+    <p class="lede">Most nights are here: a house in the woods above the Connecticut River, a fire going, a tree in the window, and the dogs and cats who actually run the place.</p>
+    <div class="homegrid">
+      <figure class="ph mine tall"><img loading="lazy" decoding="async" src="images/home-window.jpg" width="1200" height="1594" alt="A window framing snow-covered trees and the Connecticut River below"><figcaption>The river, straight down the hill</figcaption></figure>
+      <figure class="ph mine"><img loading="lazy" decoding="async" src="images/home-tree-river.jpg" width="1080" height="694" alt="A decorated Christmas tree beside a window looking out on icy woods and the river"><figcaption>The tree gets the best view in the house</figcaption></figure>
+      <figure class="ph mine tall"><img loading="lazy" decoding="async" src="images/home-fireside.jpg" width="1200" height="1594" alt="Feet up in front of a fire with a football game on the television above the mantel"><figcaption>Bowl games, as intended</figcaption></figure>
+      <figure class="ph mine"><img loading="lazy" decoding="async" src="images/home-dogs-snow.jpg" width="1400" height="1400" alt="Two dogs in deep snow on the lawn, the river valley behind them"><figcaption>The welcoming committee</figcaption></figure>
+      <figure class="ph mine tall"><img loading="lazy" decoding="async" src="images/home-cat-fire.jpg" width="1000" height="1329" alt="A grey cat sitting in front of the fireplace, looking back over its shoulder"><figcaption>Fireplace supervisor</figcaption></figure>
+      <figure class="ph mine"><img loading="lazy" decoding="async" src="images/home-woods.jpg" width="1600" height="900" alt="Bare trees outlined in fresh snow on a grey day"><figcaption>A snow day out back</figcaption></figure>
+      <figure class="ph mine"><img loading="lazy" decoding="async" src="images/home-cat-blanket.jpg" width="1200" height="903" alt="A cat asleep under a crocheted blanket with one paw sticking out"><figcaption>House rule: blankets are shared</figcaption></figure>
+      <figure class="ph mine"><img loading="lazy" decoding="async" src="images/home-sunset.jpg" width="1400" height="1400" alt="A pink and orange sunset over the frozen river"><figcaption>Sunset from the yard</figcaption></figure>
+    </div>
+    <h3 class="sub3">Around town</h3>
+    <div class="extras three">
+      <div class="extra">
+        <figure class="ph" data-fallback="Gillette Castle"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Gillette%20Castle%20after%20snow.jpg?width=960" alt="Gillette Castle on its bluff above the Connecticut River, with snow on the ground" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Gillette_Castle_after_snow.jpg">Photo: Wikimedia Commons, CC BY-SA 4.0</a></figcaption></figure>
+        <h3>Gillette Castle</h3>
+        <p>A fieldstone castle on a bluff over the river, built by William Gillette, the actor who made Sherlock Holmes famous. The grounds and trails are free and open daily from 8 to sunset; the inside is closed for the season. Our New Year's Day walk.</p>
+        <p class="links"><a href="https://ctparks.com/parks/Gillette-Castle-State-Park">Park page</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Gillette+Castle+State+Park%2C+East+Haddam%2C+CT">Map</a></p>
+      </div>
+      <div class="extra">
+        <figure class="ph" data-fallback="Goodspeed Opera House"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/GoodspeedOperaHouse.jpg?width=960" alt="The tall white Goodspeed Opera House on the bank of the Connecticut River" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:GoodspeedOperaHouse.jpg">Photo: Wikimedia Commons, public domain</a></figcaption></figure>
+        <h3>Goodspeed Opera House</h3>
+        <p class="closed"><strong>Dark while you are here.</strong> The holiday run of Annie ends Dec 27 and nothing is on stage during the visit.</p>
+        <p>Still the prettiest building in town: a Victorian opera house right on the river, best seen from the bridge.</p>
+        <p class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Goodspeed+Opera+House%2C+East+Haddam%2C+CT">Map</a></p>
+      </div>
+      <div class="extra">
+        <figure class="ph" data-fallback="The swing bridge"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/East%20Haddam%20Swing%20Bridge%20%2854543439780%29.jpg?width=960" alt="The steel East Haddam Swing Bridge over the Connecticut River" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:East_Haddam_Swing_Bridge_%2854543439780%29.jpg">Photo: Wikimedia Commons, CC BY-SA 2.0</a></figcaption></figure>
+        <h3>The swing bridge</h3>
+        <p>The steel bridge beside the opera house. We cross it every time we head for Chester, Essex or the shoreline, so you will know it well by the end.</p>
+        <p class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=East+Haddam+Swing+Bridge%2C+CT">Map</a></p>
       </div>
     </div>
+  </section>
+
+  <section class="sheet" id="calendar">
+    <h2><span class="scr">Where we are</span> each day</h2>
+    <p class="lede">Read the top band first: it is where we are that day. Beds, meals and events sit underneath. On a phone, swipe the chart sideways.</p>
+    <div class="gantt-scroll" tabindex="0" role="region" aria-label="Calendar chart of the visit">
+      <div class="gantt flat">
+        <div class="d" style="grid-column: 2; grid-row: 1;">Wed<b>30</b></div>
+        <div class="d" style="grid-column: 3; grid-row: 1;">Thu<b>31</b></div>
+        <div class="d" style="grid-column: 4; grid-row: 1;">Fri<b>1</b></div>
+        <div class="d we" style="grid-column: 5; grid-row: 1;">Sat<b>2</b></div>
+        <div class="d we" style="grid-column: 6; grid-row: 1;">Sun<b>3</b></div>
+        <div class="d" style="grid-column: 7; grid-row: 1;">Mon<b>4</b></div>
+        <div class="d" style="grid-column: 8; grid-row: 1;">Tue<b>5</b></div>
+        <div class="d" style="grid-column: 9; grid-row: 1;">Wed<b>6</b></div>
+        <div class="d" style="grid-column: 10; grid-row: 1;">Thu<b>7</b></div>
+        <div class="d" style="grid-column: 11; grid-row: 1;">Fri<b>8</b></div>
+        <div class="d we" style="grid-column: 12; grid-row: 1;">Sat<b>9</b></div>
+        <div class="grid" aria-hidden="true"></div>
+        <div class="lab big" style="grid-column: 1; grid-row: 2;">Where we are</div>
+        <div class="bar loc home" style="grid-column: 2; grid-row: 2;" title="Land at Bradley 3:39 pm, then East Haddam">Home</div>
+        <div class="bar loc trip" style="grid-column: 3; grid-row: 2;" title="A Yale museum and Pepe's, home for New Year's Eve">New Haven</div>
+        <div class="bar loc home" style="grid-column: 4; grid-row: 2;" title="New Year's Day at home">Home</div>
+        <div class="bar loc trip" style="grid-column: 5; grid-row: 2;" title="Uncle Jeff and Aunt Sue; Alyssa and Rich stay the night">Hyde Park, NY</div>
+        <div class="bar loc river" style="grid-column: 6; grid-row: 2;" title="Alyssa and Rich drive back; Essex and the Griswold Inn">Essex</div>
+        <div class="bar loc north" style="grid-column: 7 / span 3; grid-row: 2;" title="Omni Mount Washington; home again Wednesday night">Bretton Woods, New Hampshire</div>
+        <div class="bar loc river" style="grid-column: 10; grid-row: 2;" title="Shops, lights and The Shipwright's Daughter">Mystic</div>
+        <div class="bar loc river" style="grid-column: 11; grid-row: 2;" title="Chester shops and Grano Arso, then Old Saybrook">Chester</div>
+        <div class="bar loc home" style="grid-column: 12; grid-row: 2;" title="Home, then Bradley for the 3:23 flight">Home</div>
+        <div class="lab " style="grid-column: 1; grid-row: 3;">Where we sleep</div>
+        <div class="bar sleep" style="grid-column: 2 / span 3; grid-row: 3;">East Haddam</div>
+        <div class="bar sleep alt" style="grid-column: 5; grid-row: 3;" title="Alyssa and Rich stay over; we drive home">A &amp; R: Hyde Park</div>
+        <div class="bar sleep" style="grid-column: 6; grid-row: 3;">Home</div>
+        <div class="bar sleep north" style="grid-column: 7 / span 2; grid-row: 3;">The Omni, NH</div>
+        <div class="bar sleep" style="grid-column: 9 / span 3; grid-row: 3;">East Haddam</div>
+        <div class="lab " style="grid-column: 1; grid-row: 4;">Big meals</div>
+        <div class="bar eat" style="grid-column: 3; grid-row: 4;" title="Pepe's for lunch, Wagyu filets at home">Wagyu</div>
+        <div class="bar eat" style="grid-column: 6; grid-row: 4;" title="The Griswold Inn, Essex">The Gris</div>
+        <div class="bar eat" style="grid-column: 10; grid-row: 4;" title="Must eat: The Shipwright's Daughter">Fish &#9733;</div>
+        <div class="bar eat" style="grid-column: 11; grid-row: 4;" title="Must eat: Grano Arso">Pasta &#9733;</div>
+        <div class="lab " style="grid-column: 1; grid-row: 5;">Events</div>
+        <div class="bar fun" style="grid-column: 2; grid-row: 5;" title="Fiesta Bowl, 7:30 pm">Bowl</div>
+        <div class="bar fun" style="grid-column: 3; grid-row: 5;" title="New Year's Eve at home">NYE</div>
+        <div class="bar fun" style="grid-column: 4; grid-row: 5;" title="Cotton, Peach and Rose Bowls">Bowls</div>
+        <div class="bar fun" style="grid-column: 5; grid-row: 5;" title="Darts in Poughkeepsie for whoever stays over">Darts</div>
+        <div class="bar fun" style="grid-column: 8; grid-row: 5;" title="Snowmobiles and a sleigh ride">Sleds</div>
+        <div class="bar fun" style="grid-column: 9; grid-row: 5;" title="Tubing, skating or the gondola">Tubing</div>
+        <div class="bar fun" style="grid-column: 10; grid-row: 5;" title="Olde Mistick Village lights">Lights</div>
+        <div class="bar fun" style="grid-column: 11; grid-row: 5;" title="Double Vision at The Kate, 8 pm">Show</div>
+        <div class="lab " style="grid-column: 1; grid-row: 6;">Notes</div>
+        <div class="bar fly" style="grid-column: 2; grid-row: 6;" title="Lands 3:39 pm">In 3:39</div>
+        <div class="bar fly" style="grid-column: 7; grid-row: 6;" title="Jesse has a morning appointment; on the road about 11:30">Late start</div>
+        <div class="bar fly" style="grid-column: 12; grid-row: 6;" title="Leaves 3:23 pm">Out 3:23</div>
+      </div>
+    </div>
+    <ul class="key">
+      <li><i class="k home"></i>At home in East Haddam</li>
+      <li><i class="k river"></i>River and shoreline towns, under an hour</li>
+      <li><i class="k trip"></i>Day trips, one to two hours</li>
+      <li><i class="k north"></i>The snow trip, four hours north</li>
+    </ul>
   </section>
 
   <figure class="swatch"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Love%20Song%20Norman%20Rockwell.jpg?width=1280" alt="" onerror="this.closest('figure').remove()"><figcaption><a href="https://commons.wikimedia.org/wiki/File:The_Love_Song_Norman_Rockwell.jpg">A detail from Norman Rockwell, The Love Song, 1926</a></figcaption></figure>
@@ -505,31 +616,31 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
     <ol class="timetable">
       <li>
         <div class="stamp"><span class="dow">Wed</span><span class="day">30</span><span class="mon">Dec</span></div>
-        <div><h3>Welcome to winter</h3><p class="where">Bradley, then home</p><p>Airport pickup at 3:39 and a dinner made ahead and waiting. The Fiesta Bowl playoff quarterfinal kicks off at 7:30 for anyone still awake.</p></div>
+        <div><h3>Welcome to winter</h3><p class="where">Bradley, then home</p><p>Airport pickup at 3:39 and a dinner made ahead and waiting. The Fiesta Bowl playoff quarterfinal kicks off at 7:30 for anyone still awake.</p><figure class="snap"><img loading="lazy" decoding="async" src="images/home-tree-river.jpg" width="1080" height="694" alt="The Christmas tree by the window"></figure></div>
       </li>
       <li>
         <div class="stamp"><span class="dow">Thu</span><span class="day">31</span><span class="mon">Dec</span></div>
-        <div><h3>Dinosaurs, pizza and midnight</h3><p class="where">New Haven, then East Haddam</p><p>The rebuilt Yale Peabody Museum and a pie at Pepe's for lunch. Home for a rest, then Wagyu filets by the fire and midnight in slippers.</p><span class="work"><img class="ic sm" src="https://img.icons8.com/?id=dkJjwk0X5JYU&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Optional working morning: we go after lunch</span></div>
+        <div><h3>A museum, pizza and midnight</h3><p class="where">New Haven, then East Haddam</p><p>Pick a Yale museum: dinosaurs at the rebuilt Peabody, or paintings at the Art Gallery or the Center for British Art. All three are free. Then a pie at Pepe's, home for a rest, Wagyu filets by the fire and midnight in slippers.</p><figure class="snap"><img loading="lazy" decoding="async" src="images/home-cat-fire.jpg" width="1000" height="1329" alt="A cat in front of the fire"></figure><span class="work"><img class="ic sm" src="https://img.icons8.com/?id=dkJjwk0X5JYU&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Optional working morning: we go after lunch</span></div>
       </li>
       <li>
         <div class="stamp"><span class="dow">Fri</span><span class="day">1</span><span class="mon">Jan</span></div>
-        <div><h3>New Year's Day, nice and slow</h3><p class="where">East Haddam</p><p>Sleep in. A walk around <a href="https://www.google.com/maps/search/?api=1&amp;query=Gillette+Castle+State+Park%2C+East+Haddam%2C+CT">Gillette Castle</a> if the weather is kind, then leftovers, the fire, and three playoff quarterfinals on the couch: the Cotton, Peach and Rose Bowls. Nothing booked on a day when half of New England is closed.</p></div>
+        <div><h3>New Year's Day, nice and slow</h3><p class="where">East Haddam</p><p>Sleep in. A walk around <a href="https://www.google.com/maps/search/?api=1&amp;query=Gillette+Castle+State+Park%2C+East+Haddam%2C+CT">Gillette Castle</a> if the weather is kind, then leftovers, the fire, and three playoff quarterfinals on the couch: the Cotton, Peach and Rose Bowls. Nothing booked on a day when half of New England is closed.</p><figure class="snap"><img loading="lazy" decoding="async" src="images/home-fireside.jpg" width="1200" height="1594" alt="Feet up by the fire with a bowl game on"></figure></div>
       </li>
       <li>
         <div class="stamp"><span class="dow">Sat</span><span class="day">2</span><span class="mon">Jan</span></div>
-        <div><h3>Hyde Park with Uncle Jeff and Aunt Sue</h3><p class="where">Hyde Park, New York: a day trip</p><p>All six of us at Uncle Jeff and Aunt Sue's for the day. Home the same night.</p><p class="closed"><strong>The Culinary Institute of America is closed.</strong> Its restaurants shut for winter break from Dec 18 through Jan 7, so there is no CIA lunch or dinner on this trip.</p></div>
+        <div><h3>Hyde Park with Uncle Jeff and Aunt Sue</h3><p class="where">Hyde Park, New York, about two hours each way</p><p>All six of us at Uncle Jeff and Aunt Sue's for the day. <strong>Alyssa and Rich stay the night</strong> in Hyde Park or Poughkeepsie, which frees the evening for a Poughkeepsie dart bar. The two of us drive home after dinner to the dogs.</p><p class="closed"><strong>The Culinary Institute of America is closed.</strong> Its restaurants shut for winter break from Dec 18 through Jan 7, so there is no CIA lunch or dinner on this trip.</p></div>
       </li>
       <li>
         <div class="stamp"><span class="dow">Sun</span><span class="day">3</span><span class="mon">Jan</span></div>
-        <div><h3>Essex and the Gris</h3><p class="where">Essex</p><p>A quiet day and a stroll down Main Street to the river, the steam train if it is running, then an early dinner at the Griswold Inn. Pack for the mountains.</p></div>
+        <div><h3>Back together: Essex and the Gris</h3><p class="where">Hyde Park to East Haddam, then Essex</p><p>Alyssa and Rich head back late morning. Mid-afternoon we walk Essex: the shops on Main Street down to the river, the steam train if it is running, then an early dinner at the Griswold Inn. Pack for the mountains.</p></div>
       </li>
       <li class="north">
         <div class="stamp"><span class="dow">Mon</span><span class="day">4</span><span class="mon">Jan</span></div>
-        <div><h3>North to the mountains <span class="tag">snow trip</span></h3><p class="where">Bretton Woods, New Hampshire</p><p>About four hours with a meal stop halfway. Check in at the Omni Mount Washington at four, then a light dinner.</p></div>
+        <div><h3>North to the mountains <span class="tag">snow trip</span></h3><p class="where">Bretton Woods, New Hampshire</p><p>A slow morning: Jesse has an appointment first thing, so we are on the road about 11:30. Four hours with a meal stop, check in at the Omni Mount Washington around four, then the heated pool and hot tub and a light dinner.</p></div>
       </li>
       <li class="north">
         <div class="stamp"><span class="dow">Tue</span><span class="day">5</span><span class="mon">Jan</span></div>
-        <div><h3>Sleds and sleigh bells <span class="tag">snow trip</span></h3><p class="where">Bretton Woods, New Hampshire</p><p>Guided snowmobile tour at 10:30. A long midday rest, a horse-drawn sleigh ride before dark, and the evening by the fire.</p></div>
+        <div><h3>Sleds and sleigh bells <span class="tag">snow trip</span></h3><p class="where">Bretton Woods, New Hampshire</p><p>Guided snowmobile tour at 10:30. A long midday rest, a horse-drawn sleigh ride before dark, then the spa to thaw out: sauna, steam room and the outdoor whirlpool.</p></div>
       </li>
       <li class="north">
         <div class="stamp"><span class="dow">Wed</span><span class="day">6</span><span class="mon">Jan</span></div>
@@ -545,7 +656,7 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
       </li>
       <li>
         <div class="stamp"><span class="dow">Sat</span><span class="day">9</span><span class="mon">Jan</span></div>
-        <div><h3>Until next time</h3><p class="where">Home, then Bradley</p><p>A slow breakfast, out the door around 12:45, and a 3:23 flight west.</p></div>
+        <div><h3>Until next time</h3><p class="where">Home, then Bradley</p><p>A slow breakfast, out the door around 12:45, and a 3:23 flight west.</p><figure class="snap"><img loading="lazy" decoding="async" src="images/home-sunset.jpg" width="1400" height="1400" alt="Sunset over the river"></figure></div>
       </li>
     </ol>
   </section>
@@ -727,7 +838,7 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
           <li>Named the best Italian restaurant in Connecticut by The Daily Meal.</li>
           <li>Rated 4.9 out of 5 by more than 1,700 OpenTable diners.</li>
         </ul>
-        <p class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Grano+Arso%2C+6+Main+St%2C+Chester%2C+CT">Map</a> <a href="https://ctvisit.com/listings/grano-arso">More about it</a></p>
+        <p class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Grano+Arso%2C+6+Main+St%2C+Chester%2C+CT">Map</a> <a href="https://www.opentable.com/r/grano-restaurant-chester">Food photos, menu and tables</a> <a href="https://ctvisit.com/listings/grano-arso">More about it</a></p>
       </div>
     </article>
 
@@ -768,6 +879,30 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
         <p class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Yale+Peabody+Museum%2C+New+Haven%2C+CT">Map</a></p>
       </div>
     </article>
+    <div class="alts">
+      <h3 class="sub3">Or skip the dinosaurs</h3>
+      <p>Three Yale museums sit within a few minutes of each other and all are free. Dec 31 is a Thursday. One is plenty before pizza.</p>
+      <div class="extras">
+        <div class="extra">
+          <figure class="ph" data-fallback="Yale University Art Gallery"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Sculpture%20Hall%20Yale%20University%20Art%20Gallery%201.JPG?width=960" alt="The vaulted sculpture hall of the Yale University Art Gallery" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Sculpture_Hall_Yale_University_Art_Gallery_1.JPG">Photo: Wikimedia Commons, CC BY-SA 3.0</a></figcaption></figure>
+          <h3>Yale University Art Gallery</h3>
+          <p class="who">1111 Chapel Street. Free, no tickets.</p>
+          <p>Founded in 1832 and holding more than 300,000 objects, from Greek vases to post-war abstraction, partly in a Louis Kahn building. One for the designers.</p>
+          <p>Open Tuesday to Friday from 10. Its listed holiday closures include New Year's Day but not New Year's Eve; check the day's hours before we go.</p>
+          <p class="links"><a href="https://artgallery.yale.edu/visit">Visit page</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Yale+University+Art+Gallery%2C+New+Haven%2C+CT">Map</a></p>
+        </div>
+        <div class="extra">
+          <figure class="ph" data-fallback="Yale Center for British Art"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Yale-Center-for-British-Arts-New-Haven-Connecticut-04-2014a.jpg?width=960" alt="The concrete and oak interior court of the Yale Center for British Art" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Yale-Center-for-British-Arts-New-Haven-Connecticut-04-2014a.jpg">Photo: Wikimedia Commons, CC BY-SA 4.0</a></figcaption></figure>
+          <h3>Yale Center for British Art</h3>
+          <p class="who">1080 Chapel Street, across the road. Free.</p>
+          <p>The largest collection of British art outside the United Kingdom, in Louis Kahn's last building: concrete, oak and daylight. It reopened in 2025 after a two-year closure.</p>
+          <p>Open Tuesday to Saturday, 10 to 5. Closed New Year's Day, not New Year's Eve.</p>
+          <p class="links"><a href="https://britishart.yale.edu/hours-and-visitor-information">Hours</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Yale+Center+for+British+Art%2C+New+Haven%2C+CT">Map</a></p>
+        </div>
+      </div>
+      <p class="closed"><strong>Not this trip:</strong> the Beinecke Rare Book Library, home of a Gutenberg Bible, lists its exhibition hall as closed from Dec 24 to Jan 2.</p>
+    </div>
+
 
     <article class="place">
       <div class="shots">
@@ -792,46 +927,49 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
     <div class="with-rock">
       <div>
         <h2><span class="scr">Little shops</span> for Alyssa: art, books and treasures</h2>
-        <p class="lede">Three villages made for wandering with a coffee and coming home with something small. Winter hours are short in January, so check before you go.</p>
+        <p class="lede">Three villages made for wandering with a coffee and coming home with something small. Every shop name opens its site or a map. Winter hours are short in January, so check before you go.</p>
       </div>
       <figure class="rock "><a href="https://commons.wikimedia.org/wiki/File:Norman_Rockwell_The_Book_of_Romance_-LHJ_painting_1927.jpg" data-t="The Book of Romance"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Norman%20Rockwell%20The%20Book%20of%20Romance%20-LHJ%20painting%201927.jpg?width=500" alt="Norman Rockwell, The Book of Romance, 1927" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, The Book of Romance, 1927</figcaption></figure>
     </div>
     <div class="towns three">
       <div class="town">
-        <figure class="ph" data-fallback="Chester"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Main%20Street%2C%20Chester%20CT.jpg?width=960" alt="Shopfronts along Main Street in Chester" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Main_Street%2C_Chester_CT.jpg">Photo: Wikimedia Commons, CC BY-SA 4.0</a></figcaption></figure>
+        <figure class="ph" data-fallback="Chester"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Main%20Street%2C%20Chester%20CT.jpg?width=960" alt="Shopfronts along Main Street in Chester" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Main_Street%2C_Chester_CT.jpg">Photo: Wikimedia Commons, CC BY-SA 4.0</a></figcaption></figure>
         <h3>Chester</h3>
         <p class="sub">Fifteen minutes from home. Three blocks, a brook under Main Street.</p>
         <p class="day">Friday, Jan 8, before Grano Arso</p>
+        <p class="why"><strong>Why it feels like a Christmas card:</strong> an old mill village where Main Street bends between brick and clapboard storefronts, and the buildings and trees get wrapped in lights for the season. It is an artists' town: most doors are a gallery, a studio or a shop run by the person who made what is in it.</p>
         <ul class="picks">
           <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Swoon%2C+21+Main+St%2C+Chester%2C+CT">Swoon</a></strong><br>Art-and-design gifts at 21 Main Street, downstairs from the Lori Warner gallery.</li>
           <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://ctvisit.com/listings/dina-varano-gallery">Dina Varano Gallery</a></strong><br>A jeweler's own gallery at 27 Main Street; she makes the pieces by hand.</li>
           <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Lori+Warner+Gallery%2C+21+Main+St%2C+Chester%2C+CT">Lori Warner Studio/Gallery</a></strong><br>Prints, paintings and objects, upstairs from Swoon.</li>
         </ul>
-        <p class="also"><strong>Also on the walk:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query=Leif+Nilsson+Spring+Street+Studio%2C+Chester%2C+CT">Leif Nilsson Spring Street Studio</a> for art; <a href="https://www.google.com/maps/search/?api=1&amp;query=Lark%2C+Chester%2C+CT">Lark</a> at 4 Water Street and <a href="https://www.google.com/maps/search/?api=1&amp;query=Amber+%26+Lowell%2C+Chester%2C+CT">Amber &amp; Lowell</a> for clothes; <a href="https://www.google.com/maps/search/?api=1&amp;query=Blackkat+Leather%2C+Chester%2C+CT">Blackkat Leather</a>; <a href="https://www.google.com/maps/search/?api=1&amp;query=Chester+Americana+Antiques%2C+Chester%2C+CT">Chester Americana Antiques</a> and <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Wayfinder%27s+Society%2C+Chester%2C+CT">The Wayfinder's Society</a> for antiques; <a href="https://www.google.com/maps/search/?api=1&amp;query=Montgomery+%26+Taggert%2C+Chester%2C+CT">Montgomery &amp; Taggert</a>, a romance bookshop; coffee at <a href="https://www.google.com/maps/search/?api=1&amp;query=Simon%27s+Marketplace%2C+Chester%2C+CT">Simon's Marketplace</a>. <a href="https://visitchesterct.squarespace.com/shop">All Chester shops</a>.</p>
+        <p class="also"><strong>More doors to try:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query=Chester+Gallery%2C+Chester%2C+CT">Chester Gallery</a> and <a href="https://www.google.com/maps/search/?api=1&amp;query=Leif+Nilsson+Spring+Street+Studio%2C+Chester%2C+CT">Leif Nilsson Spring Street Studio</a> for paintings; <a href="https://www.google.com/maps/search/?api=1&amp;query=Atmosphere+Arch+One+Glass%2C+Chester%2C+CT">Atmosphere Arch One Glass</a>, a glass studio at 51 Main Street; <a href="https://www.google.com/maps/search/?api=1&amp;query=The+French+Hen%2C+Chester%2C+CT">The French Hen</a> for gifts; <a href="https://www.google.com/maps/search/?api=1&amp;query=Lark%2C+Chester%2C+CT">Lark</a> and <a href="https://www.google.com/maps/search/?api=1&amp;query=Amber+%26+Lowell%2C+Chester%2C+CT">Amber &amp; Lowell</a> for clothes; <a href="https://www.google.com/maps/search/?api=1&amp;query=Blackkat+Leather%2C+Chester%2C+CT">Blackkat Leather</a> at 36 Main Street; <a href="https://www.google.com/maps/search/?api=1&amp;query=Chester+Americana+Antiques%2C+Chester%2C+CT">Chester Americana Antiques</a> and <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Wayfinder%27s+Society%2C+Chester%2C+CT">The Wayfinder's Society</a> for antiques; <a href="https://www.google.com/maps/search/?api=1&amp;query=Montgomery+%26+Taggert%2C+Chester%2C+CT">Montgomery &amp; Taggert</a>, a romance bookshop; a pint at <a href="https://www.google.com/maps/search/?api=1&amp;query=Little+House+Brewing+Company%2C+Chester%2C+CT">Little House Brewing Company</a>; coffee at <a href="https://www.google.com/maps/search/?api=1&amp;query=Simon%27s+Marketplace%2C+Chester%2C+CT">Simon's Marketplace</a>. <a href="https://visitchesterct.squarespace.com/shop">All Chester shops</a>.</p>
       </div>
       <div class="town">
-        <figure class="ph" data-fallback="Essex"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Main%20Street%2C%20Essex%20CT.jpg?width=960" alt="Main Street in Essex, Connecticut" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Main_Street%2C_Essex_CT.jpg">Photo: Wikimedia Commons, CC BY-SA 4.0</a></figcaption></figure>
+        <figure class="ph" data-fallback="Essex"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Main%20Street%2C%20Essex%20CT.jpg?width=960" alt="Main Street in Essex, Connecticut" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Main_Street%2C_Essex_CT.jpg">Photo: Wikimedia Commons, CC BY-SA 4.0</a></figcaption></figure>
         <h3>Essex</h3>
         <p class="sub">Twenty minutes. Main Street runs straight down to the river.</p>
         <p class="day">Sunday, Jan 3, before the Griswold Inn</p>
+        <p class="why"><strong>Why it feels like a Christmas card:</strong> white clapboard, picket fences and sea captains' houses from the colonial and Federal years, with the Griswold Inn, open since 1776, in the middle. At the holidays the lamp posts wear lights and red ribbon. The river museum at the foot of the street stages a holiday train show that has run into February in past years.</p>
         <ul class="picks">
           <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://theriverlane.com/">The RiverLane</a></strong><br>Women's clothing at 7 Main Street, with a men's shop at number 11 for Rich.</li>
           <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://noramurphycountryhouse.com">The Little Shop by Nora Murphy</a></strong><br>Country-house finds, vintage and new, at 8 Main Street. It moved here from Chester in 2025.</li>
-          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Pough+Interiors%2C+8+Main+St%2C+Essex%2C+CT">Pough Interiors</a></strong><br>A home design shop at 8 Main Street. One for two designers.</li>
+          <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Pough+Interiors%2C+8+Main+St%2C+Essex%2C+CT">Pough Interiors</a></strong><br>A home design shop at the top of Main Street. One for two designers.</li>
         </ul>
-        <p class="also"><strong>Also on the walk:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query=English+Accents+Antiques%2C+Essex%2C+CT">English Accents Antiques</a>; <a href="https://www.google.com/maps/search/?api=1&amp;query=Essex+Mercantile%2C+Essex%2C+CT">Essex Mercantile</a>; <a href="https://www.ctvisit.com/listings/old-beautiful">Old &amp; Beautiful</a>, a gallery at 2 Main Street; the <a href="https://www.google.com/maps/search/?api=1&amp;query=Connecticut+River+Museum%2C+Essex%2C+CT">Connecticut River Museum</a> at the foot of the street. <a href="https://essexct.com/shop">All Essex shops</a>.</p>
+        <p class="also"><strong>More doors to try:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query=English+Accents+Antiques%2C+Essex%2C+CT">English Accents Antiques</a>, on the corner as you come into the village, Thursday to Sunday; <a href="https://www.google.com/maps/search/?api=1&amp;query=Essex+Mercantile%2C+Essex%2C+CT">Essex Mercantile</a> for clothes and home accents; <a href="https://www.google.com/maps/search/?api=1&amp;query=Emmy%27s+On+Main%2C+Essex%2C+CT">Emmy's On Main</a> for gifts; <a href="https://www.google.com/maps/search/?api=1&amp;query=Toys+Ahoy%2C+Essex%2C+CT">Toys Ahoy</a>; <a href="https://www.ctvisit.com/listings/old-beautiful">Old &amp; Beautiful</a>, a gallery at 2 Main Street, Wednesday to Sunday; <a href="https://www.google.com/maps/search/?api=1&amp;query=Essex+Coffee+and+Tea+Company%2C+Essex%2C+CT">Essex Coffee &amp; Tea</a> to warm up; the <a href="https://www.google.com/maps/search/?api=1&amp;query=Connecticut+River+Museum%2C+Essex%2C+CT">Connecticut River Museum</a> at the water. <a href="https://essexct.com/shop">All Essex shops</a>.</p>
       </div>
       <div class="town">
-        <figure class="ph" data-fallback="Mystic"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Caboose%20at%20Olde%20Mistick%20Village%2C%20December%202025.JPG?width=960" alt="A red caboose hung with Christmas wreaths at Olde Mistick Village" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Caboose_at_Olde_Mistick_Village%2C_December_2025.JPG">Olde Mistick Village in December. Photo: Wikimedia Commons, CC BY-SA 4.0</a></figcaption></figure>
+        <figure class="ph" data-fallback="Mystic"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Caboose%20at%20Olde%20Mistick%20Village%2C%20December%202025.JPG?width=960" alt="A red caboose hung with Christmas wreaths at Olde Mistick Village" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Caboose_at_Olde_Mistick_Village%2C_December_2025.JPG">Olde Mistick Village in December. Photo: Wikimedia Commons, CC BY-SA 4.0</a></figcaption></figure>
         <h3>Mystic</h3>
         <p class="sub">Forty-five minutes. A drawbridge downtown, and a storybook village up the road.</p>
         <p class="day">Thursday, Jan 7, before the lights</p>
+        <p class="why"><strong>Why it feels like a Christmas card:</strong> two places in one. Downtown is 19th-century brick along the river, with about fifty shops in walking distance of a drawbridge that still lifts for boats. Olde Mistick Village is a car-free cluster of shops strung with more than half a million lights, lit nightly from five through January.</p>
         <ul class="picks">
           <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://mysticknotwork.com/">Mystic Knotwork</a></strong><br>Sailor-knot bracelets and rope work made by hand; the shop is now at the front of Olde Mistick Village.</li>
           <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Alice%27s+Haunted+Little+Bookshop%2C+27+Coogan+Blvd%2C+Mystic%2C+CT">Alice's Haunted Little Bookshop</a></strong><br>Mysteries and ghost stories in a Victorian library, in Olde Mistick Village.</li>
           <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Bank+Square+Books%2C+80+Stonington+Rd%2C+Mystic%2C+CT">Bank Square Books</a></strong><br>The big independent bookshop. It left downtown in 2024 and is now at 80 Stonington Road, a short drive.</li>
         </ul>
-        <p class="also"><strong>Also on the walk:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Finer+Line+Gallery%2C+Mystic%2C+CT">The Finer Line Gallery</a>; <a href="https://www.google.com/maps/search/?api=1&amp;query=Trade+Winds+Gallery%2C+Mystic%2C+CT">Trade Winds Gallery</a> for marine paintings; <a href="https://www.google.com/maps/search/?api=1&amp;query=Mixed+Bag%2C+Mystic%2C+CT">Mixed Bag</a> for her and <a href="https://www.google.com/maps/search/?api=1&amp;query=Trove%2C+Mystic%2C+CT">Trove</a> for him; <a href="https://www.google.com/maps/search/?api=1&amp;query=Franklin%27s+General+Store%2C+Olde+Mistick+Village%2C+Mystic%2C+CT">Franklin's General Store, Olde Mistick Village</a>.</p>
+        <p class="also"><strong>More doors to try, in the village:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query=Sofia%27s+Mystical+Christmas%2C+Olde+Mistick+Village%2C+Mystic%2C+CT">Sofia's Mystical Christmas</a>, a year-round Christmas shop; <a href="https://www.google.com/maps/search/?api=1&amp;query=Alice+in+the+Village%2C+Olde+Mistick+Village%2C+Mystic%2C+CT">Alice in the Village</a>, a tea room; <a href="https://www.google.com/maps/search/?api=1&amp;query=Cloak+and+Wand%2C+Olde+Mistick+Village%2C+Mystic%2C+CT">Cloak and Wand</a>; <a href="https://www.google.com/maps/search/?api=1&amp;query=Irish+Eyes%2C+Olde+Mistick+Village%2C+Mystic%2C+CT">Irish Eyes</a>; <a href="https://www.google.com/maps/search/?api=1&amp;query=Franklin%27s+General+Store%2C+Olde+Mistick+Village%2C+Mystic%2C+CT">Franklin's General Store</a>. <strong>Downtown:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query=Danforth+Pewter%2C+Mystic%2C+CT">Danforth Pewter</a> for handmade pewter ornaments; <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Goldsmiths+and+Silversmiths+Co%2C+9+West+Main+St%2C+Mystic%2C+CT">The Goldsmiths &amp; Silversmiths Co.</a>; <a href="https://www.google.com/maps/search/?api=1&amp;query=Hang+the+Moon%2C+Mystic%2C+CT">Hang the Moon</a> and <a href="https://www.google.com/maps/search/?api=1&amp;query=Adore%2C+Mystic%2C+CT">Adore</a> for gifts; <a href="https://www.google.com/maps/search/?api=1&amp;query=Tidal+River+Clothing%2C+Mystic%2C+CT">Tidal River Clothing</a> and <a href="https://www.google.com/maps/search/?api=1&amp;query=Faherty%2C+10+West+Main+St%2C+Mystic%2C+CT">Faherty</a> for clothes; <a href="https://www.google.com/maps/search/?api=1&amp;query=Main+Street+Soap+Emporium%2C+Mystic%2C+CT">Main Street Soap Emporium</a>; <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Finer+Line+Gallery%2C+Mystic%2C+CT">The Finer Line Gallery</a> and <a href="https://www.google.com/maps/search/?api=1&amp;query=Trade+Winds+Gallery%2C+Mystic%2C+CT">Trade Winds Gallery</a> for art; <a href="https://www.google.com/maps/search/?api=1&amp;query=Mixed+Bag%2C+Mystic%2C+CT">Mixed Bag</a> and <a href="https://www.google.com/maps/search/?api=1&amp;query=Trove%2C+Mystic%2C+CT">Trove</a>.</p>
       </div>
     </div>
   </section>
@@ -858,6 +996,13 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
         <p>Walk through USS Nautilus, the world's first nuclear-powered submarine and the first vessel to reach the North Pole under the ice. Working periscopes, a real control room, and free admission.</p>
         <p>Open 9 to 4, Wednesday through Monday; closed Tuesdays. Not on the schedule; it slots in before Mystic on Jan 7 if wanted.</p>
         <p><a href="https://ussnautilus.org/museum-information/">Museum information</a></p>
+      </div>
+      <div class="extra">
+        <h3><img class="ic" src="https://img.icons8.com/?id=5Uep8TkByfEq&amp;format=png&amp;size=96" alt="" width="40" height="40" loading="lazy" onerror="this.remove()"> Holiday Train Show</h3>
+        <p class="who">Maybe. Connecticut River Museum, at the foot of Main Street in Essex.</p>
+        <p>Model trains running through a miniature river valley, an annual holiday show. In a past season it ran from late November into mid-February; this winter's dates are not confirmed yet.</p>
+        <p>If it is on, it fits Sunday the 3rd before the Gris.</p>
+        <p class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Connecticut+River+Museum%2C+Essex%2C+CT">Map</a></p>
       </div>
       <div class="extra">
         <h3><img class="ic" src="https://img.icons8.com/?id=5Uep8TkByfEq&amp;format=png&amp;size=96" alt="" width="40" height="40" loading="lazy" onerror="this.remove()"> Essex Steam Train</h3>
@@ -891,45 +1036,34 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
       <li><strong>Ice skating</strong><span class="gentle">Outdoor rink, free for guests; rink-side counts.</span></li>
       <li><strong>Scenic gondola</strong><span class="gentle">An enclosed cabin and the whole Presidential Range.</span></li>
     </ul>
+        <h3 class="sub3">Rooms, cheapest to nicest</h3>
+        <p>Checked on the Omni booking site on Nov 28 for Mon, Jan 4 to Wed, Jan 6. Prices are the average per night for one room, including the $45 nightly resort charge, before tax. A 30% promotion was showing for bookings made by Dec 3.</p>
+        <div class="tablewrap"><table class="rates">
+          <thead><tr><th>Room</th><th>Bed</th><th>Per night</th><th>Two rooms, two nights</th></tr></thead>
+          <tbody>
+          <tr class="tier"><th colspan="4">Least expensive (queen)</th></tr>
+          <tr><td>Traditional Room</td><td>1 queen, 225 sq ft</td><td>$253</td><td>$1,012</td></tr>
+          <tr><td>Traditional Mountain View</td><td>1 queen, 300 sq ft</td><td>$286</td><td>$1,144</td></tr>
+          <tr><td>Deluxe Room</td><td>2 queens, 300 sq ft</td><td>$358</td><td>$1,432</td></tr>
+          <tr class="tier"><th colspan="4">King rooms, mid-range</th></tr>
+          <tr><td>Deluxe Mountain View</td><td>1 king, 300 sq ft</td><td>$433</td><td>$1,732</td></tr>
+          <tr><td>Corner Vista</td><td>1 king, corner room</td><td>$461</td><td>$1,844</td></tr>
+          <tr><td>Presidential Wing Balcony Room</td><td>1 king, 438 sq ft, balcony</td><td>$501</td><td>$2,004</td></tr>
+          <tr class="tier"><th colspan="4">King suites</th></tr>
+          <tr><td>Luxury Tower Suite or Luxury One-Bedroom Suite</td><td>1 king</td><td>$785</td><td>$3,140</td></tr>
+          <tr><td>Presidential Wing One-Bedroom Suite</td><td>1 king</td><td>$1,348</td><td>$5,392</td></tr>
+          <tr class="tier"><th colspan="4">One suite for all four</th></tr>
+          <tr><td>Mount Washington Two-Bedroom Suite</td><td>1 king and 2 queens</td><td>$1,632</td><td>$3,264 for the one suite</td></tr>
+          </tbody>
+        </table></div>
+        <p>Parking is $20 a night to self-park or $40 for valet. Nothing is booked yet.</p>
+        <h3 class="sub3">Warming up afterwards</h3>
+        <p>Yes, there is a spa, and a big one: 25,000 square feet with thirteen treatment rooms, saunas, eucalyptus steam rooms and a heated outdoor whirlpool. Massages include a deep tissue, a hot salt stone and a couples massage. The hotel also keeps a heated outdoor pool, an indoor pool and a hot tub open all winter.</p>
+        <p>Treatments book ahead by phone at 603-278-4286. Pack a swimsuit.</p>
+        <p class="links"><a href="https://www.omnihotels.com/hotels/bretton-woods-mount-washington/wellness">Spa and pools</a> <a href="https://www.omnihotels.com/hotels/bretton-woods-mount-washington/things-to-do/winter-activities/snowmobiling">Snowmobile tours</a></p>
         <p>Early January is early for snowmobile trails. If they are not open at Bretton Woods, the same outfitter runs a second base half an hour away.</p>
       </div>
       <figure class="rock "><a href="https://commons.wikimedia.org/wiki/File:1913-12-Boys-Life-Norman-Rockwell-cover-Santa-and-Scouts-in-Snow-400.jpg" data-t="Santa and Scouts in Snow"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/1913-12-Boys-Life-Norman-Rockwell-cover-Santa-and-Scouts-in-Snow-400.jpg?width=500" alt="Norman Rockwell, Santa and Scouts in Snow, 1913" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, Santa and Scouts in Snow, 1913</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="sheet" id="gear">
-    <h2><span class="scr">Winter gear</span> worth a look</h2>
-    <p class="lede">Four makers who have been dressing people for this weather for a long time. No need to buy any of it: we have spares, and the snowmobile outfitter rents outerwear.</p>
-<div class="outfitters">
-      <div class="outfitter">
-        <figure class="ph" data-fallback="L.L.Bean"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/L.L.%20Bean%20entrance%20and%20boot.jpg?width=960" alt="The giant Bean Boot outside the L.L.Bean flagship store in Freeport, Maine" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:L.L._Bean_entrance_and_boot.jpg">The flagship store in Freeport. Photo: Wikimedia Commons, CC BY 4.0</a></figcaption></figure>
-        <h3><img class="ic" src="https://img.icons8.com/?id=7Q1VgJwRVnce&amp;format=png&amp;size=96" alt="" width="34" height="34" loading="lazy" onerror="this.remove()"> L.L.Bean</h3>
-        <p class="from">Freeport, Maine, since 1912</p>
-        <ul><li>Bean Boots, the rubber-bottomed original</li><li>Flannel shirts and wool socks</li><li>Down parkas built for a Maine winter</li></ul>
-        <a href="https://www.llbean.com/">Shop L.L.Bean</a>
-      </div>
-      <div class="outfitter">
-        <figure class="ph" data-fallback="Sorel"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Sorel%20Scott%20Downey%20snowboarding%20boots%2020230606%20001.jpg?width=960" alt="A pair of black Sorel winter boots" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Sorel_Scott_Downey_snowboarding_boots_20230606_001.jpg">Photo: Wikimedia Commons, CC BY 4.0</a></figcaption></figure>
-        <h3><img class="ic" src="https://img.icons8.com/?id=0bnWYA0ITAdD&amp;format=png&amp;size=96" alt="" width="34" height="34" loading="lazy" onerror="this.remove()"> Sorel</h3>
-        <p class="from">Snow boots, born in Canada</p>
-        <ul><li>The Caribou, the classic felt-lined pac boot</li><li>Waterproof and warm for standing in snow</li></ul>
-        <a href="https://www.sorel.com/">Shop Sorel</a>
-      </div>
-      <div class="outfitter">
-        <figure class="ph" data-fallback="Pendleton"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pendleton%20Woolen%20Mills.jpg?width=960" alt="The brick Pendleton Woolen Mills building in Pendleton, Oregon" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Pendleton_Woolen_Mills.jpg">The mill in Pendleton, Oregon. Photo: Wikimedia Commons</a></figcaption></figure>
-        <h3><img class="ic" src="https://img.icons8.com/?id=tUhjEGeBJ62n&amp;format=png&amp;size=96" alt="" width="34" height="34" loading="lazy" onerror="this.remove()"> Pendleton</h3>
-        <p class="from">Woolen mills in the Pacific Northwest</p>
-        <ul><li>National Park striped wool blankets</li><li>Wool board shirts and scarves</li><li>What you want on your lap in the sleigh</li></ul>
-        <a href="https://www.pendleton-usa.com/">Shop Pendleton</a>
-      </div>
-      <div class="outfitter">
-        <figure class="ph" data-fallback="Burton"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Burtons%2C%20Burtons%20everywhere%20%2826903301882%29.jpg?width=960" alt="A rack of Burton snowboards" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Burtons%2C_Burtons_everywhere_%2826903301882%29.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
-        <h3><img class="ic" src="https://img.icons8.com/?id=5esfsIY8G6W1&amp;format=png&amp;size=96" alt="" width="34" height="34" loading="lazy" onerror="this.remove()"> Burton</h3>
-        <p class="from">Burlington, Vermont, since 1977</p>
-        <ul><li>Waterproof mittens and gloves</li><li>Base layers and shell jackets</li><li>Made by snowboarders, so made for cold hands</li></ul>
-        <a href="https://www.burton.com/">Shop Burton</a>
-      </div>
-
     </div>
   </section>
 
@@ -939,7 +1073,10 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
         <h2><span class="scr">Still to decide</span> Santa is keeping the ledger</h2>
         <p class="lede">Tick these off as we settle them. Ticks are saved on your own device only.</p>
         <ul class="checks" id="checks">
-          <li><label><input type="checkbox" data-k="room"><span>Which room at the Omni: Deluxe, Mountain View, Corner Vista or Presidential Wing?</span></label></li>
+          <li><label><input type="checkbox" data-k="room"><span>Which room at the Omni? From a queen at $253 a night to a king suite at $785; the table is under Up north.</span></label></li>
+          <li><label><input type="checkbox" data-k="hyde"><span>Hyde Park overnight: stay with Uncle Jeff and Aunt Sue or book a room in Poughkeepsie? And two cars, or do we come back for you on Sunday?</span></label></li>
+          <li><label><input type="checkbox" data-k="museum"><span>New Haven: dinosaurs at the Peabody, or paintings at the Art Gallery or the British Art Center?</span></label></li>
+          <li><label><input type="checkbox" data-k="spa"><span>Spa at the Omni: anyone want a massage booked for Tuesday afternoon?</span></label></li>
           <li><label><input type="checkbox" data-k="sleds"><span>Snowmobiles: a sled each, or two to a sled? Drivers need a license.</span></label></li>
           <li><label><input type="checkbox" data-k="dogs"><span>Dog sledding: yes or no? It books separately.</span></label></li>
           <li><label><input type="checkbox" data-k="mornings"><span>Dinner times for the two must-eats: The Shipwright's Daughter around 6 on Jan 7, Grano Arso at 5:15 on Jan 8?</span></label></li>
@@ -980,6 +1117,13 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
 
 </main>
 
+<div class="peeks" aria-hidden="true">
+  <figure class="peek l" data-at="#calendar"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Merry%20Old%20Santa%20Claus%20by%20Thomas%20Nast.jpg?width=330" alt="" onerror="this.closest('figure').remove()"></figure>
+  <figure class="peek r" data-at="#days"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Saturday%20Evening%20Post%201918-12-07.jpg?width=330" alt="" onerror="this.closest('figure').remove()"></figure>
+  <figure class="peek l" data-at="#places"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ghost%20of%20Christmas%20Present%20John%20Leech%201843.jpg?width=330" alt="" onerror="this.closest('figure').remove()"></figure>
+  <figure class="peek r" data-at="#shops"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/SaturdayEveningPost26Dec1925.jpg?width=330" alt="" onerror="this.closest('figure').remove()"></figure>
+  <figure class="peek l" data-at="#snow"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Norman%20Rockwell%20Santa%20and%20expense%20book.jpg?width=330" alt="" onerror="this.closest('figure').remove()"></figure>
+</div>
 <footer>
   <figure class="rock l"><a href="https://commons.wikimedia.org/wiki/File:Grandpa%27s_Little_Ballerina-Norman_Rockwell-Saturday_Evening_Post-1923-02-03.png" data-t="Grandpa's Little Ballerina"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Grandpa%27s%20Little%20Ballerina-Norman%20Rockwell-Saturday%20Evening%20Post-1923-02-03.png?width=500" alt="Norman Rockwell, Grandpa's Little Ballerina, 1923" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, Grandpa's Little Ballerina, 1923</figcaption></figure>
   <span class="script foil">See you soon</span><br>
@@ -999,6 +1143,7 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
 <script>
 window.addEventListener('DOMContentLoaded', function () {
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var small = window.matchMedia && window.matchMedia('(max-width: 820px), (pointer: coarse)').matches;
   var $ = function (id) { return document.getElementById(id); };
 
   // Days until landing.
@@ -1054,7 +1199,7 @@ window.addEventListener('DOMContentLoaded', function () {
     var ctx = cv.getContext('2d'), W = 0, H = 0, flakes = [], dpr = Math.min(window.devicePixelRatio || 1, 2);
     var size = function () { W = window.innerWidth; H = window.innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
     size(); window.addEventListener('resize', size);
-    var count = Math.round(Math.min(220, W * H / 7000));
+    var count = Math.round(Math.min(small ? 70 : 220, W * H / 7000));
     for (var n = 0; n < count; n++) {
       var d = n % 3 === 0 ? 1 : n % 3 === 1 ? 0.6 : 0.3;
       flakes.push({ x: Math.random(), y: Math.random(), d: d, r: (0.7 + Math.random() * 1.6) * (0.6 + d * 1.4), v: (14 + Math.random() * 22) * d, ph: Math.random() * 6.28, a: 0.35 + Math.random() * 0.55 });
@@ -1083,7 +1228,7 @@ window.addEventListener('DOMContentLoaded', function () {
     gsap.registerPlugin(ScrollTrigger);
     if (window.Physics2DPlugin) gsap.registerPlugin(Physics2DPlugin);
 
-    if (window.Lenis) {
+    if (window.Lenis && !small) {
       var lenis = new Lenis({ lerp: 0.1, anchors: { offset: -64 } });
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
@@ -1100,6 +1245,17 @@ window.addEventListener('DOMContentLoaded', function () {
       gsap.fromTo(im, { objectPosition: '50% 15%' }, { objectPosition: '50% 70%', ease: 'none', scrollTrigger: { trigger: im, start: 'top bottom', end: 'bottom top', scrub: 0.4 } });
     });
 
+    // Old Santas lean in from the edges as each section arrives, then duck back out.
+    gsap.utils.toArray('.peek').forEach(function (el) {
+      var target = document.querySelector(el.getAttribute('data-at')); if (!target) return;
+      var dir = el.classList.contains('l') ? -1 : 1, show = small ? 48 : 34;
+      gsap.set(el, { autoAlpha: 1, xPercent: dir * 118, rotation: dir * -14 });
+      gsap.timeline({ scrollTrigger: { trigger: target, start: 'top 55%', end: '+=900', scrub: 0.5 } })
+        .to(el, { xPercent: dir * show, rotation: dir * -6, duration: 0.3, ease: 'back.out(1.7)' })
+        .to(el, { rotation: dir * -9, duration: 0.4, ease: 'sine.inOut' })
+        .to(el, { xPercent: dir * 118, rotation: dir * -14, duration: 0.3, ease: 'power2.in' });
+    });
+
     // Curtain up.
     gsap.timeline({ defaults: { ease: 'power3.out' } })
       .from('.baubles', { y: -160, duration: 1.3, ease: 'bounce.out' })
@@ -1113,7 +1269,7 @@ window.addEventListener('DOMContentLoaded', function () {
     gsap.from('.gantt .bar', { scaleX: 0, transformOrigin: '0 50%', duration: 0.6, stagger: 0.035, ease: 'power2.out', scrollTrigger: { trigger: '.gantt', start: 'top 82%', once: true } });
     ScrollTrigger.batch('.stamp', { start: 'top 92%', once: true, onEnter: function (els) { gsap.from(els, { scale: 2.2, rotation: -18, autoAlpha: 0, duration: 0.55, ease: 'back.out(2.2)', stagger: 0.1 }); } });
     ScrollTrigger.batch('.must, .pick', { start: 'top 90%', once: true, onEnter: function (els) { gsap.from(els, { rotation: -14, scale: 0.6, duration: 0.9, ease: 'elastic.out(1.2, 0.4)', stagger: 0.08 }); } });
-    ScrollTrigger.batch('.town, .extra, .outfitter, .cast-card', { start: 'top 90%', once: true, onEnter: function (els) { gsap.from(els, { y: 46, autoAlpha: 0, duration: 0.7, ease: 'power3.out', stagger: 0.12 }); } });
+    ScrollTrigger.batch('.town, .homegrid figure', { start: 'top 90%', once: true, onEnter: function (els) { gsap.from(els, { y: 46, autoAlpha: 0, duration: 0.7, ease: 'power3.out', stagger: 0.12 }); } });
     gsap.utils.toArray('h2 .scr').forEach(function (el) { gsap.from(el, { xPercent: -12, autoAlpha: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }); });
 
     // Framed pictures and photos drift against the page.
@@ -1186,7 +1342,7 @@ window.addEventListener('DOMContentLoaded', function () {
 
   window.addEventListener('load', function () {
     // Drifting gold glitter behind the page (tsParticles).
-    if (window.tsParticles && !still) {
+    if (window.tsParticles && !still && !small) {
       tsParticles.load('glitter', {
         fullScreen: { enable: false }, detectRetina: true, fpsLimit: 40,
         particles: {

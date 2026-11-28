@@ -53,9 +53,9 @@ All motion is switched off for visitors who ask their device for reduced motion.
 
 - **Rockwell:** ten covers and illustrations published 1913 to 1927, public domain in the United States. Later Rockwell work is still under copyright, so the footer links to the Norman Rockwell Museum.
 - **Places:** Wikimedia Commons photos under free licenses; each links to its file page for author and license.
-- **Background and cover:** two snow scenes by George Henry Durrie of New Haven (1850s, public domain), loaded from Wikimedia Commons. The bands between sections are details from the same public-domain Rockwell works.
-- **Grano Arso:** no freely licensed photo of the restaurant exists, so its card shows Main Street, Chester, the block it sits on.
-- **Gear:** freely licensed photos of each maker (the L.L.Bean flagship, Sorel boots, the Pendleton mill, Burton boards). The makers' own holiday campaign photos are copyrighted and are not used.
+- **Cover and home photos:** the family's own pictures, in `images/home-*.jpg`. They were resized and re-saved without camera metadata, so no GPS location travels with them.
+- **Background:** *Winter in the Country* by George Henry Durrie of New Haven (1857, public domain), loaded from Wikimedia Commons. The bands between sections are details from public-domain Rockwell works, and the figures that peek in from the edges are public-domain Santas by Nast, Leech, Leyendecker and Rockwell.
+- **Grano Arso and The Shipwright's Daughter:** the restaurants' own food photos are copyrighted, so the cards link to them instead of embedding them. Grano Arso's card shows Main Street, Chester.
 - **Shops:** one photo per town. Shop names link to the shop's own site where one was confirmed, otherwise to a Google Maps search.
 - **Logos:** the flight cards show the United Airlines mark from Icons8; it is United's trademark, used only to say which airline. Icons8 has no marks for L.L.Bean, Sorel, Pendleton or Burton, so the gear cards carry plain winter icons. No product photos.
 
@@ -69,3 +69,18 @@ All motion is switched off for visitors who ask their device for reduced motion.
 ## Privacy
 
 First names, dates and venues only: no confirmation codes, addresses or contact details. The page sets `noindex`, but a public repository is still public.
+
+## Where it lives
+
+- Site: https://jessemyer.github.io/NewEnglandMyerDiazVisit2027/ (served from the `gh-pages` branch, which mirrors `main`).
+- If the address shows a 404, turn Pages on once: repository Settings, Pages, Source "Deploy from a branch", branch `gh-pages`, folder `/ (root)`.
+- Renaming the repository changes the address. If you rename it, update the three `og:` addresses near the top of `index.html` to match.
+- The page carries `noindex`, so search engines are asked not to list it. Anyone with the link can still open it.
+
+## Postcard
+
+`images/postcard.jpg` is the picture phones show when the link is texted. `images/postcard-portrait.jpg` is a taller version to send as a picture message.
+
+## Privacy
+
+The repository and the site are public. The page shows the house, the town, the travel dates and the nights everyone is away. Make the repository private, or remove the house photos, if that is more than you want public.
