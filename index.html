@@ -129,7 +129,7 @@
   .bar.eat { background: linear-gradient(#b8292e, #8a171b); text-align: center; padding-inline: 0.2rem; }
   .bar.fun { background: var(--foil); background-size: 220% auto; animation: shimmer 8s linear infinite; color: var(--ink); text-align: center; padding-inline: 0.2rem; font-weight: 700; }
   .bar.fly { background: var(--snow); color: var(--ink); border: 1.5px dashed var(--spruce); text-align: center; padding-inline: 0.2rem; }
-  .bar.work { background: repeating-linear-gradient(135deg, #cfd6d2 0 6px, #e4e9e5 6px 12px); color: var(--ink); text-align: center; padding-inline: 0.2rem; font-size: .92rem; margin-right: 45%; }
+  .bar.work { background: repeating-linear-gradient(135deg, #cfd6d2 0 6px, #e4e9e5 6px 12px); color: var(--ink); text-align: center; padding-inline: 0.2rem; font-size: .85rem; padding-inline: 0; }
 
   /* ---------- Timetable ---------- */
   .timetable { list-style: none; margin: 1.5rem 0 0; padding: 0; }
@@ -144,6 +144,7 @@
   .where { font-style: italic; color: var(--soft); margin: 0.05rem 0 0.3rem; }
   .timetable p { margin: 0.2rem 0 0; }
   .tag { display: inline-block; font-family: var(--holiday); font-size: 0.95rem; background: var(--spruce); color: var(--paper); padding: 0.05rem 0.6rem; border-radius: 2px; margin-left: 0.4rem; vertical-align: middle; font-weight: 400; }
+  .must { display: inline-block; font-family: var(--holiday); font-weight: 700; font-size: .95rem; color: #201604; background: var(--foil); background-size: 220% auto; animation: shimmer 6s linear infinite; padding: .05rem .7rem; border-radius: 999px; margin-left: .4rem; vertical-align: middle; box-shadow: 0 5px 10px -5px rgba(138,106,43,.8); white-space: nowrap; }
   .work { display: inline-flex; align-items: center; gap: .35rem; font-family: var(--holiday); font-size: 1rem; background: #e4e9e5; border: 1px solid #c3ccc7; padding: .05rem .6rem .05rem .35rem; border-radius: 999px; margin-top: .45rem; }
 
   /* ---------- New Year's Eve ---------- */
@@ -435,39 +436,37 @@
         <div class="bar fly" style="grid-column: 2; grid-row: 3;" title="Lands 3:39 pm">In</div>
         <div class="bar fly" style="grid-column: 12; grid-row: 3;" title="Leaves 3:23 pm">Out</div>
 
-        <div class="lab" style="grid-column: 1; grid-row: 4;"><img class="ic sm" src="https://img.icons8.com/?id=dkJjwk0X5JYU&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Jesse at work</div>
-        <div class="bar work" style="grid-column: 2; grid-row: 4;" title="Works the morning">a.m.</div>
-        <div class="bar work" style="grid-column: 3; grid-row: 4;" title="Works until early afternoon">a.m.</div>
-        <div class="bar work" style="grid-column: 10; grid-row: 4;" title="Works until early afternoon">a.m.</div>
-        <div class="bar work" style="grid-column: 11; grid-row: 4;" title="Works until early afternoon">a.m.</div>
+        <div class="lab" style="grid-column: 1; grid-row: 4;"><img class="ic sm" src="https://img.icons8.com/?id=dkJjwk0X5JYU&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Jesse at work, maybe</div>
+        <div class="bar work" style="grid-column: 2; grid-row: 4;" title="Optional working morning">maybe</div>
+        <div class="bar work" style="grid-column: 3; grid-row: 4;" title="Optional working morning">maybe</div>
+        <div class="bar work" style="grid-column: 10; grid-row: 4;" title="Optional working morning">maybe</div>
+        <div class="bar work" style="grid-column: 11; grid-row: 4;" title="Optional working morning">maybe</div>
 
         <div class="lab" style="grid-column: 1; grid-row: 5;"><img class="ic sm" src="https://img.icons8.com/?id=Xt5q8KnCd00x&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> At home</div>
         <div class="bar home" style="grid-column: 2 / span 5; grid-row: 5;">East Haddam</div>
         <div class="bar home" style="grid-column: 10 / span 3; grid-row: 5;">East Haddam</div>
 
         <div class="lab" style="grid-column: 1; grid-row: 6;"><img class="ic sm" src="https://img.icons8.com/?id=llnqvTERRls7&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Road trips</div>
-        <div class="bar trip" style="grid-column: 3; grid-row: 6;" title="Chester shops on your own">Chester</div>
-        <div class="bar trip" style="grid-column: 4; grid-row: 6;" title="Mystic">Mystic</div>
-        <div class="bar trip" style="grid-column: 5; grid-row: 6;" title="Hyde Park day trip with Uncle Jeff">Hyde Park</div>
+        <div class="bar trip" style="grid-column: 3; grid-row: 6;" title="Yale Peabody Museum and Pepe's">New Haven</div>
+                <div class="bar trip" style="grid-column: 5; grid-row: 6;" title="Hyde Park day trip with Uncle Jeff">Hyde Park</div>
         <div class="bar north" style="grid-column: 7 / span 3; grid-row: 6;">Omni Mount Washington</div>
-        <div class="bar trip" style="grid-column: 10; grid-row: 6;" title="Submarine museum and Mystic shops on your own">Groton</div>
-        <div class="bar trip" style="grid-column: 11; grid-row: 6;" title="New Haven">New Haven</div>
+        <div class="bar trip" style="grid-column: 10; grid-row: 6;" title="Submarine museum, shops, lights and dinner">Mystic</div>
+        <div class="bar trip" style="grid-column: 11; grid-row: 6;" title="Chester shops, then Old Saybrook">Chester</div>
 
         <div class="lab" style="grid-column: 1; grid-row: 7;"><img class="ic sm" src="https://img.icons8.com/?id=Mvbzy3ZDRcVj&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Snow fun</div>
         <div class="bar north" style="grid-column: 8; grid-row: 7;" title="Snowmobiles and sleigh ride">Sleds</div>
         <div class="bar north" style="grid-column: 9; grid-row: 7;" title="Tubing, dog sledding, skating or gondola">Tubing</div>
 
-        <div class="lab" style="grid-column: 1; grid-row: 8;"><img class="ic sm" src="https://img.icons8.com/?id=0M0jyfju1JeN&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Dinners</div>
-        <div class="bar eat" style="grid-column: 3; grid-row: 8;" title="Wagyu filets at home">Wagyu</div>
-        <div class="bar eat" style="grid-column: 4; grid-row: 8;" title="The Shipwright's Daughter, Mystic">Seafood</div>
+        <div class="lab" style="grid-column: 1; grid-row: 8;"><img class="ic sm" src="https://img.icons8.com/?id=0M0jyfju1JeN&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Big meals</div>
+        <div class="bar eat" style="grid-column: 3; grid-row: 8;" title="Pepe's for lunch, Wagyu filets at home for dinner">Wagyu</div>
         <div class="bar eat" style="grid-column: 6; grid-row: 8;" title="The Griswold Inn, Essex">The Gris</div>
-        <div class="bar eat" style="grid-column: 10; grid-row: 8;" title="Grano Arso, Chester">Italian</div>
-        <div class="bar eat" style="grid-column: 11; grid-row: 8;" title="Frank Pepe's, New Haven">Pepe's</div>
+        <div class="bar eat" style="grid-column: 10; grid-row: 8;" title="Must eat: The Shipwright's Daughter, Mystic">Fish &#9733;</div>
+        <div class="bar eat" style="grid-column: 11; grid-row: 8;" title="Must eat: Grano Arso, Chester">Pasta &#9733;</div>
 
         <div class="lab" style="grid-column: 1; grid-row: 9;"><img class="ic sm" src="https://img.icons8.com/?id=CVpfpcLBGAtl&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Sparkle</div>
-        <div class="bar fun" style="grid-column: 3; grid-row: 9;" title="New Year's Eve">Midnight</div>
-        <div class="bar fun" style="grid-column: 4; grid-row: 9;" title="Olde Mistick Village lights">Lights</div>
-        <div class="bar fun" style="grid-column: 11; grid-row: 9;" title="Darts at The Monkey Farm, then Double Vision at The Kate">Darts + Kate</div>
+        <div class="bar fun" style="grid-column: 3; grid-row: 9;" title="New Year's Eve">NYE</div>
+        <div class="bar fun" style="grid-column: 10; grid-row: 9;" title="Olde Mistick Village lights">Lights</div>
+        <div class="bar fun" style="grid-column: 11; grid-row: 9;" title="Darts at The Monkey Farm, then Double Vision at The Kate">Show</div>
       </div>
     </div>
   </section>
@@ -477,22 +476,22 @@
       <div>
         <h2><span class="scr">Day by day</span> the whole itinerary</h2>
         <p class="lede">Green stamps are the days up north. Everything is a proposal until you say otherwise.</p>
-        <div class="note"><p><img class="ic sm" src="https://img.icons8.com/?id=dkJjwk0X5JYU&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> <strong>Four working mornings.</strong> Jesse may be at his desk until early afternoon on Dec 30, Dec 31, Jan 7 and Jan 8. Those mornings are yours: take the car, sleep in, or try one of the outings below.</p></div>
+        <div class="note"><p><img class="ic sm" src="https://img.icons8.com/?id=dkJjwk0X5JYU&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> <strong>Working mornings are optional.</strong> Jesse may or may not be at his desk on a few weekday mornings. Nothing on the schedule depends on it: if he works, the day simply starts after lunch or you two go ahead with the car.</p></div>
       </div>
       <figure class="rock l"><a href="https://commons.wikimedia.org/wiki/File:Norman-Rockwell-Daydreaming-bookeeper-adventure-1924.jpg" data-t="Daydreaming Bookkeeper"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Norman-Rockwell-Daydreaming-bookeeper-adventure-1924.jpg?width=520" alt="Norman Rockwell, Daydreaming Bookkeeper, 1924" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, Daydreaming Bookkeeper, 1924</figcaption></figure>
     </div>
     <ol class="timetable">
       <li>
         <div class="stamp"><span class="dow">Wed</span><span class="day">30</span><span class="mon">Dec</span></div>
-        <div><h3>Welcome to winter</h3><p class="where">Bradley, then home</p><p>Airport pickup at 3:39, a dinner made ahead and waiting, and an early night.</p><span class="work"><img class="ic sm" src="https://img.icons8.com/?id=dkJjwk0X5JYU&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Jesse works the morning</span></div>
+        <div><h3>Welcome to winter</h3><p class="where">Bradley, then home</p><p>Airport pickup at 3:39, a dinner made ahead and waiting, and an early night.</p></div>
       </li>
       <li>
         <div class="stamp"><span class="dow">Thu</span><span class="day">31</span><span class="mon">Dec</span></div>
-        <div><h3>New Year's Eve by the fire</h3><p class="where">Chester, then East Haddam</p><p>A morning on your own in Chester's galleries and shops, fifteen minutes away. Then Wagyu filets at home and midnight in slippers.</p><span class="work"><img class="ic sm" src="https://img.icons8.com/?id=dkJjwk0X5JYU&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Jesse works until early afternoon</span></div>
+        <div><h3>Dinosaurs, pizza and midnight</h3><p class="where">New Haven, then East Haddam</p><p>The rebuilt Yale Peabody Museum and a pie at Pepe's for lunch. Home for a rest, then Wagyu filets by the fire and midnight in slippers.</p><span class="work"><img class="ic sm" src="https://img.icons8.com/?id=dkJjwk0X5JYU&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Optional working morning: we go after lunch</span></div>
       </li>
       <li>
         <div class="stamp"><span class="dow">Fri</span><span class="day">1</span><span class="mon">Jan</span></div>
-        <div><h3>A castle, lights and lobster country</h3><p class="where">East Haddam, then Mystic</p><p>A slow morning and a walk around Gillette Castle. Then the shops of Olde Mistick Village, half a million lights at five, and seafood at The Shipwright's Daughter.</p></div>
+        <div><h3>New Year's Day, nice and slow</h3><p class="where">East Haddam</p><p>Sleep in. A walk around Gillette Castle if the weather is kind, leftovers, a film, the fire. Nothing booked on a day when half of New England is closed.</p></div>
       </li>
       <li>
         <div class="stamp"><span class="dow">Sat</span><span class="day">2</span><span class="mon">Jan</span></div>
@@ -516,11 +515,11 @@
       </li>
       <li>
         <div class="stamp"><span class="dow">Thu</span><span class="day">7</span><span class="mon">Jan</span></div>
-        <div><h3>Submarines, bookshops and pasta</h3><p class="where">Groton and Mystic, then Chester</p><p>On your own: the Submarine Force Museum for Rich, downtown Mystic's bookshop and galleries for Alyssa. Back for Italian at Grano Arso.</p><span class="work"><img class="ic sm" src="https://img.icons8.com/?id=dkJjwk0X5JYU&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Jesse works until early afternoon</span></div>
+        <div><h3>Submarines, lights and lobster country <span class="must">Must eat</span></h3><p class="where">Groton and Mystic</p><p>A late start, then the Submarine Force Museum for Rich and downtown Mystic's bookshop and galleries. Half a million lights come on at five in Olde Mistick Village, and dinner is seafood at The Shipwright's Daughter.</p><span class="work"><img class="ic sm" src="https://img.icons8.com/?id=dkJjwk0X5JYU&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Optional working morning: you two start, Jesse catches up</span></div>
       </li>
       <li>
         <div class="stamp"><span class="dow">Fri</span><span class="day">8</span><span class="mon">Jan</span></div>
-        <div><h3>Dinosaurs, pizza, darts and a show</h3><p class="where">New Haven, then Old Saybrook</p><p>Out the door by 1:30 for the Yale Peabody Museum and a pie at Pepe's. Then darts at The Monkey Farm and Double Vision at The Kate at eight.</p><span class="work"><img class="ic sm" src="https://img.icons8.com/?id=dkJjwk0X5JYU&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Jesse works until early afternoon</span></div>
+        <div><h3>Chester, pasta, darts and a show <span class="must">Must eat</span></h3><p class="where">Chester, then Old Saybrook</p><p>An afternoon in Chester's galleries and shops, then an early dinner at Grano Arso. Darts at The Monkey Farm and Double Vision at The Kate at eight.</p><span class="work"><img class="ic sm" src="https://img.icons8.com/?id=dkJjwk0X5JYU&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Optional working morning: nothing starts before two</span></div>
       </li>
       <li>
         <div class="stamp"><span class="dow">Sat</span><span class="day">9</span><span class="mon">Jan</span></div>
@@ -612,7 +611,7 @@
       <ol class="legend">
         <li><span><strong>Bradley airport</strong><span class="miles">Where you land. About 50 minutes from home.</span></span></li>
         <li><span><strong>East Haddam</strong><span class="miles">Home base, on the Connecticut River.</span></span></li>
-        <li><span><strong>Mystic</strong><span class="miles">Village lights, shops and The Shipwright's Daughter. About 45 minutes.</span></span></li>
+        <li><span><strong>Mystic</strong><span class="miles">Shops, village lights and The Shipwright's Daughter. About 45 minutes.</span></span></li>
         <li><span><strong>Hyde Park</strong><span class="miles">Uncle Jeff's, for the day. About 2 hours.</span></span></li>
         <li><span><strong>Essex</strong><span class="miles">The Griswold Inn and the steam train. About 20 minutes.</span></span></li>
         <li><span><strong>Bretton Woods</strong><span class="miles">The Omni Mount Washington. About 4 hours north.</span></span></li>
@@ -657,7 +656,7 @@
         <figure class="ph tall" data-fallback="The Shipwright's Daughter"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/2025-07-12%20The%20Shipwright%27s%20Daughter.jpg?width=900" alt="The Shipwright's Daughter restaurant in downtown Mystic" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:2025-07-12_The_Shipwright%27s_Daughter.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
       </div>
       <div>
-        <p class="when">Fri, Jan 1, Mystic</p>
+        <p class="when">Thu, Jan 7, Mystic <span class="must">Must eat</span></p>
         <h3>The Shipwright's Daughter</h3>
         <p>Seafood in the middle of an old shipbuilding town, a short walk from the drawbridge.</p>
         <ul class="laurels">
@@ -693,7 +692,7 @@
         <figure class="ph" data-fallback="Grano Arso"><img loading="lazy" src="images/grano-arso.jpg" alt="The dining room at Grano Arso in Chester" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://www.opentable.com/r/grano-restaurant-chester?rid=988669">Photos on their reservations page</a></figcaption></figure>
       </div>
       <div>
-        <p class="when">Thu, Jan 7, Chester</p>
+        <p class="when">Fri, Jan 8, Chester <span class="must">Must eat</span></p>
         <h3>Grano Arso</h3>
         <p>House-made pasta from New England grain, in a 1902 bank building fifteen minutes from home.</p>
         <ul class="laurels">
@@ -710,7 +709,7 @@
         <figure class="ph" data-fallback="White clam pie"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Frank%20pepe%20clam%20pie.jpg?width=900" alt="A white clam pizza at Frank Pepe's" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Frank_pepe_clam_pie.jpg">Photo: Wikimedia Commons, CC BY 2.0</a></figcaption></figure>
       </div>
       <div>
-        <p class="when">Fri, Jan 8, New Haven</p>
+        <p class="when">Thu, Dec 31, New Haven</p>
         <h3>Frank Pepe Pizzeria Napoletana</h3>
         <p>The place New Haven apizza comes from, still on Wooster Street and still coal-fired.</p>
         <ul class="laurels">
@@ -727,7 +726,7 @@
         <figure class="ph" data-fallback="Yale Peabody Museum"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Yale%20Peabody%20Museum%20(54106346944).jpg?width=1000" alt="The Yale Peabody Museum in New Haven" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Yale_Peabody_Museum_(54106346944).jpg">Photo: Ajay Suresh, via Wikimedia Commons</a></figcaption></figure>
       </div>
       <div>
-        <p class="when">Fri, Jan 8, New Haven</p>
+        <p class="when">Thu, Dec 31, New Haven</p>
         <h3>Yale Peabody Museum</h3>
         <p>Dinosaurs under a vaulted ceiling, in a museum that just spent four years being rebuilt.</p>
         <ul class="laurels">
@@ -796,7 +795,7 @@
   <section class="sheet" id="extras">
     <div class="with-rock">
       <div>
-        <h2><span class="scr">Optional extras</span> for free mornings</h2>
+        <h2><span class="scr">Optional extras</span> if the mood strikes</h2>
         <p class="lede">Nothing here is booked. Pick what sounds good.</p>
       </div>
       <figure class="rock l"><a href="https://commons.wikimedia.org/wiki/File:Norman_Rockwell_-_Painting_the_little_House_%281921%29.jpg" data-t="Painting the Little House"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Norman%20Rockwell%20-%20Painting%20the%20little%20House%20%281921%29.jpg?width=520" alt="Norman Rockwell, Painting the Little House, 1921" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, Painting the Little House, 1921</figcaption></figure>
@@ -887,7 +886,7 @@
           <li><label><input type="checkbox" data-k="sleds"><span>Snowmobiles: a sled each, or two to a sled? Drivers need a license.</span></label></li>
           <li><label><input type="checkbox" data-k="dogs"><span>Dog sledding: yes or no? It books separately.</span></label></li>
           <li><label><input type="checkbox" data-k="castles"><span>Ice Castles, if it is open: worth the stop on the way home?</span></label></li>
-          <li><label><input type="checkbox" data-k="mornings"><span>The free mornings: Chester, the submarine museum, Mystic, or sleeping in?</span></label></li>
+          <li><label><input type="checkbox" data-k="mornings"><span>Dinner times for the two must-eats: The Shipwright's Daughter around 6 on Jan 7, Grano Arso at 5:15 on Jan 8?</span></label></li>
           <li><label><input type="checkbox" data-k="train"><span>The steam train, if it is running: yes or no?</span></label></li>
           <li><label><input type="checkbox" data-k="gris"><span>The Griswold Inn: early dinner, or the Sunday Hunt Breakfast?</span></label></li>
           <li><label><input type="checkbox" data-k="missing"><span>Anything on your own list that is missing here?</span></label></li>
@@ -901,7 +900,7 @@
     <div class="with-rock">
       <div>
         <h2><span class="scr">Bundle up</span> and pack for the cold</h2>
-        <p class="lede">The mountains will be in the teens and twenties. Dinner in Mystic and the show at The Kate are the dress-up nights.</p>
+        <p class="lede">The mountains will be in the teens and twenties. Dinner in Mystic, and Grano Arso before the show at The Kate, are the dress-up nights.</p>
 <ul class="checks columns">
       <li>Thermal base layers, top and bottom</li>
       <li>Fleece or wool middle layer</li>
