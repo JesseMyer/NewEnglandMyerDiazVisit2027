@@ -552,6 +552,24 @@
     .dv span { -webkit-text-stroke-width: 1px; }
   }
   @media print { .wx { display: none; } .ledger-body { max-height: none; } }
+  /* Dec 17 tidy: footer panel, calmer cards, tighter pictures, livelier calendar */
+  footer .foot { background: linear-gradient(#12261f, #0b1712); border: 2px solid #b08d3c; box-shadow: 0 30px 60px -24px rgba(0,0,0,.85); padding: clamp(1.2rem, 4vw, 2.2rem); margin-top: clamp(1.5rem, 3.5vw, 2.5rem); color: #f3ead2; font-style: normal; font-size: 1rem; line-height: 1.6; }
+  footer .foot a { color: #f1dc9a; }
+  .swatch img { transform: scale(1.2); }
+  .town .ph { padding: 0; border: 0; background: none; box-shadow: none; margin: -1.1rem -1.25rem .8rem; } .town .ph figcaption { padding: .3rem 1.25rem 0; font-size: .85rem; }
+  .town .sub { font-family: var(--body, inherit); font-variant: normal; text-transform: none; letter-spacing: 0; font-style: italic; }
+  .shots:not(.two):has(figure:nth-child(3)) { grid-template-columns: 1fr 1fr; } .shots:not(.two):has(figure:nth-child(3)) figure:first-child { grid-column: 1 / -1; }
+  .ph { padding: .35rem .35rem 0; } .ph figcaption { padding: .25rem .1rem .3rem; }
+  .pairs.plans { margin: .6rem 0 0; } .pairs.plans li { display: block; } .pairs.plans li > strong { display: block; }
+  .pick.rich { background: linear-gradient(#245243, #17352b); box-shadow: 0 5px 10px -5px rgba(23,53,43,.8); padding-left: .5rem; }
+  i.e { font-style: normal; }
+  .gantt.flat { row-gap: .4rem; } .gantt.flat .grid { grid-row: 2 / span 4; }
+  .bar.loc { min-height: 4.4rem; font-size: .95rem; padding: .3rem .1rem; overflow: visible; border-radius: 8px; transition: translate .2s ease, rotate .2s ease; }
+  .bar.loc i.e { display: block; font-size: 1.35rem; line-height: 1.15; }
+  .bar.loc:hover { translate: 0 -4px; rotate: -2deg; }
+  .bar.eat, .bar.fun, .bar.fly { border-radius: 10px; font-size: .84rem; line-height: 1.15; padding: .25rem .1rem .3rem; white-space: normal; overflow: visible; } .bar.eat i.e, .bar.fun i.e, .bar.fly i.e { display: block; font-size: 1.15rem; line-height: 1.2; }
+  .gantt .d.today { background: var(--cranberry); color: #fff; border-radius: 8px; }
+  @media (max-width: 760px) { .town .ph { margin: -1.1rem -1.25rem .8rem; } .shots:not(.two):has(figure:nth-child(3)) { grid-template-columns: 1fr 1fr; } }
 </style>
 <script>
 // Add ?check to the address to list every picture that failed to load.
@@ -688,7 +706,7 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
 
   <section class="sheet" id="calendar">
     <h2><span class="scr">Where we are</span> each day</h2>
-    <p class="lede">Read the top band first: it is where we are that day. Beds, meals and events sit underneath. On a phone, swipe the chart sideways.</p>
+    <p class="lede">The top band is where we are each day; meals and events sit underneath. A star means it is booked. We sleep at home every night. On a phone, swipe sideways.</p>
     <div class="gantt-scroll" tabindex="0" role="region" aria-label="Calendar chart of the visit">
       <div class="gantt flat">
         <div class="d" style="grid-column: 2; grid-row: 1;">Wed<b>30</b></div>
@@ -704,36 +722,34 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
         <div class="d we" style="grid-column: 12; grid-row: 1;">Sat<b>9</b></div>
         <div class="grid" aria-hidden="true"></div>
         <div class="lab big" style="grid-column: 1; grid-row: 2;">Where we are</div>
-        <div class="bar loc home" style="grid-column: 2; grid-row: 2;" title="Land at Bradley 3:39 pm, then East Haddam">Home</div>
-        <div class="bar loc trip" style="grid-column: 3; grid-row: 2;" title="A Yale museum and Pepe's, home for New Year's Eve">New Haven</div>
-        <div class="bar loc home" style="grid-column: 4; grid-row: 2;" title="New Year's Day at home">Home</div>
-        <div class="bar loc north" style="grid-column: 5; grid-row: 2;" title="Snow day: at home if there is snow here, Okemo in Vermont if there is not">Snow day</div>
-        <div class="bar loc river" style="grid-column: 6; grid-row: 2;" title="Shops, lights and The Shipwright's Daughter at 6:30">Mystic</div>
-        <div class="bar loc home" style="grid-column: 7; grid-row: 2;" title="Jesse's appointment and the stove coming out, then a slow day">Home</div>
-        <div class="bar loc trip" style="grid-column: 8; grid-row: 2;" title="Uncle Jeff and Aunt Sue for the day; all of us home that night">Hyde Park, NY</div>
-        <div class="bar loc home" style="grid-column: 9; grid-row: 2;" title="A lazy day, then Wolf Pack hockey in Hartford">Home</div>
-        <div class="bar loc river" style="grid-column: 10; grid-row: 2;" title="Mohegan Sun and The Farm Italy at 5">Mohegan Sun</div>
-        <div class="bar loc river" style="grid-column: 11; grid-row: 2;" title="Chester and Essex shops, the Griswold Inn at 5, then Old Saybrook">Essex</div>
-        <div class="bar loc home" style="grid-column: 12; grid-row: 2;" title="Home, then Bradley for the 3:23 flight">Home</div>
-        <div class="lab " style="grid-column: 1; grid-row: 3;">Where we sleep</div>
-        <div class="bar sleep" style="grid-column: 2 / span 10; grid-row: 3;">East Haddam, every night</div>
-        <div class="lab " style="grid-column: 1; grid-row: 4;">Big meals</div>
-        <div class="bar eat" style="grid-column: 3; grid-row: 4;" title="Pepe's for lunch, Wagyu filets at home">Wagyu</div>
-        <div class="bar eat" style="grid-column: 6; grid-row: 4;" title="Reserved: The Shipwright's Daughter, 6:30 pm">Fish &#9733;</div>
-        <div class="bar eat" style="grid-column: 10; grid-row: 4;" title="Reserved: The Farm Italy at Mohegan Sun, 5 pm">Pasta &#9733;</div>
-        <div class="bar eat" style="grid-column: 11; grid-row: 4;" title="Reserved: The Griswold Inn, 5 pm">Gris &#9733;</div>
-        <div class="lab " style="grid-column: 1; grid-row: 5;">Events</div>
-        <div class="bar fun" style="grid-column: 2; grid-row: 5;" title="Fiesta Bowl, 7:30 pm">Bowl</div>
-        <div class="bar fun" style="grid-column: 3; grid-row: 5;" title="New Year's Eve at home">NYE</div>
-        <div class="bar fun" style="grid-column: 4; grid-row: 5;" title="Cotton, Peach and Rose Bowls">Bowls</div>
-        <div class="bar fun" style="grid-column: 5; grid-row: 5;" title="Snow at home, with tubing at Powder Ridge if wanted; or the coaster and tubing at Okemo">Snow</div>
-        <div class="bar fun" style="grid-column: 9; grid-row: 5;" title="Hartford Wolf Pack vs. Hershey Bears, 6:30 pm. Tickets bought">Hockey &#9733;</div>
-        <div class="bar fun" style="grid-column: 6; grid-row: 5;" title="Olde Mistick Village lights, from 5 pm">Lights</div>
-        <div class="bar fun" style="grid-column: 11; grid-row: 5;" title="Double Vision at The Kate, 8 pm. Tickets bought">Show &#9733;</div>
-        <div class="lab " style="grid-column: 1; grid-row: 6;">Notes</div>
-        <div class="bar fly" style="grid-column: 2; grid-row: 6;" title="Lands 3:39 pm">In 3:39</div>
-        <div class="bar fly" style="grid-column: 7; grid-row: 6;" title="Jesse has a morning appointment and the stove is being removed; the day starts around lunch">Late start</div>
-        <div class="bar fly" style="grid-column: 12; grid-row: 6;" title="Leaves 3:23 pm">Out 3:23</div>
+        <div class="bar loc home" style="grid-column: 2; grid-row: 2;" title="Land at Bradley 3:39 pm, then East Haddam"><i class="e" aria-hidden="true">&#127969;</i>Home</div>
+        <div class="bar loc trip" style="grid-column: 3; grid-row: 2;" title="A Yale museum and Pepe's, home for New Year's Eve"><i class="e" aria-hidden="true">&#127829;</i>New Haven</div>
+        <div class="bar loc home" style="grid-column: 4; grid-row: 2;" title="New Year's Day at home"><i class="e" aria-hidden="true">&#127969;</i>Home</div>
+        <div class="bar loc north" style="grid-column: 5; grid-row: 2;" title="Snow day: at home if there is snow here, Okemo in Vermont if there is not"><i class="e" aria-hidden="true">&#9731;&#65039;</i>Snow day</div>
+        <div class="bar loc river" style="grid-column: 6; grid-row: 2;" title="Shops, lights and The Shipwright's Daughter at 6:30"><i class="e" aria-hidden="true">&#9875;</i>Mystic</div>
+        <div class="bar loc home" style="grid-column: 7; grid-row: 2;" title="Jesse's appointment and the stove coming out, then a slow day"><i class="e" aria-hidden="true">&#127969;</i>Home</div>
+        <div class="bar loc trip" style="grid-column: 8; grid-row: 2;" title="Uncle Jeff and Aunt Sue for the day; all of us home that night"><i class="e" aria-hidden="true">&#128663;</i>Hyde Park</div>
+        <div class="bar loc home" style="grid-column: 9; grid-row: 2;" title="A lazy day, then Wolf Pack hockey in Hartford"><i class="e" aria-hidden="true">&#127969;</i>Home</div>
+        <div class="bar loc river" style="grid-column: 10; grid-row: 2;" title="Mohegan Sun and The Farm Italy at 5"><i class="e" aria-hidden="true">&#127920;</i>Mohegan</div>
+        <div class="bar loc river" style="grid-column: 11; grid-row: 2;" title="Chester and Essex shops, the Griswold Inn at 5, then Old Saybrook"><i class="e" aria-hidden="true">&#128642;</i>Essex</div>
+        <div class="bar loc home" style="grid-column: 12; grid-row: 2;" title="Home, then Bradley for the 3:23 flight"><i class="e" aria-hidden="true">&#127969;</i>Home</div>
+        <div class="lab " style="grid-column: 1; grid-row: 3;">Big meals</div>
+        <div class="bar eat" style="grid-column: 3; grid-row: 3;" title="Pepe's for lunch, Wagyu filets at home"><i class="e" aria-hidden="true">&#129385;</i>Wagyu</div>
+        <div class="bar eat" style="grid-column: 6; grid-row: 3;" title="Reserved: The Shipwright's Daughter, 6:30 pm"><i class="e" aria-hidden="true">&#129438;</i>Fish &#9733;</div>
+        <div class="bar eat" style="grid-column: 10; grid-row: 3;" title="Reserved: The Farm Italy at Mohegan Sun, 5 pm"><i class="e" aria-hidden="true">&#127837;</i>Pasta &#9733;</div>
+        <div class="bar eat" style="grid-column: 11; grid-row: 3;" title="Reserved: The Griswold Inn, 5 pm"><i class="e" aria-hidden="true">&#127866;</i>Gris &#9733;</div>
+        <div class="lab " style="grid-column: 1; grid-row: 4;">Events</div>
+        <div class="bar fun" style="grid-column: 2; grid-row: 4;" title="Fiesta Bowl, 7:30 pm"><i class="e" aria-hidden="true">&#127944;</i>Bowl</div>
+        <div class="bar fun" style="grid-column: 3; grid-row: 4;" title="New Year's Eve at home"><i class="e" aria-hidden="true">&#129346;</i>NYE</div>
+        <div class="bar fun" style="grid-column: 4; grid-row: 4;" title="Cotton, Peach and Rose Bowls"><i class="e" aria-hidden="true">&#127944;</i>Bowls</div>
+        <div class="bar fun" style="grid-column: 5; grid-row: 4;" title="Snow at home, with tubing at Powder Ridge if wanted; or tubing at Okemo"><i class="e" aria-hidden="true">&#10052;&#65039;</i>Snow</div>
+        <div class="bar fun" style="grid-column: 9; grid-row: 4;" title="Hartford Wolf Pack vs. Hershey Bears, 6:30 pm. Tickets bought"><i class="e" aria-hidden="true">&#127954;</i>Hockey &#9733;</div>
+        <div class="bar fun" style="grid-column: 6; grid-row: 4;" title="Olde Mistick Village lights, from 5 pm"><i class="e" aria-hidden="true">&#10024;</i>Lights</div>
+        <div class="bar fun" style="grid-column: 11; grid-row: 4;" title="Double Vision at The Kate, 8 pm. Tickets bought"><i class="e" aria-hidden="true">&#127928;</i>Show &#9733;</div>
+        <div class="lab " style="grid-column: 1; grid-row: 5;">Notes</div>
+        <div class="bar fly" style="grid-column: 2; grid-row: 5;" title="Lands 3:39 pm"><i class="e" aria-hidden="true">&#9992;&#65039;</i>In 3:39</div>
+        <div class="bar fly" style="grid-column: 7; grid-row: 5;" title="Jesse has a morning appointment and the stove is being removed; the day starts around lunch">Late start</div>
+        <div class="bar fly" style="grid-column: 12; grid-row: 5;" title="Leaves 3:23 pm"><i class="e" aria-hidden="true">&#9992;&#65039;</i>Out 3:23</div>
       </div>
     </div>
     <ul class="key">
@@ -772,7 +788,7 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
       </li>
       <li class="north">
         <div class="stamp"><span class="dow">Sat</span><span class="day">2</span><span class="mon">Jan</span></div>
-        <div><h3>Snow day: here, or Vermont <span class="tag">snow day</span></h3><p class="where">East Haddam if there is snow on the ground; Ludlow, Vermont, about 2 hours 45 minutes each way, if there is not</p><p><strong>If Connecticut delivers,</strong> we skip the drive and have the snow day at home: the yard, the woods, the fire. Anyone who wants to tube can go to <strong>Powder Ridge</strong> in Middlefield, about 35 minutes away, where sessions are booked online.</p><p><strong>If home is bare,</strong> we go north. Out the door by <em class="t">8:15</em> and at <strong>Okemo</strong>'s Jackson Gore base when the fun opens at <em class="t">11</em>. The <strong>Timber Ripper</strong> mountain coaster, a few runs down the <strong>snow tubing</strong> lanes, lunch by a fire, and a wander through <strong>Ludlow</strong>. No skis involved. On the road by <em class="t">3:30</em>, home around <em class="t">6:30</em>, something easy for dinner.</p><p class="closed"><strong>The call:</strong> we decide on Thursday or Friday from the snow strip at the top of this page. Okemo only works this Saturday: its coaster and tubing are shut Jan 4 to 6, and the days around them now hold dinner reservations.</p><div class="snaps"><figure class="snap"><img loading="lazy" decoding="async" src="images/home-dogs-snow.jpg" alt="Two dogs in deep snow on the lawn, the river valley behind them"><figcaption>Plan A: snow in our own yard.</figcaption></figure><figure class="snap"><img loading="lazy" decoding="async" src="images/okemo-lift.jpg" alt="Orange bubble chairlifts above frosted trees and a sea of cloud at the top of Okemo"><figcaption>Plan B: Okemo on a good day. Photo: Okemo Mountain Resort.</figcaption></figure></div></div>
+        <div><h3>Snow day: here, or Vermont <span class="tag">snow day</span></h3><p class="where">At home if Connecticut has snow; Ludlow, Vermont if it does not</p><ul class="pairs plans"><li><strong>Plan A: snow at home</strong><span class="gentle">No drive. The yard, the woods and the fire, with tubing at <strong>Powder Ridge</strong> in Middlefield, 35 minutes away, for anyone who wants it.</span></li><li><strong>Plan B: Okemo, Vermont</strong><span class="gentle">If home is bare. Out by <em class="t">8:15</em>, <strong>snow tubing</strong> from <em class="t">11</em>, lunch by a fire, a wander through <strong>Ludlow</strong>, home about <em class="t">6:30</em>. 2 hours 45 minutes each way.</span></li></ul><p class="closed"><strong>The call:</strong> Thursday or Friday, from the snow strip at the top of this page. Vermont only works this Saturday.</p><div class="snaps"><figure class="snap"><img loading="lazy" decoding="async" src="images/home-dogs-snow.jpg" alt="Two dogs in deep snow on the lawn, the river valley behind them"><figcaption>Plan A: snow in our own yard.</figcaption></figure><figure class="snap"><img loading="lazy" decoding="async" src="images/okemo-lift.jpg" alt="Orange bubble chairlifts above frosted trees and a sea of cloud at the top of Okemo"><figcaption>Plan B: Okemo on a good day. Photo: Okemo Mountain Resort.</figcaption></figure></div></div>
       </li>
       <li>
         <div class="stamp"><span class="dow">Sun</span><span class="day">3</span><span class="mon">Jan</span></div>
@@ -880,7 +896,7 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
         <li><span><strong>Mystic</strong><span class="miles">Sun, Jan 3: shops, village lights and The Shipwright's Daughter. About 45 minutes.</span></span></li>
         <li><span><strong>Hyde Park</strong><span class="miles">Uncle Jeff and Aunt Sue's, for the day. About 2 hours.</span></span></li>
         <li><span><strong>Essex</strong><span class="miles">Fri, Jan 8: Main Street shops, the Griswold Inn and the steam train. About 20 minutes.</span></span></li>
-        <li><span><strong>Okemo, Vermont</strong><span class="miles">The snow day if home has no snow: mountain coaster and tubing. About 2 hours 45 minutes north.</span></span></li>
+        <li><span><strong>Okemo, Vermont</strong><span class="miles">The snow day if home has no snow: tubing and a Vermont village. About 2 hours 45 minutes north.</span></span></li>
         <li><span><strong>Chester</strong><span class="miles">Fri, Jan 8: shops and galleries. About 15 minutes.</span></span></li>
         <li><span><strong>New Haven</strong><span class="miles">The Peabody and Pepe's. About 45 minutes.</span></span></li>
         <li><span><strong>Old Saybrook</strong><span class="miles">Fri, Jan 8: The Kate, and darts at The Monkey Farm. About 25 minutes.</span></span></li>
@@ -911,8 +927,8 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
         <h3>Okemo, for people who do not ski</h3>
         <p>A big Vermont ski mountain with a side of things that need <em>no skill at all</em>, and enough snowmaking that it is white whatever the sky does.</p>
         <ul class="laurels">
-          <li>The <strong>Timber Ripper</strong>: a mountain coaster with 3,100 feet of track through the woods at up to 25 mph. The rider works the brake.</li>
           <li>A four-lane <strong>snow tubing</strong> park at the Jackson Gore base, where tubes can link up.</li>
+          <li>Lunch by a fire a few steps from the lanes.</li>
           <li><strong>Ludlow</strong> below it: a real Vermont main street, with a gallery showing more than 150 regional artists.</li>
         </ul>
         <p><a href="https://www.okemo.com/blog/non-ski-activities.aspx">Okemo without skis</a></p>
@@ -1068,8 +1084,8 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
   <section class="sheet" id="shops">
     <div class="with-rock">
       <div>
-        <h2><span class="scr">Little shops</span> for Alyssa: art, books and treasures</h2>
-        <p class="lede">Three villages made for wandering with a coffee and coming home with something small. Every shop name opens its site or a map. Winter hours are short in January, so check before you go.</p>
+        <h2><span class="scr">Little shops</span> for Alyssa and Rich: art, books, espresso and treasures</h2>
+        <p class="lede">Three villages made for wandering, with a proper espresso stop in each and something small to carry home. Every shop name opens its site or a map. Winter hours are short in January, so check before you go.</p>
       </div>
       <figure class="rock "><a href="https://commons.wikimedia.org/wiki/File:Norman_Rockwell_The_Book_of_Romance_-LHJ_painting_1927.jpg" data-t="The Book of Romance"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Norman%20Rockwell%20The%20Book%20of%20Romance%20-LHJ%20painting%201927.jpg?width=500" alt="Norman Rockwell, The Book of Romance, 1927" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, The Book of Romance, 1927</figcaption></figure>
     </div>
@@ -1084,6 +1100,8 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
           <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Swoon%2C+21+Main+St%2C+Chester%2C+CT">Swoon</a></strong><br>Art-and-design gifts at 21 Main Street, downstairs from the Lori Warner gallery.</li>
           <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://ctvisit.com/listings/dina-varano-gallery">Dina Varano Gallery</a></strong><br>A jeweler's own gallery at 27 Main Street; she makes the pieces by hand.</li>
           <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Lori+Warner+Gallery%2C+21+Main+St%2C+Chester%2C+CT">Lori Warner Studio/Gallery</a></strong><br>Prints, paintings and objects, upstairs from Swoon.</li>
+          <li><span class="pick rich"><i class="e" aria-hidden="true">&#9749;</i> Rich's pick</span><br><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Three+Sisters+Chester+CT">Three Sisters</a></strong><br>The espresso stop in Chester, by our own recommendation.</li>
+          <li><span class="pick rich"><i class="e" aria-hidden="true">&#9749;</i> Rich's pick</span><br><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Simon%27s+Marketplace%2C+17+Main+St%2C+Chester%2C+CT">Simon's Marketplace</a></strong><br>Coffee, pastry and a salted baguette at 17 Main Street, with tables for watching the street.</li>
         </ul>
         <p class="also"><strong>More doors to try:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query=Chester+Gallery%2C+Chester%2C+CT">Chester Gallery</a> and <a href="https://www.google.com/maps/search/?api=1&amp;query=Leif+Nilsson+Spring+Street+Studio%2C+Chester%2C+CT">Leif Nilsson Spring Street Studio</a> for paintings; <a href="https://www.google.com/maps/search/?api=1&amp;query=Atmosphere+Arch+One+Glass%2C+Chester%2C+CT">Atmosphere Arch One Glass</a>, a glass studio at 51 Main Street; <a href="https://www.google.com/maps/search/?api=1&amp;query=The+French+Hen%2C+Chester%2C+CT">The French Hen</a> for gifts; <a href="https://www.google.com/maps/search/?api=1&amp;query=Lark%2C+Chester%2C+CT">Lark</a> and <a href="https://www.google.com/maps/search/?api=1&amp;query=Amber+%26+Lowell%2C+Chester%2C+CT">Amber &amp; Lowell</a> for clothes; <a href="https://www.google.com/maps/search/?api=1&amp;query=Blackkat+Leather%2C+Chester%2C+CT">Blackkat Leather</a> at 36 Main Street; <a href="https://www.google.com/maps/search/?api=1&amp;query=Chester+Americana+Antiques%2C+Chester%2C+CT">Chester Americana Antiques</a> and <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Wayfinder%27s+Society%2C+Chester%2C+CT">The Wayfinder's Society</a> for antiques; <a href="https://www.google.com/maps/search/?api=1&amp;query=Montgomery+%26+Taggert%2C+Chester%2C+CT">Montgomery &amp; Taggert</a>, a romance bookshop; a pint at <a href="https://www.google.com/maps/search/?api=1&amp;query=Little+House+Brewing+Company%2C+Chester%2C+CT">Little House Brewing Company</a>; coffee at <a href="https://www.google.com/maps/search/?api=1&amp;query=Simon%27s+Marketplace%2C+Chester%2C+CT">Simon's Marketplace</a>. <a href="https://visitchesterct.squarespace.com/shop">All Chester shops</a>.</p>
       </div>
@@ -1097,8 +1115,9 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
           <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://theriverlane.com/">The RiverLane</a></strong><br>Women's clothing at 7 Main Street, with a men's shop at number 11 for Rich.</li>
           <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://noramurphycountryhouse.com">The Little Shop by Nora Murphy</a></strong><br>Country-house finds, vintage and new, at 8 Main Street. It moved here from Chester in 2025.</li>
           <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Pough+Interiors%2C+8+Main+St%2C+Essex%2C+CT">Pough Interiors</a></strong><br>A home design shop at the top of Main Street. One for two designers.</li>
+          <li><span class="pick rich"><i class="e" aria-hidden="true">&#9749;</i> Rich's pick</span><br><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Essex+Coffee+and+Tea+Company%2C+Essex%2C+CT">Essex Coffee &amp; Tea Company</a></strong><br>Espresso and loose-leaf tea in an old house across the street from the Griswold Inn.</li>
         </ul>
-        <p class="also"><strong>More doors to try:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query=English+Accents+Antiques%2C+Essex%2C+CT">English Accents Antiques</a>, on the corner as you come into the village, Thursday to Sunday; <a href="https://www.google.com/maps/search/?api=1&amp;query=Essex+Mercantile%2C+Essex%2C+CT">Essex Mercantile</a> for clothes and home accents; <a href="https://www.google.com/maps/search/?api=1&amp;query=Emmy%27s+On+Main%2C+Essex%2C+CT">Emmy's On Main</a> for gifts; <a href="https://www.google.com/maps/search/?api=1&amp;query=Toys+Ahoy%2C+Essex%2C+CT">Toys Ahoy</a>; <a href="https://www.ctvisit.com/listings/old-beautiful">Old &amp; Beautiful</a>, a gallery at 2 Main Street, Wednesday to Sunday; <a href="https://www.google.com/maps/search/?api=1&amp;query=Essex+Coffee+and+Tea+Company%2C+Essex%2C+CT">Essex Coffee &amp; Tea</a> to warm up; the <a href="https://www.google.com/maps/search/?api=1&amp;query=Connecticut+River+Museum%2C+Essex%2C+CT">Connecticut River Museum</a> at the water. <a href="https://essexct.com/shop">All Essex shops</a>.</p>
+        <p class="also"><strong>More doors to try:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query=English+Accents+Antiques%2C+Essex%2C+CT">English Accents Antiques</a>, on the corner as you come into the village, Thursday to Sunday; <a href="https://www.google.com/maps/search/?api=1&amp;query=Essex+Mercantile%2C+Essex%2C+CT">Essex Mercantile</a> for clothes and home accents; <a href="https://www.google.com/maps/search/?api=1&amp;query=Emmy%27s+On+Main%2C+Essex%2C+CT">Emmy's On Main</a> for gifts; <a href="https://www.google.com/maps/search/?api=1&amp;query=Toys+Ahoy%2C+Essex%2C+CT">Toys Ahoy</a>; <a href="https://www.ctvisit.com/listings/old-beautiful">Old &amp; Beautiful</a>, a gallery at 2 Main Street, Wednesday to Sunday; the <a href="https://www.google.com/maps/search/?api=1&amp;query=Connecticut+River+Museum%2C+Essex%2C+CT">Connecticut River Museum</a> at the water. <a href="https://essexct.com/shop">All Essex shops</a>.</p>
       </div>
       <div class="town">
         <figure class="ph" data-fallback="Mystic"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Draw%20Bridge%2C%20Mystic%20Conn%20%2877897%29.jpg?width=960" alt="A hand-tinted postcard of the drawbridge over the Mystic River" onerror="this.closest('figure').classList.add('missing')"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Draw_Bridge%2C_Mystic_Conn_%2877897%29.jpg">The drawbridge at Mystic, Connecticut, on a 1930s postcard. Wikimedia Commons, public domain</a></figcaption></figure>
@@ -1110,6 +1129,7 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
           <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://mysticknotwork.com/">Mystic Knotwork</a></strong><br>Sailor-knot bracelets and rope work made by hand; the shop is now at the front of Olde Mistick Village.</li>
           <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Alice%27s+Haunted+Little+Bookshop%2C+27+Coogan+Blvd%2C+Mystic%2C+CT">Alice's Haunted Little Bookshop</a></strong><br>Mysteries and ghost stories in a Victorian library, in Olde Mistick Village.</li>
           <li><span class="pick"><img class="ic sm" src="https://img.icons8.com/?id=DFU1kReSUccu&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Alyssa's pick</span><br><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Bank+Square+Books%2C+80+Stonington+Rd%2C+Mystic%2C+CT">Bank Square Books</a></strong><br>The big independent bookshop. It left downtown in 2024 and is now at 80 Stonington Road, a short drive.</li>
+          <li><span class="pick rich"><i class="e" aria-hidden="true">&#9749;</i> Rich's pick</span><br><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Sift+Bake+Shop%2C+Mystic%2C+CT">Sift Bake Shop</a></strong><br>A French bakery downtown with a full barista menu. Also: <a href="https://www.google.com/maps/search/?api=1&amp;query=Bartleby%27s+Cafe%2C+46+W+Main+St%2C+Mystic%2C+CT">Bartleby's Cafe</a> at 46 West Main for an espresso bar, and <a href="https://www.google.com/maps/search/?api=1&amp;query=Deviant+Donuts%2C+Olde+Mistick+Village%2C+Mystic%2C+CT">Deviant Donuts</a> in the village.</li>
         </ul>
         <p class="also"><strong>More doors to try, in the village:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query=Sofia%27s+Mystical+Christmas%2C+Olde+Mistick+Village%2C+Mystic%2C+CT">Sofia's Mystical Christmas</a>, a year-round Christmas shop; <a href="https://www.google.com/maps/search/?api=1&amp;query=Alice+in+the+Village%2C+Olde+Mistick+Village%2C+Mystic%2C+CT">Alice in the Village</a>, a tea room; <a href="https://www.google.com/maps/search/?api=1&amp;query=Cloak+and+Wand%2C+Olde+Mistick+Village%2C+Mystic%2C+CT">Cloak and Wand</a>; <a href="https://www.google.com/maps/search/?api=1&amp;query=Irish+Eyes%2C+Olde+Mistick+Village%2C+Mystic%2C+CT">Irish Eyes</a>; <a href="https://www.google.com/maps/search/?api=1&amp;query=Franklin%27s+General+Store%2C+Olde+Mistick+Village%2C+Mystic%2C+CT">Franklin's General Store</a>. <strong>Downtown:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query=Danforth+Pewter%2C+Mystic%2C+CT">Danforth Pewter</a> for handmade pewter ornaments; <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Goldsmiths+and+Silversmiths+Co%2C+9+West+Main+St%2C+Mystic%2C+CT">The Goldsmiths &amp; Silversmiths Co.</a>; <a href="https://www.google.com/maps/search/?api=1&amp;query=Hang+the+Moon%2C+Mystic%2C+CT">Hang the Moon</a> and <a href="https://www.google.com/maps/search/?api=1&amp;query=Adore%2C+Mystic%2C+CT">Adore</a> for gifts; <a href="https://www.google.com/maps/search/?api=1&amp;query=Tidal+River+Clothing%2C+Mystic%2C+CT">Tidal River Clothing</a> and <a href="https://www.google.com/maps/search/?api=1&amp;query=Faherty%2C+10+West+Main+St%2C+Mystic%2C+CT">Faherty</a> for clothes; <a href="https://www.google.com/maps/search/?api=1&amp;query=Main+Street+Soap+Emporium%2C+Mystic%2C+CT">Main Street Soap Emporium</a>; <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Finer+Line+Gallery%2C+Mystic%2C+CT">The Finer Line Gallery</a> and <a href="https://www.google.com/maps/search/?api=1&amp;query=Trade+Winds+Gallery%2C+Mystic%2C+CT">Trade Winds Gallery</a> for art; <a href="https://www.google.com/maps/search/?api=1&amp;query=Mixed+Bag%2C+Mystic%2C+CT">Mixed Bag</a> and <a href="https://www.google.com/maps/search/?api=1&amp;query=Trove%2C+Mystic%2C+CT">Trove</a>.</p>
       </div>
@@ -1185,27 +1205,26 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
         <p class="links"><a href="https://powderridgepark.com/">Powder Ridge</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Powder+Ridge+Mountain+Park%2C+99+Powder+Hill+Rd%2C+Middlefield%2C+CT">Map</a></p>
         <h3 class="sub3">Plan B: Okemo, if home is bare</h3>
 <ul class="pairs">
-      <li><strong>Timber Ripper mountain coaster</strong><span class="gentle">You hold the brake, so it is as fast or as slow as you like. Two can share a sled.</span></li>
       <li><strong>Snow tubing</strong><span class="gentle">Four lanes, no skill needed. Or watch from the bottom with something hot.</span></li>
-      <li><strong>Lunch by a fire</strong><span class="gentle">At the Jackson Gore base, a few steps from both.</span></li>
+      <li><strong>Lunch by a fire</strong><span class="gentle">At the Jackson Gore base, a few steps from the lanes.</span></li>
       <li><strong>Ludlow village</strong><span class="gentle">Shops and a gallery of 150 regional artists, all on the flat.</span></li>
       <li><strong>Snowmobile tour, optional</strong><span class="gentle">Ride behind the guide for $109. Needs natural snow.</span></li>
     </ul>
-        <p>Both the coaster and the tubing run <em class="t">11 to 5</em> on <strong>Jan 1 to 3</strong> and <strong>Jan 7 to 10</strong>, and are <strong>shut Jan 4 to 6</strong>. It is a holiday weekend, so tickets are worth buying ahead once we make the call; prices were not posted when this was checked on Dec 4.</p>
+        <p>The tubing runs <em class="t">11 to 5</em> on <strong>Jan 1 to 3</strong> and <strong>Jan 7 to 10</strong>, and is <strong>shut Jan 4 to 6</strong>. It is a holiday weekend, so tickets are worth buying ahead once we make the call; prices were not posted when this was checked on Dec 4.</p>
         <p>There is no spare day for Vermont any more: Sunday and Thursday both hold dinner reservations. If Saturday is a washout, the snow day happens at home whenever the snow does.</p>
         <h3 class="sub3">The other candidates</h3>
         <p>Drive times are rough, one way from East Haddam.</p>
         <div class="tablewrap"><table class="rates">
           <thead><tr><th>Place</th><th>Drive</th><th>For non-skiers</th><th>Open</th></tr></thead>
           <tbody>
-          <tr><td><strong>Okemo</strong>, Ludlow VT</td><td>2 h 45</td><td>Mountain coaster, 4-lane tubing, village</td><td>Jan 1 to 3 and 7 to 10</td></tr>
+          <tr><td><strong>Okemo</strong>, Ludlow VT</td><td>2 h 45</td><td>4-lane tubing, fireside lunch, village</td><td>Jan 1 to 3 and 7 to 10</td></tr>
           <tr><td><strong>Mount Snow</strong>, West Dover VT</td><td>2 h 15</td><td>Tubing hill with a carpet lift</td><td>Fri to Sun and holidays</td></tr>
           <tr><td><strong>Stratton</strong>, VT</td><td>2 h 30</td><td>Tube park in 50-minute sessions, walkable village</td><td>Hours not posted yet</td></tr>
           <tr><td><strong>Snowmobile Vermont</strong>, West Bridgewater VT</td><td>3 h</td><td>Guided 1-hour tour: $139 a sled, $199 for two, $109 behind the guide</td><td>Only with natural snow</td></tr>
           <tr><td><strong>Berkshire East</strong>, Charlemont MA</td><td>1 h 50</td><td>Tubing; the closest of the lot</td><td>Days not confirmed</td></tr>
           </tbody>
         </table></div>
-        <p>Okemo is the Vermont pick because it has two things to do instead of one, both run on machine-made snow, and it is open the whole weekend. Nothing is booked.</p>
+        <p>Okemo is the Vermont pick because its tubing runs on machine-made snow, there is a real village below it, and it is open the whole weekend. Nothing is booked.</p>
         <p class="links"><a href="https://www.okemo.com/explore-the-resort/about-the-resort/hours-of-operation.aspx">Okemo hours</a> <a href="https://mountsnow.com/explore-the-resort/about-the-resort/hours-of-operation.aspx?tc_1=3">Mount Snow hours</a> <a href="https://www.stratton.com/things-to-do/activities/coca-cola-tube-park">Stratton tube park</a> <a href="https://www.snowmobilevermont.com/killington-okemo/">Snowmobile Vermont</a></p>
       </div>
       <figure class="rock "><a href="https://commons.wikimedia.org/wiki/File:1913-12-Boys-Life-Norman-Rockwell-cover-Santa-and-Scouts-in-Snow-400.jpg" data-t="Santa and Scouts in Snow"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/1913-12-Boys-Life-Norman-Rockwell-cover-Santa-and-Scouts-in-Snow-400.jpg?width=500" alt="Norman Rockwell, Santa and Scouts in Snow, 1913" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, Santa and Scouts in Snow, 1913</figcaption></figure>
@@ -1296,14 +1315,14 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
 </div>
 <div id="zoom" role="dialog" aria-modal="true" aria-label="Enlarged photo" hidden><button type="button" id="zoomx" aria-label="Close">&times;</button><button type="button" class="znav" id="zprev" aria-label="Previous photo">&#8249;</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="znav" id="znext" aria-label="Next photo">&#8250;</button></div>
 <button id="totop" type="button" aria-label="Back to the top">&#8593; Top</button>
-<footer>
+<footer><div class="foot">
   <figure class="rock l"><a href="https://commons.wikimedia.org/wiki/File:Grandpa%27s_Little_Ballerina-Norman_Rockwell-Saturday_Evening_Post-1923-02-03.png" data-t="Grandpa's Little Ballerina"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Grandpa%27s%20Little%20Ballerina-Norman%20Rockwell-Saturday%20Evening%20Post-1923-02-03.png?width=500" alt="Norman Rockwell, Grandpa's Little Ballerina, 1923" onerror="this.closest('figure').classList.add('missing')"></a><figcaption>Norman Rockwell, Grandpa's Little Ballerina, 1923</figcaption></figure>
   <span class="script foil">See you soon</span><br>
   The Myer &times; Diaz Holiday Extravaganza, one season only.<br>
   Plans change with the weather. This page changes with them.<br>
   Paintings: Norman Rockwell covers and illustrations published 1913 to 1927, in the public domain in the United States, via Wikimedia Commons. See his later work at the <a href="https://www.nrm.org/">Norman Rockwell Museum</a>.<br>
   Photographs from Wikimedia Commons; each links to its source, author and license. Icons by <a href="https://icons8.com">Icons8</a>. Snow forecast and snow depth by <a href="https://open-meteo.com/">Open-Meteo</a>, for East Haddam and Okemo.
-</footer>
+</div></footer>
 
 <link rel="stylesheet" href="vendor/leaflet.css">
 <script src="vendor/leaflet.js" defer></script>
@@ -1443,6 +1462,7 @@ window.addEventListener('DOMContentLoaded', function () {
       .from('.cast li', { autoAlpha: 0, rotationX: -90, transformPerspective: 700, transformOrigin: '50% 0%', duration: 0.9, stagger: 0.15, ease: 'back.out(1.6)' }, 1.05);
 
     // Calendar bars grow in; date stamps thump down like a postmark.
+    (function () { var n = new Date(), st = new Date(2026, 11, 30), i = Math.floor((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - st) / 864e5), d = document.querySelectorAll('.gantt .d'); if (i >= 0 && i < d.length) d[i].classList.add('today'); })();
     gsap.from('.gantt .bar', { scaleX: 0, transformOrigin: '0 50%', duration: 0.6, stagger: 0.035, ease: 'power2.out', scrollTrigger: { trigger: '.gantt', start: 'top 82%', once: true } });
     ScrollTrigger.batch('.stamp', { start: 'top 92%', once: true, onEnter: function (els) { gsap.from(els, { scale: 2.2, rotation: -18, autoAlpha: 0, duration: 0.55, ease: 'back.out(2.2)', stagger: 0.1 }); } });
     ScrollTrigger.batch('.must, .pick', { start: 'top 90%', once: true, onEnter: function (els) { gsap.from(els, { rotation: -14, scale: 0.6, duration: 0.9, ease: 'elastic.out(1.2, 0.4)', stagger: 0.08 }); } });
