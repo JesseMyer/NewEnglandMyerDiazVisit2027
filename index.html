@@ -381,7 +381,7 @@
   .town, .extra, .ticket { border-top: 10px solid #5b3a22; background: var(--grain), var(--snow); box-shadow: 0 16px 28px -16px rgba(0,0,0,.55), inset 0 2px 0 #c9a24b; }
   .extra { border-bottom: 0; } .extra.game { border-top-color: #b08d3c; background: linear-gradient(#245243, #17352b); }
   h2 { background: var(--bronze); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1px 0 rgba(255,246,220,.8)) drop-shadow(0 -1px 0 rgba(48,24,6,.55)); padding-bottom: .1em; }
-  h2 .scr { background: linear-gradient(180deg, #b8743a, #7a3518 55%, #a8602c); -webkit-background-clip: text; background-clip: text; color: transparent; padding: .12em .1em .06em 0; }
+  h2 .scr { background: linear-gradient(180deg, #b8743a, #7a3518 55%, #a8602c); -webkit-background-clip: text; background-clip: text; color: transparent; padding: .3em .25em .32em .12em; margin: -.18em 0 -.3em -.12em; }
   h2::before { content: ""; display: block; height: 2.1rem; margin-bottom: .2rem; background: url('https://img.icons8.com/?id=5Oj3N16NNbos&format=png&size=96') 0 50% / 2rem no-repeat, url('https://img.icons8.com/?id=qc8kiWqFjOyc&format=png&size=96') 2.4rem 50% / 2rem no-repeat, url('https://img.icons8.com/?id=gNRu1S5dVt37&format=png&size=96') 4.8rem 50% / 2rem no-repeat, linear-gradient(90deg, #8a5a26, #d6ab69 30%, rgba(138,90,38,0)) 7.6rem 50% / calc(100% - 7.6rem) 2px no-repeat; filter: sepia(1) saturate(1.8) hue-rotate(-14deg) brightness(.8) contrast(1.15); }
   .eve h2::before { filter: sepia(1) saturate(1.4) hue-rotate(-8deg) brightness(1.15); }
   .masthead h1 .foil { background: var(--bronze); -webkit-background-clip: text; background-clip: text; animation: none; -webkit-text-stroke: 0; filter: drop-shadow(0 1px 0 rgba(255,246,220,.85)) drop-shadow(0 -1px 0 rgba(48,24,6,.6)) drop-shadow(0 3px 2px rgba(60,30,5,.25)); }
@@ -962,7 +962,8 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
     </article>
 
     <article class="place">
-      <div class="shots two">
+      <div class="shots">
+        <figure class="ph mine"><img loading="lazy" decoding="async" src="images/farm-fireside.jpg" alt="A table by the fire at The Farm Italy, set with pasta, salads, wine and cocktails beside a leather sofa"><figcaption>A table by the fire. Photo: The Farm Italy.</figcaption></figure>
         <figure class="ph mine"><img loading="lazy" decoding="async" src="images/farm-room.jpg" alt="The dining room at The Farm Italy: stone arches and columns, ring chandeliers and an olive tree growing between the tables"><figcaption>The dining room. Photo: The Farm Italy.</figcaption></figure>
         <figure class="ph mine"><img loading="lazy" decoding="async" src="images/farm-pasta.jpg" alt="A bowl of fusilli with crab, chilies and breadcrumbs beside charred broccolini and a cocktail"><figcaption>From the kitchen. Photo: The Farm Italy.</figcaption></figure>
       </div>
@@ -1446,7 +1447,7 @@ window.addEventListener('DOMContentLoaded', function () {
     ScrollTrigger.batch('.stamp', { start: 'top 92%', once: true, onEnter: function (els) { gsap.from(els, { scale: 2.2, rotation: -18, autoAlpha: 0, duration: 0.55, ease: 'back.out(2.2)', stagger: 0.1 }); } });
     ScrollTrigger.batch('.must, .pick', { start: 'top 90%', once: true, onEnter: function (els) { gsap.from(els, { rotation: -14, scale: 0.6, duration: 0.9, ease: 'elastic.out(1.2, 0.4)', stagger: 0.08 }); } });
     ScrollTrigger.batch('.town, .homegrid figure', { start: 'top 90%', once: true, onEnter: function (els) { gsap.from(els, { y: 46, autoAlpha: 0, duration: 0.7, ease: 'power3.out', stagger: 0.12 }); } });
-    gsap.utils.toArray('h2 .scr').forEach(function (el) { gsap.from(el, { xPercent: -12, autoAlpha: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }); });
+    gsap.utils.toArray('h2 .scr').forEach(function (el) { gsap.from(el, { autoAlpha: 0, duration: 0.9, ease: 'power1.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }); });
 
     // Framed pictures and photos drift against the page.
     gsap.utils.toArray('.rock, .ph').forEach(function (el, i) {
