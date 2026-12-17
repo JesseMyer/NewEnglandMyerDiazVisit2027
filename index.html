@@ -254,6 +254,7 @@
   .where { font-style: italic; color: var(--soft); margin: 0.05rem 0 0.3rem; }
   .timetable p { margin: 0.2rem 0 0; }
   .tag { display: inline-block; font-family: var(--holiday); font-size: 0.95rem; background: var(--spruce); color: var(--paper); padding: 0.05rem 0.6rem; border-radius: 2px; margin-left: 0.4rem; vertical-align: middle; font-weight: 400; }
+  .versus { display: flex; align-items: center; gap: 1rem; margin: .8rem 0 0; } .versus img { height: 84px; width: auto; } .versus span { font-family: var(--holiday); font-size: 1.2rem; color: var(--cranberry); }
   .must { display: inline-block; font-family: var(--holiday); font-weight: 700; font-size: .95rem; color: #201604; background: var(--foil); background-size: 220% auto; animation: shimmer 6s linear infinite; padding: .05rem .7rem; border-radius: 999px; margin-left: .4rem; vertical-align: middle; box-shadow: 0 5px 10px -5px rgba(138,106,43,.8); white-space: nowrap; }
   .work { display: inline-flex; align-items: center; gap: .35rem; font-family: var(--holiday); font-size: 1rem; background: #e4e9e5; border: 1px solid #c3ccc7; padding: .05rem .6rem .05rem .35rem; border-radius: 999px; margin-top: .45rem; }
 
@@ -787,11 +788,11 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
       </li>
       <li>
         <div class="stamp"><span class="dow">Wed</span><span class="day">6</span><span class="mon">Jan</span></div>
-        <div><h3>Feet up, then hockey <span class="must">Tickets bought</span></h3><p class="where">East Haddam, then Hartford, about 40 minutes</p><p>A lazy day on purpose after two hours each way yesterday: a late breakfast, the fire, and whatever from the <a href="#extras">extras</a> still appeals. Then <strong>Hartford Wolf Pack vs. Hershey Bears</strong> at PeoplesBank Arena, puck drop <em class="t">6:30</em>. We have four seats together in section 105, row D. It is AHL hockey, the Rangers' farm team: loud, close to the ice and easy on the wallet. Leave about <em class="t">5:15</em>; home by <em class="t">10</em>. This is also the spare day if weather moved anything earlier in the week.</p><p class="links"><a href="https://www.hartfordwolfpack.com/">Wolf Pack</a> <a href="https://www.axs.com/series/34269/2026-2027-hartford-wolf-pack-season-tickets">Tickets</a></p></div>
+        <div><h3>Feet up, then hockey <span class="must">Tickets bought</span></h3><p class="where">East Haddam, then Hartford, about 40 minutes</p><p>A lazy day on purpose after two hours each way yesterday: a late breakfast, the fire, and whatever from the <a href="#extras">extras</a> still appeals. Then <strong>Hartford Wolf Pack vs. Hershey Bears</strong> at PeoplesBank Arena, puck drop <em class="t">6:30</em>. We have four seats together in section 105, row D. It is AHL hockey, the Rangers' farm team: loud, close to the ice and easy on the wallet. Leave about <em class="t">5:15</em>; home by <em class="t">10</em>. This is also the spare day if weather moved anything earlier in the week.</p><p class="links"><a href="https://www.hartfordwolfpack.com/">Wolf Pack</a> <a href="https://www.axs.com/series/34269/2026-2027-hartford-wolf-pack-season-tickets">Tickets</a></p><p class="versus"><img loading="lazy" src="images/logo-wolfpack.png" alt="Hartford Wolf Pack" onerror="this.remove()"><span>vs.</span><img loading="lazy" src="images/logo-bears.png" alt="Hershey Bears" onerror="this.remove()"></p><div class="snaps"><figure class="snap"><img loading="lazy" decoding="async" src="images/hockey-arena.jpg" alt="Players warming up on the Wolf Pack ice in Hartford, seen from the lower seats"><figcaption>Warm-ups on the ice in Hartford.</figcaption></figure></div></div>
       </li>
       <li>
         <div class="stamp"><span class="dow">Thu</span><span class="day">7</span><span class="mon">Jan</span></div>
-        <div><h3>Mohegan Sun and The Farm Italy <span class="must">Reserved</span></h3><p class="where">Uncasville, about 40 minutes</p><p>Nothing until mid-afternoon. Then over the river to <strong>Mohegan Sun</strong> for a wander through the casino, a flutter for anyone who wants one, and the Italian dinner of the trip: handmade pasta at <strong>The Farm Italy</strong>, table for four at <em class="t">5:00</em>. Leave about <em class="t">3:30</em>; home whenever the night runs out. The <strong>Submarine Force Museum</strong> is twenty minutes from the casino and open until four, for anyone who wants to start early.</p><span class="work"><img class="ic sm" src="https://img.icons8.com/?id=dkJjwk0X5JYU&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Optional working morning: we leave mid-afternoon</span></div>
+        <div><h3>Mohegan Sun and The Farm Italy <span class="must">Reserved</span></h3><p class="where">Uncasville, about 40 minutes</p><p>Nothing until mid-afternoon. Then over the river to <strong>Mohegan Sun</strong> for a wander through the casino, a flutter for anyone who wants one, and the Italian dinner of the trip: handmade pasta at <strong>The Farm Italy</strong>, table for four at <em class="t">5:00</em>. Leave about <em class="t">3:30</em>; home whenever the night runs out. The <strong>Submarine Force Museum</strong> is twenty minutes from the casino and open until four, for anyone who wants to start early.</p><span class="work"><img class="ic sm" src="https://img.icons8.com/?id=dkJjwk0X5JYU&amp;format=png&amp;size=96" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"> Optional working morning: we leave mid-afternoon</span><div class="snaps"><figure class="snap"><img loading="lazy" decoding="async" src="images/farm-room.jpg" alt="The dining room at The Farm Italy, with an olive tree under ring chandeliers"><figcaption>The Farm Italy at Mohegan Sun. Photo: The Farm Italy.</figcaption></figure></div></div>
       </li>
       <li>
         <div class="stamp"><span class="dow">Fri</span><span class="day">8</span><span class="mon">Jan</span></div>
@@ -961,13 +962,14 @@ if (window.__imgCheck) window.addEventListener('error', function (e) { var t = e
     </article>
 
     <article class="place">
-      <div class="shots">
-        <figure class="ph missing" data-fallback="The Farm Italy"></figure>
+      <div class="shots two">
+        <figure class="ph mine"><img loading="lazy" decoding="async" src="images/farm-room.jpg" alt="The dining room at The Farm Italy: stone arches and columns, ring chandeliers and an olive tree growing between the tables"><figcaption>The dining room. Photo: The Farm Italy.</figcaption></figure>
+        <figure class="ph mine"><img loading="lazy" decoding="async" src="images/farm-pasta.jpg" alt="A bowl of fusilli with crab, chilies and breadcrumbs beside charred broccolini and a cocktail"><figcaption>From the kitchen. Photo: The Farm Italy.</figcaption></figure>
       </div>
       <div>
         <p class="when">Thu, Jan 7 at 5:00, Mohegan Sun <span class="must">Reserved</span></p>
         <h3>The Farm Italy</h3>
-        <p>Handmade pasta in a showpiece room at Mohegan Sun: stone arches, chandeliers and trees growing indoors.</p>
+        <p>Handmade pasta in a showpiece room at Mohegan Sun: stone arches, ring chandeliers and an olive tree growing between the tables.</p>
         <ul class="laurels">
           <li>Voted the No. 2 casino restaurant in the country by USA Today readers in 2026.</li>
           <li>Pairs with a casino evening, forty minutes from home.</li>
